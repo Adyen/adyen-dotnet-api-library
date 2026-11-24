@@ -402,6 +402,16 @@ var saleToPOIResponse = await terminalApiLocalService.RequestEncryptedAsync(paym
 // Synchronous (blocking) call
 //var saleToPOIResponse = terminalApiLocalService.RequestEncrypted(paymentRequest, encryptionCredentialDetails);
 ```
+The default `HttpClient` created by `new Client(config)` uses the platform's certificate validation for every host. A local terminal is reached by IP address, so its certificate name (`[POIID].<env>.terminal.adyen.com`) never matches and the connection is rejected. After installing Adyen's root certificate (see the caution below), pass a dedicated `HttpClient` for the local terminal that accepts the terminal certificate name. Do not reuse this `HttpClient` for Adyen's cloud APIs:
+```csharp
+var handler = new System.Net.Http.HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = (message, certificate, chain, errors) =>
+        HttpClientExtensions.ServerCertificateValidationCallback(message, certificate, chain, errors, config.Environment)
+};
+var client = new Client(config, new System.Net.Http.HttpClient(handler));
+```
+
 Alternatively one can use the local terminal API without encryption. This is only allowed in the TEST environment and in order for this to work one has to remove any encryption details from the Customer Area.
 When sending requests to a local (unknown) endpoint, you may run into `System.Net.Http.HttpRequestException: The SSL connection could not be established` due to certificate issues. 
 For **local** testing purposes, developers can override the `System.Net.Http.HttpClientHandler` and always returns `true` when validating the certificate. 
