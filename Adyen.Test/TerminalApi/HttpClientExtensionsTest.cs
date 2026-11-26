@@ -1,10 +1,13 @@
 using System;
 using System.Net.Http;
 using System.Net.Security;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using Adyen.HttpClient;
+using Adyen.HttpClient.Interfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NSubstitute;
 using Environment = Adyen.Model.Environment;
 
 namespace Adyen.Test
@@ -82,6 +85,42 @@ namespace Adyen.Test
             bool result = HttpClientExtensions.ServerCertificateValidationCallback(null, issued.Leaf, issued.Chain, SslPolicyErrors.RemoteCertificateNameMismatch | SslPolicyErrors.RemoteCertificateChainErrors, Environment.Live);
 
             Assert.IsFalse(result);
+        }
+
+
+        [TestMethod]
+        public void Given_DefaultHttpClient_When_LocalTerminalRequest_Then_SeparateHttpClientIsUsed()
+        {
+            var client = new Client(new Config { Environment = Environment.Live });
+
+            var localClient = GetLocalTerminalHttpClient(client);
+
+            Assert.IsNotNull(localClient);
+            Assert.AreNotSame(client.HttpClient, localClient);
+            Assert.AreSame(localClient, GetLocalTerminalHttpClient(client));
+        }
+
+        [TestMethod]
+        public void Given_CustomHttpClient_When_LocalTerminalRequest_Then_CustomHttpClientIsUsed()
+        {
+            var client = new Client(new Config { Environment = Environment.Live }, new System.Net.Http.HttpClient());
+
+            Assert.AreSame(client.HttpClient, GetLocalTerminalHttpClient(client));
+        }
+
+        [TestMethod]
+        public void Given_ReplacedHttpClient_When_LocalTerminalRequest_Then_ReplacedHttpClientIsUsed()
+        {
+            var replacement = Substitute.For<IClient>();
+            var client = new Client(new Config { Environment = Environment.Live }) { HttpClient = replacement };
+
+            Assert.AreSame(replacement, GetLocalTerminalHttpClient(client));
+        }
+
+        private static IClient GetLocalTerminalHttpClient(Client client)
+        {
+            var method = typeof(Client).GetMethod("GetLocalTerminalHttpClient", BindingFlags.Instance | BindingFlags.NonPublic);
+            return (IClient)method.Invoke(client, null);
         }
 
         private sealed class IssuedCertificate : IDisposable

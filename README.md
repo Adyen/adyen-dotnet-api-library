@@ -402,8 +402,12 @@ var saleToPOIResponse = await terminalApiLocalService.RequestEncryptedAsync(paym
 // Synchronous (blocking) call
 //var saleToPOIResponse = terminalApiLocalService.RequestEncrypted(paymentRequest, encryptionCredentialDetails);
 ```
-The default `HttpClient` created by `new Client(config)` uses the platform's certificate validation for every host. A local terminal is reached by IP address, so its certificate name (`[POIID].<env>.terminal.adyen.com`) never matches and the connection is rejected. After installing Adyen's root certificate (see the caution below), pass a dedicated `HttpClient` for the local terminal that accepts the terminal certificate name. Do not reuse this `HttpClient` for Adyen's cloud APIs:
+With `new Client(config)`, local terminal calls automatically use a separate `HttpClient` that checks Adyen's terminal certificate, while cloud calls use standard OS validation. Install Adyen's root certificate first (see the caution below).
+
+`ConfigureHttpMessageHandler` no longer adds this check. If you pass your own `HttpClient` for a local terminal, attach the callback yourself and use it only for the local terminal:
 ```csharp
+using Adyen.HttpClient;
+
 var handler = new System.Net.Http.HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = (message, certificate, chain, errors) =>
