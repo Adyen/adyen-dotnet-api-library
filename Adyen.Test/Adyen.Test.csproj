@@ -6,10 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <IsPackable>false</IsPackable>
-    <AssemblyVersion>32.2.2</AssemblyVersion>
-    <FileVersion>32.2.2</FileVersion>
-    <Version>32.2.2</Version>
-    <PackageVersion>32.2.2</PackageVersion>
+    <AssemblyVersion>32.2.3</AssemblyVersion>
+    <FileVersion>32.2.3</FileVersion>
+    <Version>32.2.3</Version>
+    <PackageVersion>32.2.3</PackageVersion>
   </PropertyGroup>
 
   <ItemGroup>
