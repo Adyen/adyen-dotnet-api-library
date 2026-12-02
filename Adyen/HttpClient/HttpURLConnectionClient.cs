@@ -40,12 +40,25 @@ namespace Adyen.HttpClient
     public class HttpUrlConnectionClient : IClient
     {
         private readonly Encoding _encoding = Encoding.UTF8;
-        private Model.Enum.Environment _environment;
+        private const string TestTerminalRootCommonName = "Adyen Test Terminal Fleet Root";
+        private const string LiveTerminalRootCommonName = "Adyen Live Terminal Fleet Root";
+
         public string Request(string endpoint, string json, Config config, bool isApiKeyRequired, RequestOptions requestOptions = null )
         {
+            return RequestCore(endpoint, json, config, isApiKeyRequired, requestOptions, false);
+        }
+
+        internal string RequestLocalTerminal(string endpoint, string json, Config config, bool isApiKeyRequired, RequestOptions requestOptions = null)
+        {
+            return RequestCore(endpoint, json, config, isApiKeyRequired, requestOptions, true);
+        }
+
+        private string RequestCore(string endpoint, string json, Config config, bool isApiKeyRequired, RequestOptions requestOptions, bool localTerminal)
+        {
             string responseText = null;
-            _environment = config.Environment;
-            var httpWebRequest = GetHttpWebRequest(endpoint, config, isApiKeyRequired, requestOptions );
+            var httpWebRequest = localTerminal
+                ? GetLocalTerminalHttpWebRequest(endpoint, config, isApiKeyRequired, requestOptions)
+                : GetHttpWebRequest(endpoint, config, isApiKeyRequired, requestOptions);
             if (config.HttpRequestTimeout > 0)
             {
                 httpWebRequest.Timeout = config.HttpRequestTimeout;
@@ -91,12 +104,24 @@ namespace Adyen.HttpClient
         /// <param name="isApiKeyRequired"></param>
         /// <param name="requestOptions">Optional parameter used to specify the options for the request</param>
         /// <returns>Task<string></returns>
-        public async Task<string> RequestAsync(string endpoint, string json, Config config, bool isApiKeyRequired, RequestOptions requestOptions = null)
+        public Task<string> RequestAsync(string endpoint, string json, Config config, bool isApiKeyRequired, RequestOptions requestOptions = null)
+        {
+            return RequestAsyncCore(endpoint, json, config, isApiKeyRequired, requestOptions, false);
+        }
+
+        internal Task<string> RequestLocalTerminalAsync(string endpoint, string json, Config config, bool isApiKeyRequired, RequestOptions requestOptions = null)
+        {
+            return RequestAsyncCore(endpoint, json, config, isApiKeyRequired, requestOptions, true);
+        }
+
+        private async Task<string> RequestAsyncCore(string endpoint, string json, Config config, bool isApiKeyRequired, RequestOptions requestOptions, bool localTerminal)
         {
             string responseText;
             //Set security protocol. Only TLS1.2
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-            var httpWebRequest = GetHttpWebRequest(endpoint, config, isApiKeyRequired, requestOptions);
+            var httpWebRequest = localTerminal
+                ? GetLocalTerminalHttpWebRequest(endpoint, config, isApiKeyRequired, requestOptions)
+                : GetHttpWebRequest(endpoint, config, isApiKeyRequired, requestOptions);
             using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
             {
                 streamWriter.Write(json);
@@ -163,21 +188,50 @@ namespace Adyen.HttpClient
                 httpWebRequest.Headers.Add("Authorization", "Basic " + credentials);
                 httpWebRequest.UseDefaultCredentials = true;
             }
-            httpWebRequest.ServerCertificateValidationCallback = ServerCertificateValidationCallback;
             return httpWebRequest;
         }
 
-        private bool ServerCertificateValidationCallback(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+        internal HttpWebRequest GetLocalTerminalHttpWebRequest(string endpoint, Config config, bool isApiKeyRequired, RequestOptions requestOptions = null)
+        {
+            var httpWebRequest = GetHttpWebRequest(endpoint, config, isApiKeyRequired, requestOptions);
+            var environment = config.Environment;
+            httpWebRequest.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) =>
+                ServerCertificateValidationCallback(sender, certificate, chain, sslPolicyErrors, environment);
+            return httpWebRequest;
+        }
+
+        internal static bool ServerCertificateValidationCallback(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors, Model.Enum.Environment environment)
         {
             switch (sslPolicyErrors)
             {
                 case SslPolicyErrors.None:
                     return true;
                 case SslPolicyErrors.RemoteCertificateNameMismatch:
-                    return TerminalCommonNameValidator.ValidateCertificate(certificate.Subject, _environment);
+                    return certificate != null
+                           && IsAdyenTerminalRoot(chain, environment)
+                           && TerminalCommonNameValidator.ValidateCertificate(certificate.Subject, environment);
                 default:
                     return false;
             }
+        }
+
+        // Matched by name rather than fingerprint so a re-issued root keeps working; the chain is already trusted
+        // by the OS store when the only policy error is a name mismatch.
+        private static bool IsAdyenTerminalRoot(X509Chain chain, Model.Enum.Environment environment)
+        {
+            if (chain == null || chain.ChainElements.Count == 0)
+            {
+                return false;
+            }
+
+            var root = chain.ChainElements[chain.ChainElements.Count - 1].Certificate;
+            if (root.Subject != root.Issuer)
+            {
+                return false;
+            }
+
+            string expectedCommonName = environment == Model.Enum.Environment.Live ? LiveTerminalRootCommonName : TestTerminalRootCommonName;
+            return root.GetNameInfo(X509NameType.SimpleName, false) == expectedCommonName;
         }
 
         public static string QueryString(IDictionary<string, string> dict)
