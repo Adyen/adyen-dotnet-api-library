@@ -5,11 +5,11 @@
 
     <IsPackable>false</IsPackable>
 
-    <AssemblyVersion>9.2.3</AssemblyVersion>
+    <AssemblyVersion>9.2.4</AssemblyVersion>
 
-    <FileVersion>9.2.3</FileVersion>
+    <FileVersion>9.2.4</FileVersion>
 
-    <Version>9.2.3</Version>
+    <Version>9.2.4</Version>
 
     <LangVersion>7.2</LangVersion>
   </PropertyGroup>
