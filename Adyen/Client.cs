@@ -17,6 +17,9 @@ namespace Adyen
 
         public event CallbackLogHandler LogCallback;
         private static System.Net.Http.HttpClient _httpClient;
+        private static System.Net.Http.HttpClient _localTerminalHttpClient;
+        private IClient _defaultHttpClient;
+        private IClient _localTerminalClient;
 
         [Obsolete("Providing username and password are obsolete, please use Config instead.")]
         public Client(string username, string password, Environment environment, string liveEndpointUrlPrefix = null)
@@ -29,7 +32,7 @@ namespace Adyen
             };
             SetEnvironment(environment, liveEndpointUrlPrefix);
             
-            HttpClient = new HttpClientWrapper(Config, GetHttpClient());
+            HttpClient = _defaultHttpClient = new HttpClientWrapper(Config, GetHttpClient());
         }
         
         [Obsolete("Providing x-api-key is obsolete, please use Config instead.")]
@@ -43,14 +46,14 @@ namespace Adyen
             };
             SetEnvironment(environment, Config.LiveEndpointUrlPrefix);
 
-            HttpClient = new HttpClientWrapper(Config, GetHttpClient());
+            HttpClient = _defaultHttpClient = new HttpClientWrapper(Config, GetHttpClient());
         }
 
         public Client(Config config)
         {
             Config = config;
             SetEnvironment(Config.Environment, Config.LiveEndpointUrlPrefix);
-            HttpClient = new HttpClientWrapper(Config, GetHttpClient());
+            HttpClient = _defaultHttpClient = new HttpClientWrapper(Config, GetHttpClient());
         }
 
         public Client(Config config, System.Net.Http.HttpClient httpClient)
@@ -109,6 +112,33 @@ namespace Adyen
                 _httpClient.Timeout = TimeSpan.FromMilliseconds(Config.Timeout);
             }
             return _httpClient;
+        }
+
+        /// <summary>
+        /// Returns the <see cref="IClient"/> for requests to <see cref="Config.LocalTerminalApiEndpoint"/>. A local terminal is reached by IP address,
+        /// so when this client uses the library's default HttpClient, local requests go through a separate HttpClient that validates the terminal
+        /// certificate; the default HttpClient keeps platform validation for Adyen's cloud hosts.
+        /// </summary>
+        internal IClient GetLocalTerminalHttpClient()
+        {
+            if (_defaultHttpClient == null || !ReferenceEquals(HttpClient, _defaultHttpClient))
+            {
+                return HttpClient;
+            }
+            if (_localTerminalClient == null)
+            {
+                if (_localTerminalHttpClient == null)
+                {
+                    var localTerminalHttpClient = new System.Net.Http.HttpClient(HttpClientExtensions.ConfigureLocalTerminalHttpMessageHandler(Config));
+                    if (Config.Timeout != default)
+                    {
+                        localTerminalHttpClient.Timeout = TimeSpan.FromMilliseconds(Config.Timeout);
+                    }
+                    _localTerminalHttpClient = localTerminalHttpClient;
+                }
+                _localTerminalClient = new HttpClientWrapper(Config, _localTerminalHttpClient);
+            }
+            return _localTerminalClient;
         }
 
         public IClient HttpClient { get; set; }
