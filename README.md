@@ -175,7 +175,11 @@ namespace Adyen.Terminal
 
 ## Using the Local Terminal API
 The request and response payloads are identical to the Cloud Terminal API, however an additional encryption details object is required to send the requests.
+
+In v10, `new Client(config)` uses standard OS validation. For local terminals, install Adyen's Terminal Fleet Root certificate and pass a dedicated `HttpClient` using `ConfigureHttpMessageHandler` (do not reuse it for cloud APIs):
 ~~~~ csharp
+using Adyen.HttpClient;
+
 var encryptionCredentialDetails = new EncryptionCredentialDetails
     {
         AdyenCryptoVersion = 1,
@@ -185,9 +189,11 @@ var encryptionCredentialDetails = new EncryptionCredentialDetails
 var config = new Config
     {
         Environment = Model.Environment.Live,
+        LiveEndpointUrlPrefix = "YOUR_LIVE_ENDPOINT_URL_PREFIX",
         LocalTerminalApiEndpoint = @"https://_terminal_:8443/nexo/"
     };
-var client = new Client(config);
+var handler = HttpClientExtensions.ConfigureHttpMessageHandler(config);
+var client = new Client(config, new System.Net.Http.HttpClient(handler));
 var posPaymentLocalApi = new PosPaymentLocalApi(client);
 var saleToPOIResponse = posPaymentLocalApi.TerminalApiLocal(paymentRequest, encryptionCredentialDetails);
 ~~~~
