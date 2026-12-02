@@ -29,6 +29,7 @@ For more information, refer to our [documentation](https://docs.adyen.com/) or t
 - [API key](https://docs.adyen.com/development-resources/api-credentials#generate-api-key). For testing, your API credential needs to have the [API PCI Payments role](https://docs.adyen.com/development-resources/api-credentials#roles).
 - Adyen dotnet API Library supports .net standard 2.0
 - In order for Adyen dotnet API Library to support local terminal api certificate validation the application should be set to .net core 2.1 and above or .net framework 4.6.1 and above
+- Local terminal calls (`TerminalApiLocal`) check the terminal certificate against Adyen's Terminal Fleet Root (install the root certificate first); cloud calls use standard OS validation.
 
 ## Installation
 Simply download and restore nuget packages https://www.nuget.org/packages/Adyen/
