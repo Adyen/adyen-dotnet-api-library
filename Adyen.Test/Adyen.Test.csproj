@@ -6,15 +6,15 @@
 
     <IsPackable>false</IsPackable>
 
-    <AssemblyVersion>30.0.0</AssemblyVersion>
+    <AssemblyVersion>30.0.1</AssemblyVersion>
 
-    <FileVersion>30.0.0</FileVersion>
+    <FileVersion>30.0.1</FileVersion>
 
-    <Version>30.0.0</Version>
+    <Version>30.0.1</Version>
 
     <LangVersion>7.2</LangVersion>
 
-    <PackageVersion>30.0.0</PackageVersion>
+    <PackageVersion>30.0.1</PackageVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
