@@ -211,6 +211,20 @@ var client = new Client(config);
 var terminalLocalApi = new TerminalLocalApi(client);
 var saleToPOIResponse = terminalLocalApi.TerminalRequest(paymentRequest, encryptionCredentialDetails);
 ```
+With `new Client(config)`, local terminal calls automatically use a separate `HttpClient` that checks Adyen's terminal certificate, while cloud calls use standard OS validation. Install Adyen's Terminal Fleet Root certificate first.
+
+`ConfigureHttpMessageHandler` no longer adds this check. If you pass your own `HttpClient` for a local terminal, attach the callback yourself and use it only for the local terminal:
+```csharp
+using Adyen.HttpClient;
+
+var handler = new System.Net.Http.HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = (message, certificate, chain, errors) =>
+        HttpClientExtensions.ServerCertificateValidationCallback(message, certificate, chain, errors, config.Environment)
+};
+var client = new Client(config, new System.Net.Http.HttpClient(handler));
+```
+
 Alternatively one can use the local terminal API without encryption. This is only allowed in the TEST environment and in order for this to work one has to remove any encryption details from the Customer Area.
 ```c#
 var client = new Client(config);
