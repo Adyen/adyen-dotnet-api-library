@@ -1,0 +1,8 @@
+{
+  "service": "foreignexchange",
+  "project": "dotnet",
+  "generatedAt": "2026-12-04T13:21:25Z",
+  "openapiCommitSha": "338426462e95b719302f26a1a354cab9a884c0f7",
+  "automationCommitSha": "ae7e57613c3a29391a4adb4ff02e9ddda4611b16",
+  "libraryCommitSha": "1ad197c82fb1b46788b7c426d6dd01f90b410b90"
+}
