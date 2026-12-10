@@ -43,9 +43,9 @@ namespace Adyen.ConfigurationWebhooks.Models
         partial void OnCreated();
 
         /// <summary>
-        /// The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected.
+        /// The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error.
         /// </summary>
-        /// <value>The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected.</value>
+        /// <value>The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error.</value>
         [JsonConverter(typeof(ResultEnumJsonConverter))]
         public class ResultEnum : IEnum
         {
@@ -182,9 +182,9 @@ namespace Adyen.ConfigurationWebhooks.Models
         public Option<ResultEnum?> _ResultOption { get; private set; }
 
         /// <summary>
-        /// The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected.
+        /// The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error.
         /// </summary>
-        /// <value>The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected.</value>
+        /// <value>The outcome of the sweep execution.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error.</value>
         [JsonPropertyName("result")]
         public ResultEnum? Result { get { return this._ResultOption; } set { this._ResultOption = new(value); } }
 
