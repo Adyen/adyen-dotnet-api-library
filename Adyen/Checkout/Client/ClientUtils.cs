@@ -170,10 +170,14 @@ namespace Adyen.Checkout.Client
                 return Models.AndroidPayDetails.TypeEnum.ToJsonValue(androidPayDetailsTypeEnum);
             if (obj is Models.ApplePayDetails.FundingSourceEnum applePayDetailsFundingSourceEnum)
                 return Models.ApplePayDetails.FundingSourceEnum.ToJsonValue(applePayDetailsFundingSourceEnum);
+            if (obj is Models.ApplePayDetails.SubtypeEnum applePayDetailsSubtypeEnum)
+                return Models.ApplePayDetails.SubtypeEnum.ToJsonValue(applePayDetailsSubtypeEnum);
             if (obj is Models.ApplePayDetails.TypeEnum applePayDetailsTypeEnum)
                 return Models.ApplePayDetails.TypeEnum.ToJsonValue(applePayDetailsTypeEnum);
             if (obj is Models.ApplePayDonations.FundingSourceEnum applePayDonationsFundingSourceEnum)
                 return Models.ApplePayDonations.FundingSourceEnum.ToJsonValue(applePayDonationsFundingSourceEnum);
+            if (obj is Models.ApplePayDonations.SubtypeEnum applePayDonationsSubtypeEnum)
+                return Models.ApplePayDonations.SubtypeEnum.ToJsonValue(applePayDonationsSubtypeEnum);
             if (obj is Models.ApplePayDonations.TypeEnum applePayDonationsTypeEnum)
                 return Models.ApplePayDonations.TypeEnum.ToJsonValue(applePayDonationsTypeEnum);
             if (obj is Models.AuPayDetails.TypeEnum auPayDetailsTypeEnum)
@@ -310,10 +314,14 @@ namespace Adyen.Checkout.Client
                 return Models.GenericIssuerPaymentMethodDetails.TypeEnum.ToJsonValue(genericIssuerPaymentMethodDetailsTypeEnum);
             if (obj is Models.GooglePayDetails.FundingSourceEnum googlePayDetailsFundingSourceEnum)
                 return Models.GooglePayDetails.FundingSourceEnum.ToJsonValue(googlePayDetailsFundingSourceEnum);
+            if (obj is Models.GooglePayDetails.SubtypeEnum googlePayDetailsSubtypeEnum)
+                return Models.GooglePayDetails.SubtypeEnum.ToJsonValue(googlePayDetailsSubtypeEnum);
             if (obj is Models.GooglePayDetails.TypeEnum googlePayDetailsTypeEnum)
                 return Models.GooglePayDetails.TypeEnum.ToJsonValue(googlePayDetailsTypeEnum);
             if (obj is Models.GooglePayDonations.FundingSourceEnum googlePayDonationsFundingSourceEnum)
                 return Models.GooglePayDonations.FundingSourceEnum.ToJsonValue(googlePayDonationsFundingSourceEnum);
+            if (obj is Models.GooglePayDonations.SubtypeEnum googlePayDonationsSubtypeEnum)
+                return Models.GooglePayDonations.SubtypeEnum.ToJsonValue(googlePayDonationsSubtypeEnum);
             if (obj is Models.GooglePayDonations.TypeEnum googlePayDonationsTypeEnum)
                 return Models.GooglePayDonations.TypeEnum.ToJsonValue(googlePayDonationsTypeEnum);
             if (obj is Models.IdealDetails.TypeEnum idealDetailsTypeEnum)
@@ -372,10 +380,14 @@ namespace Adyen.Checkout.Client
                 return Models.PayUUpiDetails.TypeEnum.ToJsonValue(payUUpiDetailsTypeEnum);
             if (obj is Models.PayWithGoogleDetails.FundingSourceEnum payWithGoogleDetailsFundingSourceEnum)
                 return Models.PayWithGoogleDetails.FundingSourceEnum.ToJsonValue(payWithGoogleDetailsFundingSourceEnum);
+            if (obj is Models.PayWithGoogleDetails.SubtypeEnum payWithGoogleDetailsSubtypeEnum)
+                return Models.PayWithGoogleDetails.SubtypeEnum.ToJsonValue(payWithGoogleDetailsSubtypeEnum);
             if (obj is Models.PayWithGoogleDetails.TypeEnum payWithGoogleDetailsTypeEnum)
                 return Models.PayWithGoogleDetails.TypeEnum.ToJsonValue(payWithGoogleDetailsTypeEnum);
             if (obj is Models.PayWithGoogleDonations.FundingSourceEnum payWithGoogleDonationsFundingSourceEnum)
                 return Models.PayWithGoogleDonations.FundingSourceEnum.ToJsonValue(payWithGoogleDonationsFundingSourceEnum);
+            if (obj is Models.PayWithGoogleDonations.SubtypeEnum payWithGoogleDonationsSubtypeEnum)
+                return Models.PayWithGoogleDonations.SubtypeEnum.ToJsonValue(payWithGoogleDonationsSubtypeEnum);
             if (obj is Models.PayWithGoogleDonations.TypeEnum payWithGoogleDonationsTypeEnum)
                 return Models.PayWithGoogleDonations.TypeEnum.ToJsonValue(payWithGoogleDonationsTypeEnum);
             if (obj is Models.Payment.ResultCodeEnum paymentResultCodeEnum)
@@ -482,6 +494,8 @@ namespace Adyen.Checkout.Client
                 return Models.SepaDirectDebitDetails.TypeEnum.ToJsonValue(sepaDirectDebitDetailsTypeEnum);
             if (obj is Models.SepaDirectDebitDonations.TypeEnum sepaDirectDebitDonationsTypeEnum)
                 return Models.SepaDirectDebitDonations.TypeEnum.ToJsonValue(sepaDirectDebitDonationsTypeEnum);
+            if (obj is Models.SessionPatchSplit.TypeEnum sessionPatchSplitTypeEnum)
+                return Models.SessionPatchSplit.TypeEnum.ToJsonValue(sessionPatchSplitTypeEnum);
             if (obj is Models.SessionResultResponse.StatusEnum sessionResultResponseStatusEnum)
                 return Models.SessionResultResponse.StatusEnum.ToJsonValue(sessionResultResponseStatusEnum);
             if (obj is Models.Split.TypeEnum splitTypeEnum)
@@ -496,6 +510,8 @@ namespace Adyen.Checkout.Client
                 return SublimitStatus.ToJsonValue(sublimitStatus);
             if (obj is Models.TaxIdentificationType taxIdentificationType)
                 return TaxIdentificationType.ToJsonValue(taxIdentificationType);
+            if (obj is Models.TaxVerificationResult taxVerificationResult)
+                return TaxVerificationResult.ToJsonValue(taxVerificationResult);
             if (obj is Models.ThreeDS2RequestData.AcctTypeEnum threeDS2RequestDataAcctTypeEnum)
                 return Models.ThreeDS2RequestData.AcctTypeEnum.ToJsonValue(threeDS2RequestDataAcctTypeEnum);
             if (obj is Models.ThreeDS2RequestData.AddrMatchEnum threeDS2RequestDataAddrMatchEnum)

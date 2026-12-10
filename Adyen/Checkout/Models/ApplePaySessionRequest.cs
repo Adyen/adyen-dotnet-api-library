@@ -64,6 +64,20 @@ namespace Adyen.Checkout.Models
         public string? MerchantIdentifier { get; set; }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ValidationURL"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _ValidationURLOption { get; private set; }
+
+        /// <summary>
+        /// The &#x60;validationURL&#x60; from the Apple Pay [&#x60;onvalidatemerchant&#x60;](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant) event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the China gateway for China UnionPay (CUP) Apple Pay.  If omitted, the global Apple Pay gateway is used.
+        /// </summary>
+        /// <value>The `validationURL` from the Apple Pay [`onvalidatemerchant`](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant) event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the China gateway for China UnionPay (CUP) Apple Pay.  If omitted, the global Apple Pay gateway is used.</value>
+        [JsonPropertyName("validationURL")]
+        public string? ValidationURL { get { return this._ValidationURLOption; } set { this._ValidationURLOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -74,6 +88,7 @@ namespace Adyen.Checkout.Models
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  DomainName: ").Append(DomainName).Append("\n");
             sb.Append("  MerchantIdentifier: ").Append(MerchantIdentifier).Append("\n");
+            sb.Append("  ValidationURL: ").Append(ValidationURL).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -104,6 +119,7 @@ namespace Adyen.Checkout.Models
             Option<string?> displayName = default;
             Option<string?> domainName = default;
             Option<string?> merchantIdentifier = default;
+            Option<string?> validationURL = default;
 
             while (utf8JsonReader.Read())
             {
@@ -129,6 +145,9 @@ namespace Adyen.Checkout.Models
                         case "merchantIdentifier":
                             merchantIdentifier = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "validationURL":
+                            validationURL = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         default:
                             break;
                     }
@@ -143,6 +162,8 @@ namespace Adyen.Checkout.Models
                 applePaySessionRequest.DomainName = domainName.Value!;
             if (merchantIdentifier.IsSet)
                 applePaySessionRequest.MerchantIdentifier = merchantIdentifier.Value!;
+            if (validationURL.IsSet)
+                applePaySessionRequest.ValidationURL = validationURL.Value;
             return applePaySessionRequest;
         }
 
@@ -180,6 +201,10 @@ namespace Adyen.Checkout.Models
 
             if (applePaySessionRequest.MerchantIdentifier != null)
                 writer.WriteString("merchantIdentifier", applePaySessionRequest.MerchantIdentifier);
+
+            if (applePaySessionRequest._ValidationURLOption.IsSet)
+                if (applePaySessionRequest.ValidationURL != null)
+                    writer.WriteString("validationURL", applePaySessionRequest.ValidationURL);
         }
     }
 }

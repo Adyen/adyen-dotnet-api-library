@@ -43,9 +43,9 @@ namespace Adyen.Checkout.Models
         partial void OnCreated();
 
         /// <summary>
-        /// The passenger&#39;s name, initials, and title. * Format: last name + first name or initials + title * Example: *FLYER / MARY MS* * minLength: 1 character * maxLength: 20 characters * If you send more than 20 characters, the name is truncated * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.passenger_name&#x60;
+        /// The passenger&#39;s name, initials, and title. * Format: last name + first name or initials + title * Example: *FLYER / MARY MS* * minLength: 1 character * maxLength: 49 characters * The name is truncated to 20 characters for Visa clearing. * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , : &amp; -&#x60; * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.passenger_name&#x60;
         /// </summary>
-        /// <value>The passenger's name, initials, and title. * Format: last name + first name or initials + title * Example: *FLYER / MARY MS* * minLength: 1 character * maxLength: 20 characters * If you send more than 20 characters, the name is truncated * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.passenger_name`</value>
+        /// <value>The passenger's name, initials, and title. * Format: last name + first name or initials + title * Example: *FLYER / MARY MS* * minLength: 1 character * maxLength: 49 characters * The name is truncated to 20 characters for Visa clearing. * Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -` * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.passenger_name`</value>
         [JsonPropertyName("passengerName")]
         public string? PassengerName { get; set; }
 
@@ -98,9 +98,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ComputerizedReservationSystemOption { get; private set; }
 
         /// <summary>
-        ///  The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket. * Encoding: ASCII * minLength: 4 characters * maxLength: 4 characters * **additionalData key:** &#x60;airline.computerized_reservation_system&#x60;
+        ///  The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 4 characters * maxLength: 4 characters * **additionalData key:** &#x60;airline.computerized_reservation_system&#x60;
         /// </summary>
-        /// <value> The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket. * Encoding: ASCII * minLength: 4 characters * maxLength: 4 characters * **additionalData key:** `airline.computerized_reservation_system`</value>
+        /// <value> The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 4 characters * maxLength: 4 characters * **additionalData key:** `airline.computerized_reservation_system`</value>
         [JsonPropertyName("computerizedReservationSystem")]
         public string? ComputerizedReservationSystem { get { return this._ComputerizedReservationSystemOption; } set { this._ComputerizedReservationSystemOption = new(value); } }
 
@@ -112,9 +112,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CustomerReferenceNumberOption { get; private set; }
 
         /// <summary>
-        /// The alphanumeric customer reference number. * Encoding: ASCII * maxLength: 20 characters * If you send more than 20 characters, the customer reference number is truncated * Must not start with a space or be all spaces. * **additionalData key:** &#x60;airline.customer_reference_number&#x60;
+        /// The alphanumeric customer reference number. * Encoding: ASCII * maxLength: 20 characters * If you send more than 20 characters, the customer reference number is truncated * Allowed characters: letters, digits, spaces, and &#x60;_ - . , &#39; &amp; &#x3D; :&#x60; * Must not start with a space or be all spaces. * **additionalData key:** &#x60;airline.customer_reference_number&#x60;
         /// </summary>
-        /// <value>The alphanumeric customer reference number. * Encoding: ASCII * maxLength: 20 characters * If you send more than 20 characters, the customer reference number is truncated * Must not start with a space or be all spaces. * **additionalData key:** `airline.customer_reference_number`</value>
+        /// <value>The alphanumeric customer reference number. * Encoding: ASCII * maxLength: 20 characters * If you send more than 20 characters, the customer reference number is truncated * Allowed characters: letters, digits, spaces, and `_ - . , ' & = :` * Must not start with a space or be all spaces. * **additionalData key:** `airline.customer_reference_number`</value>
         [JsonPropertyName("customerReferenceNumber")]
         public string? CustomerReferenceNumber { get { return this._CustomerReferenceNumberOption; } set { this._CustomerReferenceNumberOption = new(value); } }
 
@@ -126,9 +126,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _DesignatorCodeOption { get; private set; }
 
         /// <summary>
-        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. * Encoding: ASCII * Example: KLM &#x3D; KL * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * **additionalData key:** &#x60;airline.airline_designator_code&#x60;
+        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. * Encoding: ASCII * Example: KLM &#x3D; KL * minLength: 2 characters * maxLength: 2 characters * Format: Alphanumeric (A-Z, a-z, 0-9) * Must not start with a space or be all spaces. * **additionalData key:** &#x60;airline.airline_designator_code&#x60;
         /// </summary>
-        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. * Encoding: ASCII * Example: KLM = KL * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * **additionalData key:** `airline.airline_designator_code`</value>
+        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. * Encoding: ASCII * Example: KLM = KL * minLength: 2 characters * maxLength: 2 characters * Format: Alphanumeric (A-Z, a-z, 0-9) * Must not start with a space or be all spaces. * **additionalData key:** `airline.airline_designator_code`</value>
         [JsonPropertyName("designatorCode")]
         public string? DesignatorCode { get { return this._DesignatorCodeOption; } set { this._DesignatorCodeOption = new(value); } }
 
@@ -140,9 +140,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _DocumentTypeOption { get; private set; }
 
         /// <summary>
-        /// A code that identifies the type of item bought. The description of the code can appear on credit card statements. * Encoding: ASCII * Example: Passenger ticket &#x3D; 01 * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** &#x60;airline.document_type&#x60;
+        /// A code that identifies the type of item bought. The description of the code can appear on credit card statements. * Encoding: ASCII * Format: Numeric (0-9) * Example: Passenger ticket &#x3D; 01 * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** &#x60;airline.document_type&#x60;
         /// </summary>
-        /// <value>A code that identifies the type of item bought. The description of the code can appear on credit card statements. * Encoding: ASCII * Example: Passenger ticket = 01 * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** `airline.document_type`</value>
+        /// <value>A code that identifies the type of item bought. The description of the code can appear on credit card statements. * Encoding: ASCII * Format: Numeric (0-9) * Example: Passenger ticket = 01 * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** `airline.document_type`</value>
         [JsonPropertyName("documentType")]
         public string? DocumentType { get { return this._DocumentTypeOption; } set { this._DocumentTypeOption = new(value); } }
 

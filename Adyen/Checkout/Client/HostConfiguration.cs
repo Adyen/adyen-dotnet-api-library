@@ -61,7 +61,6 @@ namespace Adyen.Checkout.Client
             _jsonOptions.Converters.Add(new AdditionalDataAirlineJsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataCarRentalJsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataCommonJsonConverter());
-            _jsonOptions.Converters.Add(new AdditionalDataLevel23JsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataLodgingJsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataOpenInvoiceJsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataOpiJsonConverter());
@@ -70,7 +69,6 @@ namespace Adyen.Checkout.Client
             _jsonOptions.Converters.Add(new AdditionalDataRiskJsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataRiskStandaloneJsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataSubMerchantJsonConverter());
-            _jsonOptions.Converters.Add(new AdditionalDataTemporaryServicesJsonConverter());
             _jsonOptions.Converters.Add(new AdditionalDataWalletsJsonConverter());
             _jsonOptions.Converters.Add(new AddressJsonConverter());
             _jsonOptions.Converters.Add(new AffirmDetailsJsonConverter());
@@ -286,6 +284,9 @@ namespace Adyen.Checkout.Client
             _jsonOptions.Converters.Add(new SepaDirectDebitDonationsJsonConverter());
             _jsonOptions.Converters.Add(new ServiceErrorJsonConverter());
             _jsonOptions.Converters.Add(new SessionAmountUpdateJsonConverter());
+            _jsonOptions.Converters.Add(new SessionPatchLineItemJsonConverter());
+            _jsonOptions.Converters.Add(new SessionPatchSplitJsonConverter());
+            _jsonOptions.Converters.Add(new SessionPatchSplitAmountJsonConverter());
             _jsonOptions.Converters.Add(new SessionResultResponseJsonConverter());
             _jsonOptions.Converters.Add(new ShopperIdPaymentMethodJsonConverter());
             _jsonOptions.Converters.Add(new ShopperInteractionDeviceJsonConverter());
@@ -311,6 +312,7 @@ namespace Adyen.Checkout.Client
             _jsonOptions.Converters.Add(new TaxCalculationContextJsonConverter());
             _jsonOptions.Converters.Add(new TaxIdentificationType.TaxIdentificationTypeJsonConverter());
             _jsonOptions.Converters.Add(new TaxTotalJsonConverter());
+            _jsonOptions.Converters.Add(new TaxVerificationResult.TaxVerificationResultJsonConverter());
             _jsonOptions.Converters.Add(new TaxableAmountJsonConverter());
             _jsonOptions.Converters.Add(new TemporaryServicesJsonConverter());
             _jsonOptions.Converters.Add(new ThirdPartyTokenRedundancyInfoJsonConverter());
@@ -324,6 +326,8 @@ namespace Adyen.Checkout.Client
             _jsonOptions.Converters.Add(new ThreeDSecureDataJsonConverter());
             _jsonOptions.Converters.Add(new TicketJsonConverter());
             _jsonOptions.Converters.Add(new TokenMandateJsonConverter());
+            _jsonOptions.Converters.Add(new TokenizedShopperTaxIdentificationJsonConverter());
+            _jsonOptions.Converters.Add(new TokenizedTaxCalculationJsonConverter());
             _jsonOptions.Converters.Add(new TravelAgencyJsonConverter());
             _jsonOptions.Converters.Add(new TwintDetailsJsonConverter());
             _jsonOptions.Converters.Add(new UPIPaymentMethodJsonConverter());

@@ -78,9 +78,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _NumberOption { get; private set; }
 
         /// <summary>
-        /// The ticket&#39;s unique identifier. * minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.ticket_number&#x60;
+        /// The ticket&#39;s unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.ticket_number&#x60;
         /// </summary>
-        /// <value>The ticket's unique identifier. * minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.ticket_number`</value>
+        /// <value>The ticket's unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.ticket_number`</value>
         [JsonPropertyName("number")]
         public string? Number { get { return this._NumberOption; } set { this._NumberOption = new(value); } }
 
