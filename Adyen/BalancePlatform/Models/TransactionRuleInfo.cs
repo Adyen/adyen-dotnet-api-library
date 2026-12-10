@@ -43,9 +43,9 @@ namespace Adyen.BalancePlatform.Models
         partial void OnCreated();
 
         /// <summary>
-        /// The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values:  * **blockList**: decline a transaction when the conditions are met.  * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.  * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.  * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty. 
+        /// The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.  For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types). 
         /// </summary>
-        /// <value>The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values:  * **blockList**: decline a transaction when the conditions are met.  * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.  * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.  * **bypass**: bypass or skip a rule for the specified &#x60;entityKey&#x60;. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the &#x60;id&#x60; of the rule to bypass in &#x60;overridesRule&#x60; and leave the &#x60;ruleRestrictions&#x60; object empty. </value>
+        /// <value>The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.  For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types). </value>
         [JsonConverter(typeof(TypeEnumJsonConverter))]
         public class TypeEnum : IEnum
         {
@@ -68,6 +68,11 @@ namespace Adyen.BalancePlatform.Models
             /// TypeEnum.Bypass - bypass
             /// </summary>
             public static readonly TypeEnum Bypass = new("bypass");
+
+            /// <summary>
+            /// TypeEnum.LimitUsage - limitUsage
+            /// </summary>
+            public static readonly TypeEnum LimitUsage = new("limitUsage");
 
             /// <summary>
             /// TypeEnum.MaxUsage - maxUsage
@@ -134,6 +139,7 @@ namespace Adyen.BalancePlatform.Models
                     "allowList" => TypeEnum.AllowList,
                     "blockList" => TypeEnum.BlockList,
                     "bypass" => TypeEnum.Bypass,
+                    "limitUsage" => TypeEnum.LimitUsage,
                     "maxUsage" => TypeEnum.MaxUsage,
                     "velocity" => TypeEnum.Velocity,
                     _ => null,
@@ -158,6 +164,9 @@ namespace Adyen.BalancePlatform.Models
                 
                 if (value == TypeEnum.Bypass)
                     return "bypass";
+                
+                if (value == TypeEnum.LimitUsage)
+                    return "limitUsage";
                 
                 if (value == TypeEnum.MaxUsage)
                     return "maxUsage";
@@ -193,16 +202,16 @@ namespace Adyen.BalancePlatform.Models
         }
 
         /// <summary>
-        /// The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values:  * **blockList**: decline a transaction when the conditions are met.  * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.  * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.  * **bypass**: bypass or skip a rule for the specified `entityKey`. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the `id` of the rule to bypass in `overridesRule` and leave the `ruleRestrictions` object empty. 
+        /// The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.  For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types). 
         /// </summary>
-        /// <value>The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values:  * **blockList**: decline a transaction when the conditions are met.  * **maxUsage**: add the amount or number of transactions for the lifetime of a payment instrument, and then decline a transaction when the specified limits are met.  * **velocity**: add the amount or number of transactions based on a specified time interval, and then decline a transaction when the specified limits are met.  * **bypass**: bypass or skip a rule for the specified &#x60;entityKey&#x60;. Transactions processed to that entity are no longer evaluated by the bypassed rule.  You must provide the &#x60;id&#x60; of the rule to bypass in &#x60;overridesRule&#x60; and leave the &#x60;ruleRestrictions&#x60; object empty. </value>
+        /// <value>The [type of rule](https://docs.adyen.com/issuing/transaction-rules#rule-types), which defines if a rule blocks transactions based on individual characteristics or accumulates data.  Possible values: **blockList**, **maxUsage**, **limitUsage**, **velocity**, **bypass**.  For more information about the possible values, see [Rule types](https://docs.adyen.com/issuing/authorisation/transaction-rules#rule-types). </value>
         [JsonPropertyName("type")]
         public TypeEnum Type { get; set; }
 
         /// <summary>
-        /// The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.
+        /// The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.
         /// </summary>
-        /// <value>The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the &#x60;score&#x60; you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when &#x60;requestType&#x60; is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when &#x60;requestType&#x60; is **authentication**.</value>
+        /// <value>The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the &#x60;score&#x60; you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when &#x60;requestType&#x60; is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when &#x60;requestType&#x60; is **authentication** or **authorization**.</value>
         [JsonConverter(typeof(OutcomeTypeEnumJsonConverter))]
         public class OutcomeTypeEnum : IEnum
         {
@@ -348,9 +357,9 @@ namespace Adyen.BalancePlatform.Models
         public Option<OutcomeTypeEnum?> _OutcomeTypeOption { get; private set; }
 
         /// <summary>
-        /// The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication**.
+        /// The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the `score` you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when `requestType` is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when `requestType` is **authentication** or **authorization**.
         /// </summary>
-        /// <value>The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the &#x60;score&#x60; you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when &#x60;requestType&#x60; is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when &#x60;requestType&#x60; is **authentication**.</value>
+        /// <value>The [outcome](https://docs.adyen.com/issuing/transaction-rules#outcome) that will be applied when a transaction meets the conditions of the rule.  Possible values: * **hardBlock** (default): the transaction is declined. * **scoreBased**: the transaction is assigned the &#x60;score&#x60; you specified. Adyen calculates the total score and if it exceeds 100, the transaction is declined. This value is not allowed when &#x60;requestType&#x60; is **bankTransfer**.  * **enforceSCA**: your user is prompted to verify their identity using [3D Secure authentication](https://docs.adyen.com/issuing/3d-secure/). If the authentication fails or times out, the transaction is declined. This value is only allowed when &#x60;requestType&#x60; is **authentication** or **authorization**.</value>
         [JsonPropertyName("outcomeType")]
         public OutcomeTypeEnum? OutcomeType { get { return this._OutcomeTypeOption; } set { this._OutcomeTypeOption = new(value); } }
 
