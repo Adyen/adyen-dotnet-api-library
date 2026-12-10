@@ -105,7 +105,7 @@ namespace Adyen.BalancePlatform.Services
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="balanceAccountId">The unique identifier of the balance account.</param>
         /// <param name="sweepId">The unique identifier of the sweep configuration.</param>
-        /// <param name="results">Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected.</param>
+        /// <param name="results">Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error.</param>
         /// <param name="limit">The number of items returned per page. By default, the response returns 10 items per page.</param>
         /// <param name="cursor">The cursor from the `next` or `previous` pagination link in the previous response.</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
@@ -2023,7 +2023,7 @@ namespace Adyen.BalancePlatform.Services
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="balanceAccountId">The unique identifier of the balance account.</param>
         /// <param name="sweepId">The unique identifier of the sweep configuration.</param>
-        /// <param name="results">Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. - **skipped**: The sweep payout was not triggered as expected. ()</param>
+        /// <param name="results">Contains a comma-separated list of sweep execution results. If included, the response returns only sweep executions with the specified results.  Possible results: - **succeeded**: The sweep payout was completed successfully. - **failed**: The sweep payout was not completed due to an error. ()</param>
         /// <param name="limit">The number of items returned per page. By default, the response returns 10 items per page. (default to 10)</param>
         /// <param name="cursor">The cursor from the `next` or `previous` pagination link in the previous response. ()</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>

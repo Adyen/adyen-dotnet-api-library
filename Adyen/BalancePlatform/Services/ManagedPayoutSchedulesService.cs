@@ -136,7 +136,7 @@ namespace Adyen.BalancePlatform.Services
         /// <param name="balanceAccountId">The unique identifier of the balance account.</param>
         /// <param name="id">The unique identifier of the payout schedule on the balance account.</param>
         /// <param name="offset">The page number to be returned.  Default: **1**</param>
-        /// <param name="results">Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error. - **skipped**: The payout was not triggered as expected.  Examples: `results=succeeded`, `results=failed,skipped`</param>
+        /// <param name="results">Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error.  Examples: `results=succeeded`, `results=succeeded,failed`</param>
         /// <param name="limit">The number of items returned per page.  Default: **10**</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
         /// <param name="cancellationToken"><see cref="CancellationToken"/>.</param>
@@ -2642,7 +2642,7 @@ namespace Adyen.BalancePlatform.Services
         /// <param name="balanceAccountId">The unique identifier of the balance account.</param>
         /// <param name="id">The unique identifier of the payout schedule on the balance account.</param>
         /// <param name="offset">The page number to be returned.  Default: **1**</param>
-        /// <param name="results">Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error. - **skipped**: The payout was not triggered as expected.  Examples: `results=succeeded`, `results=failed,skipped` ()</param>
+        /// <param name="results">Contains a comma-separated list of payout statuses. If included, the response returns only executed payouts that currently have one of the specified statuses.  Possible statuses: - **succeeded**: The payout was sent successfully. - **failed**: The payout was not sent due to an error.  Examples: `results=succeeded`, `results=succeeded,failed` ()</param>
         /// <param name="limit">The number of items returned per page.  Default: **10** ()</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
         /// <param name="cancellationToken"><see cref="CancellationToken"/>.</param>

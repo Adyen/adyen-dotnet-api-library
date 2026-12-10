@@ -47,11 +47,6 @@ namespace Adyen.BalancePlatform.Models
         /// </summary>
         public static readonly ExecutionResult Succeeded = new("succeeded");
 
-        /// <summary>
-        /// ExecutionResult.Skipped - skipped
-        /// </summary>
-        public static readonly ExecutionResult Skipped = new("skipped");
-
         private ExecutionResult(string? value)
         {
             Value = value;
@@ -100,7 +95,6 @@ namespace Adyen.BalancePlatform.Models
             return value switch {
                 "failed" => ExecutionResult.Failed,
                 "succeeded" => ExecutionResult.Succeeded,
-                "skipped" => ExecutionResult.Skipped,
                 _ => null,
             };
         }
@@ -119,9 +113,6 @@ namespace Adyen.BalancePlatform.Models
 
             if (value == ExecutionResult.Succeeded)
                 return "succeeded";
-
-            if (value == ExecutionResult.Skipped)
-                return "skipped";
 
             return value.Value;
         }
