@@ -127,7 +127,7 @@ namespace Adyen.Checkout.Services
         /// Update a payment session
         /// </summary>
         /// <remarks>
-        /// Updates an existing payment session with the &#x60;sessionId&#x60; specified in the path.  You can update the session&#39;s &#x60;amount&#x60; and &#x60;payable&#x60; fields. The session can only be updated if it is not yet payable.
+        /// Updates an existing payment session with the &#x60;sessionId&#x60; specified in the path.  You can update the following fields of the session:  * &#x60;amount&#x60; * &#x60;lineItems&#x60; * &#x60;splits&#x60; * &#x60;returnUrl&#x60; * &#x60;payable&#x60;  Fields that you do not include keep their current value. &#x60;lineItems&#x60; and &#x60;splits&#x60; replace the whole array. Send an empty array to remove them.  The session can only be updated when you have set it to not payable.  After you set &#x60;payable&#x60; to **true** or after the shopper submits the payment, you can no longer make updates to the session.  The response contains new &#x60;sessionData&#x60;. Use it for any further update and pass it to Drop-in or the Component; the previous &#x60;sessionData&#x60; can no longer be used to update the session. If an update is rejected, the session is unchanged and your current &#x60;sessionData&#x60; remains valid.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="sessionId"></param>
@@ -2209,7 +2209,7 @@ namespace Adyen.Checkout.Services
         }
         
         /// <summary>
-        /// Update a payment session Updates an existing payment session with the &#x60;sessionId&#x60; specified in the path.  You can update the session&#39;s &#x60;amount&#x60; and &#x60;payable&#x60; fields. The session can only be updated if it is not yet payable.
+        /// Update a payment session Updates an existing payment session with the &#x60;sessionId&#x60; specified in the path.  You can update the following fields of the session:  * &#x60;amount&#x60; * &#x60;lineItems&#x60; * &#x60;splits&#x60; * &#x60;returnUrl&#x60; * &#x60;payable&#x60;  Fields that you do not include keep their current value. &#x60;lineItems&#x60; and &#x60;splits&#x60; replace the whole array. Send an empty array to remove them.  The session can only be updated when you have set it to not payable.  After you set &#x60;payable&#x60; to **true** or after the shopper submits the payment, you can no longer make updates to the session.  The response contains new &#x60;sessionData&#x60;. Use it for any further update and pass it to Drop-in or the Component; the previous &#x60;sessionData&#x60; can no longer be used to update the session. If an update is rejected, the session is unchanged and your current &#x60;sessionData&#x60; remains valid.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="sessionId"></param>

@@ -50,9 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CarrierCodeOption { get; private set; }
 
         /// <summary>
-        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. This field is required if the airline data includes leg details. * Example: KLM &#x3D; KL * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].carrier_code&#x60;
+        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. This field is required if the airline data includes leg details. * Example: KLM &#x3D; KL * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].carrier_code&#x60;
         /// </summary>
-        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. This field is required if the airline data includes leg details. * Example: KLM = KL * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].carrier_code`</value>
+        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. This field is required if the airline data includes leg details. * Example: KLM = KL * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].carrier_code`</value>
         [JsonPropertyName("carrierCode")]
         public string? CarrierCode { get { return this._CarrierCodeOption; } set { this._CarrierCodeOption = new(value); } }
 
@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ClassOfTravelOption { get; private set; }
 
         /// <summary>
-        /// A one-letter travel class identifier.  The following are common:  * F: first class * J: business class * Y: economy class * W: premium economy  * Encoding: ASCII * minLength: 1 character * maxLength: 1 character * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].class_of_travel&#x60;
+        /// A one-letter travel class identifier.  The following are common:  * F: first class * J: business class * Y: economy class * W: premium economy  * Encoding: ASCII * Must contain only letters (A-Z, a-z). * minLength: 1 character * maxLength: 1 character * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].class_of_travel&#x60;
         /// </summary>
-        /// <value>A one-letter travel class identifier.  The following are common:  * F: first class * J: business class * Y: economy class * W: premium economy  * Encoding: ASCII * minLength: 1 character * maxLength: 1 character * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].class_of_travel`</value>
+        /// <value>A one-letter travel class identifier.  The following are common:  * F: first class * J: business class * Y: economy class * W: premium economy  * Encoding: ASCII * Must contain only letters (A-Z, a-z). * minLength: 1 character * maxLength: 1 character * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].class_of_travel`</value>
         [JsonPropertyName("classOfTravel")]
         public string? ClassOfTravel { get { return this._ClassOfTravelOption; } set { this._ClassOfTravelOption = new(value); } }
 
@@ -92,9 +92,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _DepartureAirportCodeOption { get; private set; }
 
         /// <summary>
-        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport. This field is required if the airline data includes leg details.  * Encoding: ASCII * Example: Amsterdam &#x3D; AMS * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].depart_airport&#x60;
+        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport. This field is required if the airline data includes leg details.  * Encoding: ASCII * Example: Amsterdam &#x3D; AMS * Must contain only letters (A-Z, a-z). * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].depart_airport&#x60;
         /// </summary>
-        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport. This field is required if the airline data includes leg details.  * Encoding: ASCII * Example: Amsterdam = AMS * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].depart_airport`</value>
+        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport. This field is required if the airline data includes leg details.  * Encoding: ASCII * Example: Amsterdam = AMS * Must contain only letters (A-Z, a-z). * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].depart_airport`</value>
         [JsonPropertyName("departureAirportCode")]
         public string? DepartureAirportCode { get { return this._DepartureAirportCodeOption; } set { this._DepartureAirportCodeOption = new(value); } }
 
@@ -120,9 +120,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _DestinationAirportCodeOption { get; private set; }
 
         /// <summary>
-        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport. This field is required if the airline data includes leg details. * Example: Amsterdam &#x3D; AMS * Encoding: ASCII * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].destination_code&#x60;
+        /// The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport. This field is required if the airline data includes leg details. * Example: Amsterdam &#x3D; AMS * Encoding: ASCII * Must contain only letters (A-Z, a-z). * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].destination_code&#x60;
         /// </summary>
-        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport. This field is required if the airline data includes leg details. * Example: Amsterdam = AMS * Encoding: ASCII * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].destination_code`</value>
+        /// <value>The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport. This field is required if the airline data includes leg details. * Example: Amsterdam = AMS * Encoding: ASCII * Must contain only letters (A-Z, a-z). * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].destination_code`</value>
         [JsonPropertyName("destinationAirportCode")]
         public string? DestinationAirportCode { get { return this._DestinationAirportCodeOption; } set { this._DestinationAirportCodeOption = new(value); } }
 
@@ -148,9 +148,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _FlightNumberOption { get; private set; }
 
         /// <summary>
-        /// The flight identifier. * minLength: 1 character * maxLength: 5 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].flight_number&#x60;
+        /// The flight identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 5 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.leg[N].flight_number&#x60;
         /// </summary>
-        /// <value>The flight identifier. * minLength: 1 character * maxLength: 5 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].flight_number`</value>
+        /// <value>The flight identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 5 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].flight_number`</value>
         [JsonPropertyName("flightNumber")]
         public string? FlightNumber { get { return this._FlightNumberOption; } set { this._FlightNumberOption = new(value); } }
 

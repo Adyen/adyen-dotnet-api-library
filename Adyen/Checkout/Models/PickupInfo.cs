@@ -50,9 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CityOption { get; private set; }
 
         /// <summary>
-        /// The city where the car is rented. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.locationCity&#x60;
+        /// The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.locationCity&#x60;
         /// </summary>
-        /// <value>The city where the car is rented. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationCity`</value>
+        /// <value>The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationCity`</value>
         [JsonPropertyName("city")]
         public string? City { get { return this._CityOption; } set { this._CityOption = new(value); } }
 
@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CountryCodeOption { get; private set; }
 
         /// <summary>
-        /// The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters * **additionalData key:** &#x60;carRental.locationCountry&#x60;
+        /// The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:** &#x60;carRental.locationCountry&#x60;
         /// </summary>
-        /// <value>The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters * **additionalData key:** `carRental.locationCountry`</value>
+        /// <value>The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:** `carRental.locationCountry`</value>
         [JsonPropertyName("countryCode")]
         public string? CountryCode { get { return this._CountryCodeOption; } set { this._CountryCodeOption = new(value); } }
 
@@ -92,9 +92,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _StateOrProvinceOption { get; private set; }
 
         /// <summary>
-        /// The state or province where the car is rented. * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.locationStateProvince&#x60;
+        /// The state or province where the car is rented. * maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.locationStateProvince&#x60;
         /// </summary>
-        /// <value>The state or province where the car is rented. * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationStateProvince`</value>
+        /// <value>The state or province where the car is rented. * maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationStateProvince`</value>
         [JsonPropertyName("stateOrProvince")]
         public string? StateOrProvince { get { return this._StateOrProvinceOption; } set { this._StateOrProvinceOption = new(value); } }
 

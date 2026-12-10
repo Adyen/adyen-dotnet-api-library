@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _FirstNameOption { get; private set; }
 
         /// <summary>
-        /// The passenger&#39;s first name. &gt; This field is required if the airline data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:** &#x60;airline.passenger[N].first_name&#x60;
+        /// The passenger&#39;s first name. &gt; This field is required if the airline data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , : &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].first_name&#x60;
         /// </summary>
-        /// <value>The passenger's first name. > This field is required if the airline data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:** `airline.passenger[N].first_name`</value>
+        /// <value>The passenger's first name. > This field is required if the airline data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -` * **additionalData key:** `airline.passenger[N].first_name`</value>
         [JsonPropertyName("firstName")]
         public string? FirstName { get { return this._FirstNameOption; } set { this._FirstNameOption = new(value); } }
 
@@ -78,9 +78,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _LastNameOption { get; private set; }
 
         /// <summary>
-        /// The passenger&#39;s last name. &gt; This field is required if the airline data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:** &#x60;airline.passenger[N].last_name&#x60;
+        /// The passenger&#39;s last name. &gt; This field is required if the airline data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , : &amp; -&#x60; * **additionalData key:** &#x60;airline.passenger[N].last_name&#x60;
         /// </summary>
-        /// <value>The passenger's last name. > This field is required if the airline data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:** `airline.passenger[N].last_name`</value>
+        /// <value>The passenger's last name. > This field is required if the airline data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -` * **additionalData key:** `airline.passenger[N].last_name`</value>
         [JsonPropertyName("lastName")]
         public string? LastName { get { return this._LastNameOption; } set { this._LastNameOption = new(value); } }
 
@@ -106,9 +106,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _TravellerTypeOption { get; private set; }
 
         /// <summary>
-        /// The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3 characters * maxLength: 6 characters * **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
+        /// The IATA passenger type code (PTC). * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 3 characters * maxLength: 6 characters * **additionalData key:** &#x60;airline.passenger[N].traveller_type&#x60;
         /// </summary>
-        /// <value>The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3 characters * maxLength: 6 characters * **additionalData key:** `airline.passenger[N].traveller_type`</value>
+        /// <value>The IATA passenger type code (PTC). * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 3 characters * maxLength: 6 characters * **additionalData key:** `airline.passenger[N].traveller_type`</value>
         [JsonPropertyName("travellerType")]
         public string? TravellerType { get { return this._TravellerTypeOption; } set { this._TravellerTypeOption = new(value); } }
 
