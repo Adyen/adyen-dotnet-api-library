@@ -1,8 +1,8 @@
 {
   "service": "transferwebhooks",
   "project": "dotnet",
-  "generatedAt": "2026-11-06T10:34:11Z",
-  "openapiCommitSha": "e7986c7dad1253fed107c4e7b90716497165b86d",
-  "automationCommitSha": "ae7e57613c3a29391a4adb4ff02e9ddda4611b16",
-  "libraryCommitSha": "3f282791fd2502a420b2006c70eed7bf1271fac1"
+  "generatedAt": "2026-12-15T13:29:17Z",
+  "openapiCommitSha": "ed4694bce0337dc7a9b175d8b640a17ceb7fbfd4",
+  "automationCommitSha": "9872e44709a9bc04da59f3d6e48b97f33a3fbf97",
+  "libraryCommitSha": "b3b19f26b8dd8d510f7d07046f58bf9d4821b9c0"
 }
