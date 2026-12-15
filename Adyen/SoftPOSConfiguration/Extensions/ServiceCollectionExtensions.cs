@@ -44,7 +44,7 @@ namespace Adyen.SoftPOSConfiguration.Extensions
 
 
         /// <summary>
-        /// Add <see cref="SessionAuthenticationService"/> as the implementation of <see cref="ISessionAuthenticationService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="SessionAuthenticationService"/> and its legacy interface <see cref="ISessionAuthenticationService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.SoftPOSConfiguration.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<SessionAuthenticationService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

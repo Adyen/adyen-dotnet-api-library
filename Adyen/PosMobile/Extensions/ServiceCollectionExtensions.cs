@@ -44,7 +44,7 @@ namespace Adyen.PosMobile.Extensions
 
 
         /// <summary>
-        /// Add <see cref="PosMobileService"/> as the implementation of <see cref="IPosMobileService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="PosMobileService"/> and its legacy interface <see cref="IPosMobileService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.PosMobile.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<PosMobileService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

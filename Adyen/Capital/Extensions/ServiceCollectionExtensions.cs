@@ -47,7 +47,7 @@ namespace Adyen.Capital.Extensions
 
 
         /// <summary>
-        /// Add <see cref="DynamicOffersService"/> as the implementation of <see cref="IDynamicOffersService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="DynamicOffersService"/> and its legacy interface <see cref="IDynamicOffersService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -63,12 +63,13 @@ namespace Adyen.Capital.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<DynamicOffersService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="GrantAccountsService"/> as the implementation of <see cref="IGrantAccountsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="GrantAccountsService"/> and its legacy interface <see cref="IGrantAccountsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -84,12 +85,13 @@ namespace Adyen.Capital.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<GrantAccountsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="GrantOffersService"/> as the implementation of <see cref="IGrantOffersService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="GrantOffersService"/> and its legacy interface <see cref="IGrantOffersService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -105,12 +107,13 @@ namespace Adyen.Capital.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<GrantOffersService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="GrantsService"/> as the implementation of <see cref="IGrantsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="GrantsService"/> and its legacy interface <see cref="IGrantsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -126,6 +129,7 @@ namespace Adyen.Capital.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<GrantsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

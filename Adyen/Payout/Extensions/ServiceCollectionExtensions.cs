@@ -46,7 +46,7 @@ namespace Adyen.Payout.Extensions
 
 
         /// <summary>
-        /// Add <see cref="InitializationService"/> as the implementation of <see cref="IInitializationService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="InitializationService"/> and its legacy interface <see cref="IInitializationService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -62,12 +62,13 @@ namespace Adyen.Payout.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<InitializationService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="InstantPayoutsService"/> as the implementation of <see cref="IInstantPayoutsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="InstantPayoutsService"/> and its legacy interface <see cref="IInstantPayoutsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -83,12 +84,13 @@ namespace Adyen.Payout.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<InstantPayoutsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="ReviewingService"/> as the implementation of <see cref="IReviewingService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="ReviewingService"/> and its legacy interface <see cref="IReviewingService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -104,6 +106,7 @@ namespace Adyen.Payout.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<ReviewingService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

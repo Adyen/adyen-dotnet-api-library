@@ -44,7 +44,7 @@ namespace Adyen.PaymentsApp.Extensions
 
 
         /// <summary>
-        /// Add <see cref="PaymentsAppService"/> as the implementation of <see cref="IPaymentsAppService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="PaymentsAppService"/> and its legacy interface <see cref="IPaymentsAppService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.PaymentsApp.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<PaymentsAppService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

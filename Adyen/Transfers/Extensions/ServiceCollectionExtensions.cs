@@ -47,7 +47,7 @@ namespace Adyen.Transfers.Extensions
 
 
         /// <summary>
-        /// Add <see cref="CapitalService"/> as the implementation of <see cref="ICapitalService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="CapitalService"/> and its legacy interface <see cref="ICapitalService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -63,12 +63,13 @@ namespace Adyen.Transfers.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<CapitalService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="CashOutService"/> as the implementation of <see cref="ICashOutService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="CashOutService"/> and its legacy interface <see cref="ICashOutService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -84,12 +85,13 @@ namespace Adyen.Transfers.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<CashOutService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TransactionsService"/> as the implementation of <see cref="ITransactionsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TransactionsService"/> and its legacy interface <see cref="ITransactionsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -105,12 +107,13 @@ namespace Adyen.Transfers.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TransactionsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TransfersService"/> as the implementation of <see cref="ITransfersService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TransfersService"/> and its legacy interface <see cref="ITransfersService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -126,6 +129,7 @@ namespace Adyen.Transfers.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TransfersService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

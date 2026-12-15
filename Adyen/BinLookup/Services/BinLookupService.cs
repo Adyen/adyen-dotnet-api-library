@@ -29,9 +29,10 @@ using System.Diagnostics.CodeAnalysis;
 namespace Adyen.BinLookup.Services
 {
     /// <summary>
-    /// Represents a collection of functions to interact with the API endpoints.
-    /// This class is registered as transient.
+    /// Deprecated. Use <see cref="BinLookupService"/> instead.
+    /// This interface will be removed in the next major release.
     /// </summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     public interface IBinLookupService : IAdyenApiService
     {
         /// <summary>

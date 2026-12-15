@@ -29,9 +29,10 @@ using System.Diagnostics.CodeAnalysis;
 namespace Adyen.BalanceControl.Services
 {
     /// <summary>
-    /// Represents a collection of functions to interact with the API endpoints.
-    /// This class is registered as transient.
+    /// Deprecated. Use <see cref="BalanceControlService"/> instead.
+    /// This interface will be removed in the next major release.
     /// </summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     public interface IBalanceControlService : IAdyenApiService
     {
         /// <summary>

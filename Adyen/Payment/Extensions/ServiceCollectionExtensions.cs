@@ -45,7 +45,7 @@ namespace Adyen.Payment.Extensions
 
 
         /// <summary>
-        /// Add <see cref="ModificationsService"/> as the implementation of <see cref="IModificationsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="ModificationsService"/> and its legacy interface <see cref="IModificationsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -61,12 +61,13 @@ namespace Adyen.Payment.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<ModificationsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="PaymentsService"/> as the implementation of <see cref="IPaymentsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="PaymentsService"/> and its legacy interface <see cref="IPaymentsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -82,6 +83,7 @@ namespace Adyen.Payment.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<PaymentsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

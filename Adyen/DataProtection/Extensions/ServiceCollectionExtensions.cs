@@ -44,7 +44,7 @@ namespace Adyen.DataProtection.Extensions
 
 
         /// <summary>
-        /// Add <see cref="DataProtectionService"/> as the implementation of <see cref="IDataProtectionService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="DataProtectionService"/> and its legacy interface <see cref="IDataProtectionService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.DataProtection.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<DataProtectionService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

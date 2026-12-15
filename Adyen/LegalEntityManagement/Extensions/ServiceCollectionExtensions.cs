@@ -51,7 +51,7 @@ namespace Adyen.LegalEntityManagement.Extensions
 
 
         /// <summary>
-        /// Add <see cref="BusinessLinesService"/> as the implementation of <see cref="IBusinessLinesService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="BusinessLinesService"/> and its legacy interface <see cref="IBusinessLinesService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -67,12 +67,13 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<BusinessLinesService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="DocumentsService"/> as the implementation of <see cref="IDocumentsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="DocumentsService"/> and its legacy interface <see cref="IDocumentsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -88,12 +89,13 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<DocumentsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="HostedOnboardingService"/> as the implementation of <see cref="IHostedOnboardingService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="HostedOnboardingService"/> and its legacy interface <see cref="IHostedOnboardingService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -109,12 +111,13 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<HostedOnboardingService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="LegalEntitiesService"/> as the implementation of <see cref="ILegalEntitiesService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="LegalEntitiesService"/> and its legacy interface <see cref="ILegalEntitiesService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -130,12 +133,13 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<LegalEntitiesService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="PCIQuestionnairesService"/> as the implementation of <see cref="IPCIQuestionnairesService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="PCIQuestionnairesService"/> and its legacy interface <see cref="IPCIQuestionnairesService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -151,12 +155,13 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<PCIQuestionnairesService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TaxEDeliveryConsentService"/> as the implementation of <see cref="ITaxEDeliveryConsentService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TaxEDeliveryConsentService"/> and its legacy interface <see cref="ITaxEDeliveryConsentService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -172,12 +177,13 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TaxEDeliveryConsentService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TermsOfServiceService"/> as the implementation of <see cref="ITermsOfServiceService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TermsOfServiceService"/> and its legacy interface <see cref="ITermsOfServiceService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -193,12 +199,13 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TermsOfServiceService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TransferInstrumentsService"/> as the implementation of <see cref="ITransferInstrumentsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TransferInstrumentsService"/> and its legacy interface <see cref="ITransferInstrumentsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -214,6 +221,7 @@ namespace Adyen.LegalEntityManagement.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TransferInstrumentsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

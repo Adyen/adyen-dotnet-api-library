@@ -44,7 +44,7 @@ namespace Adyen.StoredValue.Extensions
 
 
         /// <summary>
-        /// Add <see cref="StoredValueService"/> as the implementation of <see cref="IStoredValueService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="StoredValueService"/> and its legacy interface <see cref="IStoredValueService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.StoredValue.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<StoredValueService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
