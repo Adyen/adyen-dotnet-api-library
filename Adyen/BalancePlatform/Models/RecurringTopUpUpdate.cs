@@ -198,14 +198,14 @@ namespace Adyen.BalancePlatform.Models
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _ReferenceForBeneficiaryOption { get; private set; }
+        public Option<string?> _ReferenceForBeneficiaryOption { get; private set; }
 
         /// <summary>
         ///  A reference that is sent to the recipient. This reference is also sent in all webhooks related to the transfer, so you can use it to track statuses for both parties involved in the funds movement.   Supported characters: **a-z**, **A-Z**, **0-9**.
         /// </summary>
         /// <value> A reference that is sent to the recipient. This reference is also sent in all webhooks related to the transfer, so you can use it to track statuses for both parties involved in the funds movement.   Supported characters: **a-z**, **A-Z**, **0-9**.</value>
         [JsonPropertyName("referenceForBeneficiary")]
-        public Object? ReferenceForBeneficiary { get { return this._ReferenceForBeneficiaryOption; } set { this._ReferenceForBeneficiaryOption = new(value); } }
+        public string? ReferenceForBeneficiary { get { return this._ReferenceForBeneficiaryOption; } set { this._ReferenceForBeneficiaryOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="TopUpAmount"/> will be populated.
@@ -274,7 +274,7 @@ namespace Adyen.BalancePlatform.Models
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> description = default;
-            Option<Object?> referenceForBeneficiary = default;
+            Option<string?> referenceForBeneficiary = default;
             Option<RecurringTopUpUpdate.StatusEnum?> status = default;
             Option<TopUpAmountUpdate?> topUpAmount = default;
             Option<TriggerUpdate?> trigger = default;
@@ -298,7 +298,7 @@ namespace Adyen.BalancePlatform.Models
                             description = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "referenceForBeneficiary":
-                            referenceForBeneficiary = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            referenceForBeneficiary = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
@@ -363,18 +363,18 @@ namespace Adyen.BalancePlatform.Models
 
             if (recurringTopUpUpdate._ReferenceForBeneficiaryOption.IsSet)
                 if (recurringTopUpUpdate._ReferenceForBeneficiaryOption.Value != null)
-                {
-                    writer.WritePropertyName("referenceForBeneficiary");
-                    JsonSerializer.Serialize(writer, recurringTopUpUpdate.ReferenceForBeneficiary, jsonSerializerOptions);
-                }
+                    if (recurringTopUpUpdate.ReferenceForBeneficiary != null)
+                    writer.WriteString("referenceForBeneficiary", recurringTopUpUpdate.ReferenceForBeneficiary);
                 else
                     writer.WriteNull("referenceForBeneficiary");
-            if (recurringTopUpUpdate._StatusOption.IsSet && recurringTopUpUpdate.Status != null) 
-            {
-                string? statusRawValue = RecurringTopUpUpdate.StatusEnum.ToJsonValue(recurringTopUpUpdate._StatusOption.Value!.Value);
-                writer.WriteString("status", statusRawValue);
+
+            if (recurringTopUpUpdate._StatusOption.IsSet) {
+                var statusRawValue = RecurringTopUpUpdate.StatusEnum.ToJsonValue(recurringTopUpUpdate._StatusOption.Value);
+                if (statusRawValue != null)
+                    writer.WriteString("status", statusRawValue);
+                else
+                    writer.WriteNull("status");
             }
-            
             if (recurringTopUpUpdate._TopUpAmountOption.IsSet)
             {
                 writer.WritePropertyName("topUpAmount");
