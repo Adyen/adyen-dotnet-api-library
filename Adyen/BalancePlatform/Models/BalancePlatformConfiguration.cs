@@ -78,13 +78,6 @@ namespace Adyen.BalancePlatform.Models
         public string? UserSettlementTime { get; set; }
 
         /// <summary>
-        /// The timezone of the &#x60;userSettlementTime&#x60;.
-        /// </summary>
-        /// <value>The timezone of the `userSettlementTime`.</value>
-        [JsonPropertyName("userSettlementTimeZone")]
-        public string? UserSettlementTimeZone { get; set; }
-
-        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="AutomaticApplication"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -280,6 +273,20 @@ namespace Adyen.BalancePlatform.Models
         public DateTimeOffset? UpdatedAt { get { return this._UpdatedAtOption; } set { this._UpdatedAtOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="UserSettlementTimeZone"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _UserSettlementTimeZoneOption { get; private set; }
+
+        /// <summary>
+        /// The timezone of the &#x60;userSettlementTime&#x60;.
+        /// </summary>
+        /// <value>The timezone of the `userSettlementTime`.</value>
+        [JsonPropertyName("userSettlementTimeZone")]
+        public string? UserSettlementTimeZone { get { return this._UserSettlementTimeZoneOption; } set { this._UserSettlementTimeZoneOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -292,7 +299,6 @@ namespace Adyen.BalancePlatform.Models
             sb.Append("  PayoutScheduleDescription: ").Append(PayoutScheduleDescription).Append("\n");
             sb.Append("  UserSettlementDelay: ").Append(UserSettlementDelay).Append("\n");
             sb.Append("  UserSettlementTime: ").Append(UserSettlementTime).Append("\n");
-            sb.Append("  UserSettlementTimeZone: ").Append(UserSettlementTimeZone).Append("\n");
             sb.Append("  AutomaticApplication: ").Append(AutomaticApplication).Append("\n");
             sb.Append("  CountryCode: ").Append(CountryCode).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
@@ -307,6 +313,7 @@ namespace Adyen.BalancePlatform.Models
             sb.Append("  MinPayoutAmount: ").Append(MinPayoutAmount).Append("\n");
             sb.Append("  RetainedAmount: ").Append(RetainedAmount).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  UserSettlementTimeZone: ").Append(UserSettlementTimeZone).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -349,7 +356,6 @@ namespace Adyen.BalancePlatform.Models
             Option<string?> payoutScheduleDescription = default;
             Option<int?> userSettlementDelay = default;
             Option<string?> userSettlementTime = default;
-            Option<string?> userSettlementTimeZone = default;
             Option<bool?> automaticApplication = default;
             Option<string?> countryCode = default;
             Option<string?> currency = default;
@@ -364,6 +370,7 @@ namespace Adyen.BalancePlatform.Models
             Option<long?> minPayoutAmount = default;
             Option<long?> retainedAmount = default;
             Option<DateTimeOffset?> updatedAt = default;
+            Option<string?> userSettlementTimeZone = default;
 
             while (utf8JsonReader.Read())
             {
@@ -396,9 +403,6 @@ namespace Adyen.BalancePlatform.Models
                             break;
                         case "userSettlementTime":
                             userSettlementTime = new Option<string?>(utf8JsonReader.GetString()!);
-                            break;
-                        case "userSettlementTimeZone":
-                            userSettlementTimeZone = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "automaticApplication":
                             automaticApplication = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -442,6 +446,9 @@ namespace Adyen.BalancePlatform.Models
                         case "updatedAt":
                             updatedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "userSettlementTimeZone":
+                            userSettlementTimeZone = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         default:
                             break;
                     }
@@ -460,8 +467,6 @@ namespace Adyen.BalancePlatform.Models
                 balancePlatformConfiguration.UserSettlementDelay = userSettlementDelay.Value!.Value;
             if (userSettlementTime.IsSet)
                 balancePlatformConfiguration.UserSettlementTime = userSettlementTime.Value!;
-            if (userSettlementTimeZone.IsSet)
-                balancePlatformConfiguration.UserSettlementTimeZone = userSettlementTimeZone.Value!;
             if (automaticApplication.IsSet)
                 balancePlatformConfiguration.AutomaticApplication = automaticApplication.Value;
             if (countryCode.IsSet)
@@ -490,6 +495,8 @@ namespace Adyen.BalancePlatform.Models
                 balancePlatformConfiguration.RetainedAmount = retainedAmount.Value;
             if (updatedAt.IsSet)
                 balancePlatformConfiguration.UpdatedAt = updatedAt.Value;
+            if (userSettlementTimeZone.IsSet)
+                balancePlatformConfiguration.UserSettlementTimeZone = userSettlementTimeZone.Value;
             return balancePlatformConfiguration;
         }
 
@@ -531,9 +538,6 @@ namespace Adyen.BalancePlatform.Models
 
             if (balancePlatformConfiguration.UserSettlementTime != null)
                 writer.WriteString("userSettlementTime", balancePlatformConfiguration.UserSettlementTime);
-
-            if (balancePlatformConfiguration.UserSettlementTimeZone != null)
-                writer.WriteString("userSettlementTimeZone", balancePlatformConfiguration.UserSettlementTimeZone);
 
             if (balancePlatformConfiguration._AutomaticApplicationOption.IsSet)
                 if (balancePlatformConfiguration._AutomaticApplicationOption.Value != null)
@@ -590,6 +594,10 @@ namespace Adyen.BalancePlatform.Models
             if (balancePlatformConfiguration._UpdatedAtOption.IsSet)
                 if (balancePlatformConfiguration._UpdatedAtOption.Value != null)
                     writer.WriteString("updatedAt", balancePlatformConfiguration._UpdatedAtOption.Value!.Value.ToString(UpdatedAtFormat));
+
+            if (balancePlatformConfiguration._UserSettlementTimeZoneOption.IsSet)
+                if (balancePlatformConfiguration.UserSettlementTimeZone != null)
+                    writer.WriteString("userSettlementTimeZone", balancePlatformConfiguration.UserSettlementTimeZone);
         }
     }
 }

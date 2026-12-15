@@ -202,112 +202,112 @@ namespace Adyen.BalancePlatform.Models
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _DescriptionOption { get; private set; }
+        public Option<string?> _DescriptionOption { get; private set; }
 
         /// <summary>
         /// The description used for all payouts initiated by this payout schedule.  Maximum length: 140 characters. If your description is longer, it may be truncated.  Default value: The &#x60;defaultDescription&#x60; from the balance platform schedule that you are applying.
         /// </summary>
         /// <value>The description used for all payouts initiated by this payout schedule.  Maximum length: 140 characters. If your description is longer, it may be truncated.  Default value: The `defaultDescription` from the balance platform schedule that you are applying.</value>
         [JsonPropertyName("description")]
-        public Object? Description { get { return this._DescriptionOption; } set { this._DescriptionOption = new(value); } }
+        public string? Description { get { return this._DescriptionOption; } set { this._DescriptionOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Enabled"/> will be populated.
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _EnabledOption { get; private set; }
+        public Option<bool?> _EnabledOption { get; private set; }
 
         /// <summary>
         /// Specifies whether the payout schedule is enabled immediately after it is created.
         /// </summary>
         /// <value>Specifies whether the payout schedule is enabled immediately after it is created.</value>
         [JsonPropertyName("enabled")]
-        public Object? Enabled { get { return this._EnabledOption; } set { this._EnabledOption = new(value); } }
+        public bool? Enabled { get { return this._EnabledOption; } set { this._EnabledOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="FrequencyValue"/> will be populated.
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _FrequencyValueOption { get; private set; }
+        public Option<int?> _FrequencyValueOption { get; private set; }
 
         /// <summary>
         /// The date of the month or day of the week when payouts are initiated. Allowed only if &#x60;frequency&#x60; is **monthly** or **weekly**.  Possible values if &#x60;frequency&#x60; is **monthly**: **[1 - 31]**. * If your specified date happens on a weekend, the payout is initiated on the next business day. * If your specified date (**29**, **30**, or **31**) does not exist in a month, the payout is initiated on the last day of that month.  Possible values if &#x60;frequency&#x60; is **weekly**: **[1 - 5]**.  Default value: The &#x60;defaultFrequencyValue&#x60; from the balance platform schedule that you are applying.
         /// </summary>
         /// <value>The date of the month or day of the week when payouts are initiated. Allowed only if `frequency` is **monthly** or **weekly**.  Possible values if `frequency` is **monthly**: **[1 - 31]**. * If your specified date happens on a weekend, the payout is initiated on the next business day. * If your specified date (**29**, **30**, or **31**) does not exist in a month, the payout is initiated on the last day of that month.  Possible values if `frequency` is **weekly**: **[1 - 5]**.  Default value: The `defaultFrequencyValue` from the balance platform schedule that you are applying.</value>
         [JsonPropertyName("frequencyValue")]
-        public Object? FrequencyValue { get { return this._FrequencyValueOption; } set { this._FrequencyValueOption = new(value); } }
+        public int? FrequencyValue { get { return this._FrequencyValueOption; } set { this._FrequencyValueOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="MaxPayoutAmount"/> will be populated.
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _MaxPayoutAmountOption { get; private set; }
+        public Option<long?> _MaxPayoutAmountOption { get; private set; }
 
         /// <summary>
         /// The maximum amount that can be paid out from balance accounts that use this payout schedule.  Default value: **0**
         /// </summary>
         /// <value>The maximum amount that can be paid out from balance accounts that use this payout schedule.  Default value: **0**</value>
         [JsonPropertyName("maxPayoutAmount")]
-        public Object? MaxPayoutAmount { get { return this._MaxPayoutAmountOption; } set { this._MaxPayoutAmountOption = new(value); } }
+        public long? MaxPayoutAmount { get { return this._MaxPayoutAmountOption; } set { this._MaxPayoutAmountOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="MinPayoutAmount"/> will be populated.
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _MinPayoutAmountOption { get; private set; }
+        public Option<long?> _MinPayoutAmountOption { get; private set; }
 
         /// <summary>
         /// The minimum amount that can be paid out from balance accounts that use this payout schedule.  Default value: **0**
         /// </summary>
         /// <value>The minimum amount that can be paid out from balance accounts that use this payout schedule.  Default value: **0**</value>
         [JsonPropertyName("minPayoutAmount")]
-        public Object? MinPayoutAmount { get { return this._MinPayoutAmountOption; } set { this._MinPayoutAmountOption = new(value); } }
+        public long? MinPayoutAmount { get { return this._MinPayoutAmountOption; } set { this._MinPayoutAmountOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Reference"/> will be populated.
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _ReferenceOption { get; private set; }
+        public Option<string?> _ReferenceOption { get; private set; }
 
         /// <summary>
         /// The merchant reference that will be shown only in the schedule.
         /// </summary>
         /// <value>The merchant reference that will be shown only in the schedule.</value>
         [JsonPropertyName("reference")]
-        public Object? Reference { get { return this._ReferenceOption; } set { this._ReferenceOption = new(value); } }
+        public string? Reference { get { return this._ReferenceOption; } set { this._ReferenceOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="ReferenceForBeneficiary"/> will be populated.
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _ReferenceForBeneficiaryOption { get; private set; }
+        public Option<string?> _ReferenceForBeneficiaryOption { get; private set; }
 
         /// <summary>
         /// The reference for beneficiary used for all payouts initiated by this payout schedule. This reference is sent to the recipient of the transfer and is included in all webhooks related to the payout.  Supported characters: **a-z**, **A-Z**, **0-9**, **-** and space. Spaces might be replaced with **-** if the recipient bank or payment infrastructure does not allow spaces.  Default value: The &#x60;defaultReferenceForBeneficiary&#x60; from the balance platform schedule that you are applying.
         /// </summary>
         /// <value>The reference for beneficiary used for all payouts initiated by this payout schedule. This reference is sent to the recipient of the transfer and is included in all webhooks related to the payout.  Supported characters: **a-z**, **A-Z**, **0-9**, **-** and space. Spaces might be replaced with **-** if the recipient bank or payment infrastructure does not allow spaces.  Default value: The `defaultReferenceForBeneficiary` from the balance platform schedule that you are applying.</value>
         [JsonPropertyName("referenceForBeneficiary")]
-        public Object? ReferenceForBeneficiary { get { return this._ReferenceForBeneficiaryOption; } set { this._ReferenceForBeneficiaryOption = new(value); } }
+        public string? ReferenceForBeneficiary { get { return this._ReferenceForBeneficiaryOption; } set { this._ReferenceForBeneficiaryOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="RetainedAmount"/> will be populated.
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _RetainedAmountOption { get; private set; }
+        public Option<long?> _RetainedAmountOption { get; private set; }
 
         /// <summary>
         /// The amount of funds that must remain available in the balance account after an execution of the payout schedule. If the funds in the balance account are less than the retained amount, the execution is not initiated.  Default value: **0**
         /// </summary>
         /// <value>The amount of funds that must remain available in the balance account after an execution of the payout schedule. If the funds in the balance account are less than the retained amount, the execution is not initiated.  Default value: **0**</value>
         [JsonPropertyName("retainedAmount")]
-        public Object? RetainedAmount { get { return this._RetainedAmountOption; } set { this._RetainedAmountOption = new(value); } }
+        public long? RetainedAmount { get { return this._RetainedAmountOption; } set { this._RetainedAmountOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="SalesDayClosingTime"/> will be populated.
@@ -385,15 +385,15 @@ namespace Adyen.BalancePlatform.Models
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<Object?> description = default;
-            Option<Object?> enabled = default;
+            Option<string?> description = default;
+            Option<bool?> enabled = default;
             Option<BalanceAccountConfigurationUpdate.FrequencyEnum?> frequency = default;
-            Option<Object?> frequencyValue = default;
-            Option<Object?> maxPayoutAmount = default;
-            Option<Object?> minPayoutAmount = default;
-            Option<Object?> reference = default;
-            Option<Object?> referenceForBeneficiary = default;
-            Option<Object?> retainedAmount = default;
+            Option<int?> frequencyValue = default;
+            Option<long?> maxPayoutAmount = default;
+            Option<long?> minPayoutAmount = default;
+            Option<string?> reference = default;
+            Option<string?> referenceForBeneficiary = default;
+            Option<long?> retainedAmount = default;
             Option<string?> salesDayClosingTime = default;
             Option<string?> transferInstrumentId = default;
 
@@ -413,32 +413,32 @@ namespace Adyen.BalancePlatform.Models
                     switch (jsonPropertyName)
                     {
                         case "description":
-                            description = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            description = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "enabled":
-                            enabled = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            enabled = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "frequency":
                             string? frequencyRawValue = utf8JsonReader.GetString();
                             frequency = new Option<BalanceAccountConfigurationUpdate.FrequencyEnum?>(BalanceAccountConfigurationUpdate.FrequencyEnum.FromStringOrDefault(frequencyRawValue) ?? (BalanceAccountConfigurationUpdate.FrequencyEnum)frequencyRawValue);
                             break;
                         case "frequencyValue":
-                            frequencyValue = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            frequencyValue = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "maxPayoutAmount":
-                            maxPayoutAmount = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            maxPayoutAmount = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
                         case "minPayoutAmount":
-                            minPayoutAmount = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            minPayoutAmount = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
                         case "reference":
-                            reference = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            reference = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "referenceForBeneficiary":
-                            referenceForBeneficiary = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            referenceForBeneficiary = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "retainedAmount":
-                            retainedAmount = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            retainedAmount = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
                             break;
                         case "salesDayClosingTime":
                             salesDayClosingTime = new Option<string?>(utf8JsonReader.GetString()!);
@@ -507,20 +507,18 @@ namespace Adyen.BalancePlatform.Models
             
             if (balanceAccountConfigurationUpdate._DescriptionOption.IsSet)
                 if (balanceAccountConfigurationUpdate._DescriptionOption.Value != null)
-                {
-                    writer.WritePropertyName("description");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.Description, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate.Description != null)
+                    writer.WriteString("description", balanceAccountConfigurationUpdate.Description);
                 else
                     writer.WriteNull("description");
+
             if (balanceAccountConfigurationUpdate._EnabledOption.IsSet)
                 if (balanceAccountConfigurationUpdate._EnabledOption.Value != null)
-                {
-                    writer.WritePropertyName("enabled");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.Enabled, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate._EnabledOption.Value != null)
+                    writer.WriteBoolean("enabled", balanceAccountConfigurationUpdate._EnabledOption.Value!.Value);
                 else
                     writer.WriteNull("enabled");
+
             if (balanceAccountConfigurationUpdate._FrequencyOption.IsSet && balanceAccountConfigurationUpdate.Frequency != null) 
             {
                 string? frequencyRawValue = BalanceAccountConfigurationUpdate.FrequencyEnum.ToJsonValue(balanceAccountConfigurationUpdate._FrequencyOption.Value!.Value);
@@ -529,52 +527,46 @@ namespace Adyen.BalancePlatform.Models
             
             if (balanceAccountConfigurationUpdate._FrequencyValueOption.IsSet)
                 if (balanceAccountConfigurationUpdate._FrequencyValueOption.Value != null)
-                {
-                    writer.WritePropertyName("frequencyValue");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.FrequencyValue, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate._FrequencyValueOption.Value != null)
+                    writer.WriteNumber("frequencyValue", balanceAccountConfigurationUpdate._FrequencyValueOption.Value!.Value);
                 else
                     writer.WriteNull("frequencyValue");
+
             if (balanceAccountConfigurationUpdate._MaxPayoutAmountOption.IsSet)
                 if (balanceAccountConfigurationUpdate._MaxPayoutAmountOption.Value != null)
-                {
-                    writer.WritePropertyName("maxPayoutAmount");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.MaxPayoutAmount, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate._MaxPayoutAmountOption.Value != null)
+                    writer.WriteNumber("maxPayoutAmount", balanceAccountConfigurationUpdate._MaxPayoutAmountOption.Value!.Value);
                 else
                     writer.WriteNull("maxPayoutAmount");
+
             if (balanceAccountConfigurationUpdate._MinPayoutAmountOption.IsSet)
                 if (balanceAccountConfigurationUpdate._MinPayoutAmountOption.Value != null)
-                {
-                    writer.WritePropertyName("minPayoutAmount");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.MinPayoutAmount, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate._MinPayoutAmountOption.Value != null)
+                    writer.WriteNumber("minPayoutAmount", balanceAccountConfigurationUpdate._MinPayoutAmountOption.Value!.Value);
                 else
                     writer.WriteNull("minPayoutAmount");
+
             if (balanceAccountConfigurationUpdate._ReferenceOption.IsSet)
                 if (balanceAccountConfigurationUpdate._ReferenceOption.Value != null)
-                {
-                    writer.WritePropertyName("reference");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.Reference, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate.Reference != null)
+                    writer.WriteString("reference", balanceAccountConfigurationUpdate.Reference);
                 else
                     writer.WriteNull("reference");
+
             if (balanceAccountConfigurationUpdate._ReferenceForBeneficiaryOption.IsSet)
                 if (balanceAccountConfigurationUpdate._ReferenceForBeneficiaryOption.Value != null)
-                {
-                    writer.WritePropertyName("referenceForBeneficiary");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.ReferenceForBeneficiary, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate.ReferenceForBeneficiary != null)
+                    writer.WriteString("referenceForBeneficiary", balanceAccountConfigurationUpdate.ReferenceForBeneficiary);
                 else
                     writer.WriteNull("referenceForBeneficiary");
+
             if (balanceAccountConfigurationUpdate._RetainedAmountOption.IsSet)
                 if (balanceAccountConfigurationUpdate._RetainedAmountOption.Value != null)
-                {
-                    writer.WritePropertyName("retainedAmount");
-                    JsonSerializer.Serialize(writer, balanceAccountConfigurationUpdate.RetainedAmount, jsonSerializerOptions);
-                }
+                    if (balanceAccountConfigurationUpdate._RetainedAmountOption.Value != null)
+                    writer.WriteNumber("retainedAmount", balanceAccountConfigurationUpdate._RetainedAmountOption.Value!.Value);
                 else
                     writer.WriteNull("retainedAmount");
+
             if (balanceAccountConfigurationUpdate._SalesDayClosingTimeOption.IsSet)
                 if (balanceAccountConfigurationUpdate.SalesDayClosingTime != null)
                     writer.WriteString("salesDayClosingTime", balanceAccountConfigurationUpdate.SalesDayClosingTime);

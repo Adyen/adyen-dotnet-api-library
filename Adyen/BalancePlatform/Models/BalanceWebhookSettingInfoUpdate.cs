@@ -410,7 +410,7 @@ namespace Adyen.BalancePlatform.Models
                     switch (jsonPropertyName)
                     {
                         case "conditions":
-                            conditions = new Option<List<Condition>?>(JsonSerializer.Deserialize<List<Condition>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            conditions = new Option<List<Condition>?>(JsonSerializer.Deserialize<List<Condition>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "currency":
                             currency = new Option<string?>(utf8JsonReader.GetString()!);
@@ -474,10 +474,13 @@ namespace Adyen.BalancePlatform.Models
         {
             
             if (balanceWebhookSettingInfoUpdate._ConditionsOption.IsSet)
-            {
-                writer.WritePropertyName("conditions");
-                JsonSerializer.Serialize(writer, balanceWebhookSettingInfoUpdate.Conditions, jsonSerializerOptions);
-            }
+                if (balanceWebhookSettingInfoUpdate._ConditionsOption.Value != null)
+                {
+                    writer.WritePropertyName("conditions");
+                    JsonSerializer.Serialize(writer, balanceWebhookSettingInfoUpdate.Conditions, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("conditions");
             if (balanceWebhookSettingInfoUpdate._CurrencyOption.IsSet)
                 if (balanceWebhookSettingInfoUpdate.Currency != null)
                     writer.WriteString("currency", balanceWebhookSettingInfoUpdate.Currency);

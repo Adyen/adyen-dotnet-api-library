@@ -47,14 +47,14 @@ namespace Adyen.BalancePlatform.Models
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Object?> _PaymentInstrumentIdOption { get; private set; }
+        public Option<string?> _PaymentInstrumentIdOption { get; private set; }
 
         /// <summary>
         /// The unique identifier of the payment instrument linked to the mandate.
         /// </summary>
         /// <value>The unique identifier of the payment instrument linked to the mandate.</value>
         [JsonPropertyName("paymentInstrumentId")]
-        public Object? PaymentInstrumentId { get { return this._PaymentInstrumentIdOption; } set { this._PaymentInstrumentIdOption = new(value); } }
+        public string? PaymentInstrumentId { get { return this._PaymentInstrumentIdOption; } set { this._PaymentInstrumentIdOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -92,7 +92,7 @@ namespace Adyen.BalancePlatform.Models
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<Object?> paymentInstrumentId = default;
+            Option<string?> paymentInstrumentId = default;
 
             while (utf8JsonReader.Read())
             {
@@ -110,7 +110,7 @@ namespace Adyen.BalancePlatform.Models
                     switch (jsonPropertyName)
                     {
                         case "paymentInstrumentId":
-                            paymentInstrumentId = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                            paymentInstrumentId = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         default:
                             break;
@@ -153,10 +153,8 @@ namespace Adyen.BalancePlatform.Models
             
             if (mandateUpdate._PaymentInstrumentIdOption.IsSet)
                 if (mandateUpdate._PaymentInstrumentIdOption.Value != null)
-                {
-                    writer.WritePropertyName("paymentInstrumentId");
-                    JsonSerializer.Serialize(writer, mandateUpdate.PaymentInstrumentId, jsonSerializerOptions);
-                }
+                    if (mandateUpdate.PaymentInstrumentId != null)
+                    writer.WriteString("paymentInstrumentId", mandateUpdate.PaymentInstrumentId);
                 else
                     writer.WriteNull("paymentInstrumentId");
         }
