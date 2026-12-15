@@ -51,7 +51,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalanceAccountLevelService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<TransferLimitsBalanceAccountLevelService>();
 
             // Act
             ICreateTransferLimitApiResponse response =
@@ -89,7 +89,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalanceAccountLevelService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<TransferLimitsBalanceAccountLevelService>();
 
             // Act
             IGetTransferLimitsApiResponse response = await service.GetTransferLimitsAsync(BalanceAccountId);
@@ -127,7 +127,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalanceAccountLevelService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<TransferLimitsBalanceAccountLevelService>();
 
             // Act
             IGetCurrentTransferLimitsApiResponse response = await service.GetCurrentTransferLimitsAsync(BalanceAccountId);
@@ -165,7 +165,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalanceAccountLevelService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<TransferLimitsBalanceAccountLevelService>();
 
             // Act
             IGetSpecificTransferLimitApiResponse response =
@@ -198,7 +198,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 return new HttpResponseMessage(HttpStatusCode.Accepted);
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalanceAccountLevelService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<TransferLimitsBalanceAccountLevelService>();
 
             // Act
             IApprovePendingTransferLimitsApiResponse response =
@@ -227,7 +227,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 return new HttpResponseMessage(HttpStatusCode.NoContent);
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalanceAccountLevelService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<TransferLimitsBalanceAccountLevelService>();
 
             // Act
             IDeletePendingTransferLimitApiResponse response =

@@ -41,7 +41,7 @@ namespace Adyen.Test.Transfers
                 })
                 .Build();
 
-            var transfersService = testHost.Services.GetRequiredService<ITransfersService>();
+            var transfersService = testHost.Services.GetRequiredService<TransfersService>();
             var transferInfo = new TransferInfo
             {
                 Amount = new Amount { Currency = "EUR", Value = 110000 },
@@ -94,7 +94,7 @@ namespace Adyen.Test.Transfers
                 })
                 .Build();
 
-            var transfersService = testHost.Services.GetRequiredService<ITransfersService>();
+            var transfersService = testHost.Services.GetRequiredService<TransfersService>();
             var transferInfo = new TransferInfo
             {
                 Amount = new Amount { Currency = "EUR", Value = 110000 },

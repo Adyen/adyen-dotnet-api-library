@@ -15,8 +15,6 @@ namespace Adyen.Test.Checkout
     [TestClass]
     public class PaymentsServiceTest
     {
-        public PaymentsServiceTest() { }
-
         [TestMethod]
         public async Task SessionsAsyncTest()
         {
@@ -33,7 +31,7 @@ namespace Adyen.Test.Checkout
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -44,7 +42,7 @@ namespace Adyen.Test.Checkout
                 })
                 .Build();
 
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
             var createCheckoutSessionRequest = new CreateCheckoutSessionRequest
             {
                 Amount = new Amount { Currency = "EUR", Value = 10000L },
@@ -99,7 +97,7 @@ namespace Adyen.Test.Checkout
                 })
                 .Build();
 
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
             var createCheckoutSessionRequest = new CreateCheckoutSessionRequest
             {
                 Amount = new Amount { Currency = "EUR", Value = 10000L },
@@ -159,7 +157,7 @@ namespace Adyen.Test.Checkout
                 })
                 .Build();
 
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
             // sessionResult includes special characters AND an ampersand to verify it
             // does not split into two query params
             string sessionResult = "AB1234+value/with!special=chars&extra";

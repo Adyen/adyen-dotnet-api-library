@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 })
                 .Build();
 
-            var directDebitMandatesService = testHost.Services.GetRequiredService<IDirectDebitMandatesService>();
+            var directDebitMandatesService = testHost.Services.GetRequiredService<DirectDebitMandatesService>();
 
             // Act
             IGetListOfMandatesApiResponse response = await directDebitMandatesService.GetListOfMandatesAsync(
@@ -90,7 +90,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 })
                 .Build();
 
-            var directDebitMandatesService = testHost.Services.GetRequiredService<IDirectDebitMandatesService>();
+            var directDebitMandatesService = testHost.Services.GetRequiredService<DirectDebitMandatesService>();
 
             // Act
             IGetMandateByIdApiResponse response = await directDebitMandatesService.GetMandateByIdAsync("MNDT7QXPLKT9R333640TX334709E");
@@ -133,7 +133,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 })
                 .Build();
 
-            var directDebitMandatesService = testHost.Services.GetRequiredService<IDirectDebitMandatesService>();
+            var directDebitMandatesService = testHost.Services.GetRequiredService<DirectDebitMandatesService>();
             var mandateUpdate = new MandateUpdate { PaymentInstrumentId = "PI43EKK334339T6N8X65688CS" };
 
             // Act
@@ -173,7 +173,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 })
                 .Build();
 
-            var directDebitMandatesService = testHost.Services.GetRequiredService<IDirectDebitMandatesService>();
+            var directDebitMandatesService = testHost.Services.GetRequiredService<DirectDebitMandatesService>();
 
             // Act
             ICancelMandateApiResponse response = await directDebitMandatesService.CancelMandateAsync("MNDT7QXPLKT9R333640TX334709E");

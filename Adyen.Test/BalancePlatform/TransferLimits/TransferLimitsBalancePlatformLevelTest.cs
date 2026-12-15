@@ -9,7 +9,6 @@ using Adyen.LegalEntityManagement.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NSubstitute;
 
 namespace Adyen.Test.BalancePlatform.TransferLimits
 {
@@ -17,7 +16,8 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
     public class TransferLimitsBalancePlatformLevelTest : BaseTest
     {
         private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly ITransferLimitsBalanceAccountLevelService _transferLimitsBalanceAccountLevelService;
+        private readonly HttpResponseMessage _response = new(HttpStatusCode.OK);
+        private readonly TransferLimitsBalanceAccountLevelService _transferLimitsBalanceAccountLevelService;
 
 
         public TransferLimitsBalancePlatformLevelTest()
@@ -30,11 +30,13 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                     options.AdyenApiKey = context.Configuration["ADYEN_API_KEY"];
                     options.Environment = AdyenEnvironment.Test;
                 });
+                services.AddTransferLimitsBalanceAccountLevelService(httpClientBuilderOptions: builder =>
+                    builder.ConfigurePrimaryHttpMessageHandler(() => new MockDelegatingHandler(_ => _response)));
             })
             .Build();
 
             _jsonSerializerOptionsProvider = host.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-            _transferLimitsBalanceAccountLevelService = Substitute.For<ITransferLimitsBalanceAccountLevelService>();
+            _transferLimitsBalanceAccountLevelService = host.Services.GetRequiredService<TransferLimitsBalanceAccountLevelService>();
 
         }
 
@@ -101,18 +103,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
         {
             string json = TestUtilities.GetTestFileContent("mocks/balanceplatform/TransferLimit.json");
             
-            _transferLimitsBalanceAccountLevelService.GetSpecificTransferLimitAsync(Arg.Any<string>(), Arg.Any<string>())
-                .Returns(
-                    Task.FromResult<IGetSpecificTransferLimitApiResponse>(
-                        new TransferLimitsBalanceAccountLevelService.GetSpecificTransferLimitApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<TransferLimitsBalanceAccountLevelService.GetSpecificTransferLimitApiResponse>>(),
-                            new HttpRequestMessage(), 
-                            new HttpResponseMessage(), 
-                            json, 
-                            "/balanceAccounts/BA1234567890/transferLimits/TRLI00000000000000000000000001", 
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
             
             IGetSpecificTransferLimitApiResponse response = await _transferLimitsBalanceAccountLevelService.GetSpecificTransferLimitAsync("BA1234567890","TRLI00000000000000000000000001");
             

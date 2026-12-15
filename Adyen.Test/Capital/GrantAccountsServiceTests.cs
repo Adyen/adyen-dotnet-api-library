@@ -45,7 +45,7 @@ namespace Adyen.Test.Capital
                 })
                 .Build();
 
-            var grantAccountsService = testHost.Services.GetRequiredService<IGrantAccountsService>();
+            var grantAccountsService = testHost.Services.GetRequiredService<GrantAccountsService>();
 
             // Act
             var response = await grantAccountsService.GetGrantAccountInformationAsync(id);

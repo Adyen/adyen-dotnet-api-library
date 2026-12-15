@@ -93,7 +93,7 @@ namespace Adyen.Test.Checkout
             });
 
             IHost testHost = CreateTestHost(mockHandler);
-            var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
+            var utilityService = testHost.Services.GetRequiredService<UtilityService>();
 
             // Act
             ICalculateTaxApiResponse response = await utilityService.CalculateTaxAsync(
@@ -147,7 +147,7 @@ namespace Adyen.Test.Checkout
                 });
 
             IHost testHost = CreateTestHost(mockHandler);
-            var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
+            var utilityService = testHost.Services.GetRequiredService<UtilityService>();
 
             // Act
             ICalculateTaxApiResponse response = await utilityService.CalculateTaxAsync(CreateCalculateTaxRequest());
@@ -182,7 +182,7 @@ namespace Adyen.Test.Checkout
             });
 
             IHost testHost = CreateTestHost(mockHandler);
-            var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
+            var utilityService = testHost.Services.GetRequiredService<UtilityService>();
 
             // Act
             IVerifyShopperTaxIdentificationApiResponse response = await utilityService.VerifyShopperTaxIdentificationAsync(CreateVerifyShopperTaxIdentificationRequest());
@@ -226,7 +226,7 @@ namespace Adyen.Test.Checkout
                 });
 
             IHost testHost = CreateTestHost(mockHandler);
-            var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
+            var utilityService = testHost.Services.GetRequiredService<UtilityService>();
 
             // Act
             IVerifyShopperTaxIdentificationApiResponse response = await utilityService.VerifyShopperTaxIdentificationAsync(CreateVerifyShopperTaxIdentificationRequest());
@@ -255,7 +255,7 @@ namespace Adyen.Test.Checkout
                 });
 
             IHost testHost = CreateTestHost(mockHandler);
-            var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
+            var utilityService = testHost.Services.GetRequiredService<UtilityService>();
 
             // Act
             IVerifyShopperTaxIdentificationApiResponse response = await utilityService.VerifyShopperTaxIdentificationAsync(CreateVerifyShopperTaxIdentificationRequest());

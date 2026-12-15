@@ -3,22 +3,19 @@ using Adyen.Core.Options;
 
 using Microsoft.Extensions.Hosting;
 
-using Adyen.Capital.Client;
 using Adyen.Capital.Extensions;
 using Adyen.Capital.Models;
 using Adyen.Capital.Services;
-using Adyen.Core.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NSubstitute;
 
 namespace Adyen.Test.Capital
 {
     [TestClass]
     public class GrantsServiceTests
     {
-        private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly IGrantsService _grantsService;
+        private readonly HttpResponseMessage _response = new(HttpStatusCode.OK);
+        private readonly GrantsService _grantsService;
 
         public GrantsServiceTests()
         {
@@ -26,11 +23,12 @@ namespace Adyen.Test.Capital
                 .ConfigureCapital((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
+                    services.AddGrantsService(httpClientBuilderOptions: builder =>
+                        builder.ConfigurePrimaryHttpMessageHandler(() => new MockDelegatingHandler(_ => _response)));
                 })
                 .Build();
 
-            _jsonSerializerOptionsProvider = testHost.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-            _grantsService = Substitute.For<IGrantsService>();
+            _grantsService = testHost.Services.GetRequiredService<GrantsService>();
         }
 
         [TestMethod]
@@ -41,21 +39,7 @@ namespace Adyen.Test.Capital
 
             var grantId = "GR00000000000000000000001";
             
-            _grantsService.GetGrantAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(), 
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IGetGrantApiResponse>(
-                        new GrantsService.GetGrantApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<GrantsService.GetGrantApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/grants/{grantId}",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _grantsService.GetGrantAsync(grantId);
@@ -84,21 +68,7 @@ namespace Adyen.Test.Capital
 
             var counterpartyAccountHolderId = "AH00000000000000000000001";
 
-            _grantsService.GetAllGrantsAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IGetAllGrantsApiResponse>(
-                        new GrantsService.GetAllGrantsApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<GrantsService.GetAllGrantsApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/grants?counterpartyAccountHolderId={counterpartyAccountHolderId}",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _grantsService.GetAllGrantsAsync(counterpartyAccountHolderId);
@@ -135,21 +105,7 @@ namespace Adyen.Test.Capital
                 GrantOfferId = "0000000000000001"
             };
 
-            _grantsService.RequestGrantAsync(
-                    Arg.Any<GrantInfo>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IRequestGrantApiResponse>(
-                        new GrantsService.RequestGrantApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<GrantsService.RequestGrantApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/grants",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _grantsService.RequestGrantAsync(grantInfo);
@@ -179,22 +135,7 @@ namespace Adyen.Test.Capital
             var grantId = "GR00000000000000000000001";
             var disbursementId = "DI00000000000000000000001";
 
-            _grantsService.GetGrantDisbursementAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IGetGrantDisbursementApiResponse>(
-                        new GrantsService.GetGrantDisbursementApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<GrantsService.GetGrantDisbursementApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/grants/{grantId}/disbursements/{disbursementId}",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _grantsService.GetGrantDisbursementAsync(grantId, disbursementId);

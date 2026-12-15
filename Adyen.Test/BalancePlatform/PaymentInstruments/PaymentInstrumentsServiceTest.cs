@@ -48,7 +48,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             var paymentInstrumentInfo = new PaymentInstrumentInfo
             {
@@ -93,7 +93,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             // Act
             IGetPaymentInstrumentApiResponse response = await service.GetPaymentInstrumentAsync(paymentInstrumentId);
@@ -131,7 +131,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             // Act
             IGetAllTransactionRulesForPaymentInstrumentApiResponse response =
@@ -171,7 +171,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             var activationDataRequest = new NetworkTokenActivationDataRequest();
 
@@ -212,7 +212,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             // Act
             IGetNetworkTokenActivationDataApiResponse response =
@@ -251,7 +251,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             // Act
             IGetPanOfPaymentInstrumentApiResponse response =
@@ -291,7 +291,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             // Act
             IListNetworkTokensApiResponse response = await service.ListNetworkTokensAsync(paymentInstrumentId);
@@ -329,7 +329,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             var revealRequest = new PaymentInstrumentRevealRequest
             {
@@ -374,7 +374,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IPaymentInstrumentsService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<PaymentInstrumentsService>();
 
             var updateRequest = new PaymentInstrumentUpdateRequest();
 

@@ -94,7 +94,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 .Build();
             
             // Act
-            var accountHoldersService = liveHost.Services.GetRequiredService<IAccountHoldersService>();
+            var accountHoldersService = liveHost.Services.GetRequiredService<AccountHoldersService>();
 
             // Assert
             Assert.AreEqual("https://balanceplatform-api-live.adyen.com/bcl/v2", accountHoldersService.HttpClient.BaseAddress.ToString());

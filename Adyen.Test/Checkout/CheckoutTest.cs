@@ -73,13 +73,13 @@ namespace Adyen.Test.Checkout
             // Act
             
             // 1. Services
-            var donationsService = testHost.Services.GetRequiredService<IDonationsService>();
-            var modificationsService = testHost.Services.GetRequiredService<IModificationsService>();
-            var ordersService = testHost.Services.GetRequiredService<IOrdersService>();
-            var paymentLinksService = testHost.Services.GetRequiredService<IPaymentLinksService>();
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
-            var recurringService = testHost.Services.GetRequiredService<IRecurringService>();
-            var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
+            var donationsService = testHost.Services.GetRequiredService<DonationsService>();
+            var modificationsService = testHost.Services.GetRequiredService<ModificationsService>();
+            var ordersService = testHost.Services.GetRequiredService<OrdersService>();
+            var paymentLinksService = testHost.Services.GetRequiredService<PaymentLinksService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
+            var recurringService = testHost.Services.GetRequiredService<RecurringService>();
+            var utilityService = testHost.Services.GetRequiredService<UtilityService>();
             
             // 2. ServiceEvents
             var donationsServiceEvents = testHost.Services.GetRequiredService<DonationsServiceEvents>();
@@ -129,13 +129,13 @@ namespace Adyen.Test.Checkout
             // Act
             
             // 1. Services
-            var donationsService = testHost.Services.GetRequiredService<IDonationsService>();
-            var modificationsService = testHost.Services.GetRequiredService<IModificationsService>();
-            var ordersService = testHost.Services.GetRequiredService<IOrdersService>();
-            var paymentLinksService = testHost.Services.GetRequiredService<IPaymentLinksService>();
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
-            var recurringService = testHost.Services.GetRequiredService<IRecurringService>();
-            var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
+            var donationsService = testHost.Services.GetRequiredService<DonationsService>();
+            var modificationsService = testHost.Services.GetRequiredService<ModificationsService>();
+            var ordersService = testHost.Services.GetRequiredService<OrdersService>();
+            var paymentLinksService = testHost.Services.GetRequiredService<PaymentLinksService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
+            var recurringService = testHost.Services.GetRequiredService<RecurringService>();
+            var utilityService = testHost.Services.GetRequiredService<UtilityService>();
             
             // 2. ServiceEvents
             var donationsServiceEvents = testHost.Services.GetRequiredService<DonationsServiceEvents>();
@@ -183,7 +183,7 @@ namespace Adyen.Test.Checkout
                 })
                 .Build();
             
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
             Assert.IsNotNull(paymentsService);
 
             var paymentsServiceEvents = testHost.Services.GetRequiredService<PaymentsServiceEvents>();
@@ -202,14 +202,14 @@ namespace Adyen.Test.Checkout
                         options.AdyenApiKey = "ADYEN_API_KEY";
                     });
 
-                    services.AddSingleton<IPaymentsService, PaymentsService>()
+                    services.AddSingleton<PaymentsService>()
                         .AddHttpClient();
                     //services.AddSingleton<PaymentsServiceEvents>(); // Not added on purpose
                 })
                 .Build();
             
             
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
             Assert.IsNotNull(paymentsService);
 
             // This is not initialized unless you add it explicitly
@@ -229,14 +229,14 @@ namespace Adyen.Test.Checkout
                         options.AdyenApiKey = "ADYEN_API_KEY";
                     });
 
-                    services.AddSingleton<IPaymentsService, PaymentsService>()
+                    services.AddSingleton<PaymentsService>()
                         .AddHttpClient();
                     services.AddSingleton<PaymentsServiceEvents>();
                 })
                 .Build();
             
             
-            var paymentsService = testHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = testHost.Services.GetRequiredService<PaymentsService>();
             Assert.IsNotNull(paymentsService);
 
             // Added explicitly

@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.GrantOffers
                 })
                 .Build();
 
-            var grantOffersService = testHost.Services.GetRequiredService<IGrantOffersService>();
+            var grantOffersService = testHost.Services.GetRequiredService<GrantOffersService>();
 
             // Act
             IGetAllAvailableGrantOffersApiResponse response =
@@ -94,7 +94,7 @@ namespace Adyen.Test.BalancePlatform.GrantOffers
                 })
                 .Build();
 
-            var grantOffersService = testHost.Services.GetRequiredService<IGrantOffersService>();
+            var grantOffersService = testHost.Services.GetRequiredService<GrantOffersService>();
 
             // Act
             IGetGrantOfferApiResponse response = await grantOffersService.GetGrantOfferAsync("UNIQUE_GRANT_OFFER_ID");

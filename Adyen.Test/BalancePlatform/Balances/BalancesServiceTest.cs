@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.Balances
                 })
                 .Build();
 
-            var balancesService = testHost.Services.GetRequiredService<IBalancesService>();
+            var balancesService = testHost.Services.GetRequiredService<BalancesService>();
 
             // Act
             IGetAllWebhookSettingsApiResponse response = await balancesService.GetAllWebhookSettingsAsync(
@@ -86,7 +86,7 @@ namespace Adyen.Test.BalancePlatform.Balances
                 })
                 .Build();
 
-            var balancesService = testHost.Services.GetRequiredService<IBalancesService>();
+            var balancesService = testHost.Services.GetRequiredService<BalancesService>();
 
             // Act
             IGetWebhookSettingApiResponse response = await balancesService.GetWebhookSettingAsync(
@@ -130,7 +130,7 @@ namespace Adyen.Test.BalancePlatform.Balances
                 })
                 .Build();
 
-            var balancesService = testHost.Services.GetRequiredService<IBalancesService>();
+            var balancesService = testHost.Services.GetRequiredService<BalancesService>();
             var settingInfo = new BalanceWebhookSettingInfo { Currency = "EUR" };
 
             // Act
@@ -170,7 +170,7 @@ namespace Adyen.Test.BalancePlatform.Balances
                 })
                 .Build();
 
-            var balancesService = testHost.Services.GetRequiredService<IBalancesService>();
+            var balancesService = testHost.Services.GetRequiredService<BalancesService>();
 
             // Act
             IDeleteWebhookSettingApiResponse response = await balancesService.DeleteWebhookSettingAsync(

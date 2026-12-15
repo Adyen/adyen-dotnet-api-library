@@ -178,7 +178,7 @@ namespace Adyen.Test.Checkout
                 .Build();
 
             // Act
-            var httpClient = testHost.Services.GetService<IPaymentsService>().HttpClient;
+            var httpClient = testHost.Services.GetService<PaymentsService>().HttpClient;
             
             // Assert
             Assert.AreEqual(httpClient.Timeout, TimeSpan.FromSeconds(42));
@@ -200,7 +200,7 @@ namespace Adyen.Test.Checkout
             Assert.Throws<InvalidOperationException>(() =>
             {
                 // No ApiKey provided, cannot instantiate the ApiKeyToken object
-                testHost.Services.GetRequiredService<IPaymentsService>();
+                testHost.Services.GetRequiredService<PaymentsService>();
             });
         }
 
@@ -223,7 +223,7 @@ namespace Adyen.Test.Checkout
                 .Build();
             
             // Act
-            var paymentsService = liveHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = liveHost.Services.GetRequiredService<PaymentsService>();
 
             // Assert
             Assert.AreEqual("https://prefix-checkout-live.adyenpayments.com/checkout/v72", paymentsService.HttpClient.BaseAddress.ToString());
@@ -246,7 +246,7 @@ namespace Adyen.Test.Checkout
                 .Build();
             
             // Act
-            var paymentsService = liveHost.Services.GetRequiredService<IPaymentsService>();
+            var paymentsService = liveHost.Services.GetRequiredService<PaymentsService>();
 
             // Assert
             Assert.AreEqual("https://checkout-test.adyen.com/v72", paymentsService.HttpClient.BaseAddress.ToString());
@@ -271,7 +271,7 @@ namespace Adyen.Test.Checkout
             // Assert
             Assert.ThrowsException<InvalidOperationException>(() =>
             {
-                liveHost.Services.GetRequiredService<IPaymentsService>();
+                liveHost.Services.GetRequiredService<PaymentsService>();
             });
         }
         
@@ -292,31 +292,31 @@ namespace Adyen.Test.Checkout
             // Act
             // Assert
             Assert.Throws<InvalidOperationException>(() =>
-                liveHost.Services.GetRequiredService<IDonationsService>()
+                liveHost.Services.GetRequiredService<DonationsService>()
                 );
 
             Assert.Throws<InvalidOperationException>(() =>
-                liveHost.Services.GetRequiredService<IModificationsService>()
+                liveHost.Services.GetRequiredService<ModificationsService>()
                 );
 
             Assert.Throws<InvalidOperationException>(() =>
-                liveHost.Services.GetRequiredService<IOrdersService>()
+                liveHost.Services.GetRequiredService<OrdersService>()
                 );
 
             Assert.Throws<InvalidOperationException>(() =>
-                liveHost.Services.GetRequiredService<IPaymentLinksService>()
+                liveHost.Services.GetRequiredService<PaymentLinksService>()
                 );
 
             Assert.Throws<InvalidOperationException>(() =>
-                liveHost.Services.GetRequiredService<IPaymentsService>()
+                liveHost.Services.GetRequiredService<PaymentsService>()
                 );
 
             Assert.Throws<InvalidOperationException>(() =>
-                liveHost.Services.GetRequiredService<IRecurringService>()
+                liveHost.Services.GetRequiredService<RecurringService>()
                 );
 
             Assert.Throws<InvalidOperationException>(() =>
-                liveHost.Services.GetRequiredService<IUtilityService>()
+                liveHost.Services.GetRequiredService<UtilityService>()
                 );
         }
         

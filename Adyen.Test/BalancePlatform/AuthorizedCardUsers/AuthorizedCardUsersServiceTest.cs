@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.AuthorizedCardUsers
                 })
                 .Build();
 
-            var authorizedCardUsersService = testHost.Services.GetRequiredService<IAuthorizedCardUsersService>();
+            var authorizedCardUsersService = testHost.Services.GetRequiredService<AuthorizedCardUsersService>();
 
             // Act
             IGetAllAuthorisedCardUsersApiResponse response =
@@ -86,7 +86,7 @@ namespace Adyen.Test.BalancePlatform.AuthorizedCardUsers
                 })
                 .Build();
 
-            var authorizedCardUsersService = testHost.Services.GetRequiredService<IAuthorizedCardUsersService>();
+            var authorizedCardUsersService = testHost.Services.GetRequiredService<AuthorizedCardUsersService>();
             var users = new AuthorisedCardUsers { LegalEntityIds = new List<string> { "LE1234567890" } };
 
             // Act
@@ -126,7 +126,7 @@ namespace Adyen.Test.BalancePlatform.AuthorizedCardUsers
                 })
                 .Build();
 
-            var authorizedCardUsersService = testHost.Services.GetRequiredService<IAuthorizedCardUsersService>();
+            var authorizedCardUsersService = testHost.Services.GetRequiredService<AuthorizedCardUsersService>();
 
             // Act
             IDeleteAuthorisedCardUsersApiResponse response =

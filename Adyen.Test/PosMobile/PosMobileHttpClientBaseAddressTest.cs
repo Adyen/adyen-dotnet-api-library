@@ -28,7 +28,7 @@ namespace Adyen.Test.PosMobile
             
 
             // Act
-            var posMobileService = host.Services.GetRequiredService<IPosMobileService>();     
+            var posMobileService = host.Services.GetRequiredService<PosMobileService>();
             
             // Assert
             Assert.IsNotNull(posMobileService.HttpClient.BaseAddress);
@@ -56,7 +56,7 @@ namespace Adyen.Test.PosMobile
             
 
             // Act
-            var posMobileService = host.Services.GetRequiredService<IPosMobileService>();     
+            var posMobileService = host.Services.GetRequiredService<PosMobileService>();
             
             // Assert
             Assert.IsNotNull(posMobileService.HttpClient.BaseAddress);

@@ -143,7 +143,7 @@ namespace Adyen.Test.BalanceControl
                 .Build();
             
             // Act
-            var balanceControlService = liveHost.Services.GetRequiredService<IBalanceControlService>();
+            var balanceControlService = liveHost.Services.GetRequiredService<BalanceControlService>();
 
             // Assert
             Assert.AreEqual("https://prefix-pal-live.adyenpayments.com/pal/servlet/BalanceControl/v1", balanceControlService.HttpClient.BaseAddress.ToString()); 

@@ -53,7 +53,7 @@ namespace Adyen.Test.DocumentCollector
                 CollectionAssert.AreEqual(fileBytes, parts["file"].ReadAsByteArrayAsync().GetAwaiter().GetResult());
                 return JsonResponse(HttpStatusCode.Created, UploadResponse);
             });
-            var service = host.Services.GetRequiredService<IDocumentsService>();
+            var service = host.Services.GetRequiredService<DocumentsService>();
             ApiResponse eventResponse = null;
             var responseEventCount = 0;
             service.Events.OnUploadCrossBorderInvoice += (_, args) =>
@@ -104,7 +104,7 @@ namespace Adyen.Test.DocumentCollector
                     "Multipart serialization must preserve every byte from the non-seekable source.");
                 return JsonResponse(HttpStatusCode.Created, UploadResponse);
             });
-            var service = host.Services.GetRequiredService<IDocumentsService>();
+            var service = host.Services.GetRequiredService<DocumentsService>();
             using var file = new NonSeekableReadStream(fileBytes);
 
             var response = await service.UploadCrossBorderInvoiceAsync(DocumentContext.PaCbInvoice, file,
@@ -125,7 +125,7 @@ namespace Adyen.Test.DocumentCollector
                 Assert.AreEqual("application/octet-stream", part.Headers.ContentType.MediaType);
                 return JsonResponse(HttpStatusCode.Created, UploadResponse);
             });
-            var service = host.Services.GetRequiredService<IDocumentsService>();
+            var service = host.Services.GetRequiredService<DocumentsService>();
             using var file = new MemoryStream();
 
             await service.UploadCrossBorderInvoiceAsync(DocumentContext.PaCbInvoice, file, FileName, null, MerchantAccount);
@@ -143,7 +143,7 @@ namespace Adyen.Test.DocumentCollector
                 {"status":{{statusCode}},"title":"Upload failed","detail":"Invoice could not be uploaded.","errorCode":"TEST_ERROR"}
                 """;
             using var host = CreateHost(_ => JsonResponse((HttpStatusCode)statusCode, json));
-            var service = host.Services.GetRequiredService<IDocumentsService>();
+            var service = host.Services.GetRequiredService<DocumentsService>();
             var responseEventCount = 0;
             var errorEventCount = 0;
             service.Events.OnUploadCrossBorderInvoice += (_, _) => responseEventCount++;
@@ -184,7 +184,7 @@ namespace Adyen.Test.DocumentCollector
         public async Task Given_MalformedCreatedResponse_When_Deserialized_Then_ReturnsFalse()
         {
             using var host = CreateHost(_ => JsonResponse(HttpStatusCode.Created, "not json"));
-            var service = host.Services.GetRequiredService<IDocumentsService>();
+            var service = host.Services.GetRequiredService<DocumentsService>();
             using var file = new MemoryStream();
 
             var response = await service.UploadCrossBorderInvoiceAsync(DocumentContext.PaCbInvoice, file,
@@ -211,7 +211,7 @@ namespace Adyen.Test.DocumentCollector
                 requestCount++;
                 return JsonResponse(HttpStatusCode.Created, UploadResponse);
             });
-            var service = host.Services.GetRequiredService<IDocumentsService>();
+            var service = host.Services.GetRequiredService<DocumentsService>();
             Exception eventException = null;
             service.Events.OnErrorUploadCrossBorderInvoice += (_, args) => eventException = args.Exception;
             using var file = new MemoryStream();
@@ -234,7 +234,7 @@ namespace Adyen.Test.DocumentCollector
         {
             var expectedException = new HttpRequestException("Test connection failure.");
             using var host = CreateHost(_ => throw expectedException);
-            var service = host.Services.GetRequiredService<IDocumentsService>();
+            var service = host.Services.GetRequiredService<DocumentsService>();
             Exception eventException = null;
             var responseEventCount = 0;
             service.Events.OnErrorUploadCrossBorderInvoice += (_, args) => eventException = args.Exception;

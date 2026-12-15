@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.NetworkTokens
                 })
                 .Build();
 
-            var networkTokensService = testHost.Services.GetRequiredService<INetworkTokensService>();
+            var networkTokensService = testHost.Services.GetRequiredService<NetworkTokensService>();
 
             // Act
             IGetNetworkTokenApiResponse response = await networkTokensService.GetNetworkTokenAsync("NT1234567890");
@@ -84,7 +84,7 @@ namespace Adyen.Test.BalancePlatform.NetworkTokens
                 })
                 .Build();
 
-            var networkTokensService = testHost.Services.GetRequiredService<INetworkTokensService>();
+            var networkTokensService = testHost.Services.GetRequiredService<NetworkTokensService>();
             var updateRequest = new UpdateNetworkTokenRequest { Status = UpdateNetworkTokenRequest.StatusEnum.Active };
 
             // Act

@@ -9,9 +9,7 @@ using Adyen.LegalEntityManagement.Services;
 using Adyen.LegalEntityManagement.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NSubstitute;
 
 namespace Adyen.Test.LegalEntityManagement.Documents
 {
@@ -19,7 +17,8 @@ namespace Adyen.Test.LegalEntityManagement.Documents
     public class DocumentTest
     {
         private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly IDocumentsService _documentsService;
+        private readonly HttpResponseMessage _response = new(HttpStatusCode.OK);
+        private readonly DocumentsService _documentsService;
         
         public DocumentTest()
         {
@@ -30,10 +29,12 @@ namespace Adyen.Test.LegalEntityManagement.Documents
                     {
                         options.Environment = AdyenEnvironment.Test;
                     });
+                    services.AddDocumentsService(httpClientBuilderOptions: builder =>
+                        builder.ConfigurePrimaryHttpMessageHandler(() => new MockDelegatingHandler(_ => _response)));
                 })
                 .Build();
             _jsonSerializerOptionsProvider = testHost.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-            _documentsService = Substitute.For<IDocumentsService>();
+            _documentsService = testHost.Services.GetRequiredService<DocumentsService>();
         }
 
         /// <summary>
@@ -65,24 +66,9 @@ namespace Adyen.Test.LegalEntityManagement.Documents
                 Attachment = new Attachment()
             };
             
-            _documentsService.UpdateDocumentAsync(
-                    Arg.Any<string>(), 
-                    Arg.Any<Document>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                        Task.FromResult<IUpdateDocumentApiResponse>(
-                            new DocumentsService.UpdateDocumentApiResponse(
-                            NullLogger<DocumentsService.UpdateDocumentApiResponse>.Instance,
-                            new HttpRequestMessage(), 
-                            new HttpResponseMessage(), 
-                            json, 
-                            "/documents/DOC01234", 
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                        ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
             
-            IUpdateDocumentApiResponse response = await _documentsService.UpdateDocumentAsync("DOC01234", null, new RequestOptions(), CancellationToken.None);
+            IUpdateDocumentApiResponse response = await _documentsService.UpdateDocumentAsync("DOC01234", document, new RequestOptions(), CancellationToken.None);
             
             Assert.IsNotNull(response);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -100,21 +86,7 @@ namespace Adyen.Test.LegalEntityManagement.Documents
             {
                 Attachment = new Attachment()
             };
-            _documentsService.UploadDocumentForVerificationChecksAsync(
-                    Arg.Any<Document>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                        Task.FromResult<IUploadDocumentForVerificationChecksApiResponse>(
-                            new DocumentsService.UploadDocumentForVerificationChecksApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<DocumentsService.UploadDocumentForVerificationChecksApiResponse>>(),
-                            new HttpRequestMessage(), 
-                            new HttpResponseMessage(), 
-                            json, 
-                            "/documents", 
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                        ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
             
             IUploadDocumentForVerificationChecksApiResponse response = await _documentsService.UploadDocumentForVerificationChecksAsync(new Option<Document>(document), new RequestOptions().AddxRequestedVerificationCodeHeader("xRequestedVerificationCode"), CancellationToken.None);
             
@@ -130,21 +102,7 @@ namespace Adyen.Test.LegalEntityManagement.Documents
         public async Task DeleteDocumentAsyncTest()
         {
             var documentId = "DOC01234";
-            _documentsService.DeleteDocumentAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                        Task.FromResult<IDeleteDocumentApiResponse>(
-                            new DocumentsService.DeleteDocumentApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<DocumentsService.DeleteDocumentApiResponse>>(),
-                            new HttpRequestMessage(), 
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.NoContent }, 
-                            "", // Empty content for 204 No Content
-                            $"/documents/{documentId}", 
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                        ));
+            _response.StatusCode = HttpStatusCode.NoContent;
             
             IDeleteDocumentApiResponse response = await _documentsService.DeleteDocumentAsync(documentId);
             
