@@ -57,7 +57,7 @@ namespace YourProject
             {{#apiInfo}}
             {{#apis}}
             {{#-first}}
-            var api = host.Services.GetRequiredService<{{interfacePrefix}}{{classname}}>();
+            var api = host.Services.GetRequiredService<{{classname}}>();
             {{#operations}}
             {{#-first}}
             {{#operation}}
