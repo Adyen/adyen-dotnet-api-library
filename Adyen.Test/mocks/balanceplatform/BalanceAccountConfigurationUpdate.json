@@ -1,0 +1,10 @@
+{
+  "description": "Weekly payout",
+  "enabled": false,
+  "frequencyValue": 5,
+  "maxPayoutAmount": 5000000000,
+  "minPayoutAmount": 3000000000,
+  "reference": "weekly-5",
+  "referenceForBeneficiary": "Friday payout",
+  "retainedAmount": 4000000000
+}
