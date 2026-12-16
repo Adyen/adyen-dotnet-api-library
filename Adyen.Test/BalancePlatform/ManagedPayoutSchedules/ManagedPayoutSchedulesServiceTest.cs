@@ -267,7 +267,7 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
             Assert.IsNotNull(result);
             Assert.AreEqual(2, result.VarPayoutScheduleExecutions.Count);
             Assert.AreEqual("PS0000000000001", result.VarPayoutScheduleExecutions[0].Id);
-            Assert.AreEqual(ExecutionResult.Skipped, result.VarPayoutScheduleExecutions[0].Result);
+            Assert.AreEqual(ExecutionResult.Failed, result.VarPayoutScheduleExecutions[0].Result);
             Assert.AreEqual("PS0000000000002", result.VarPayoutScheduleExecutions[1].Id);
             Assert.AreEqual(ExecutionResult.Succeeded, result.VarPayoutScheduleExecutions[1].Result);
 

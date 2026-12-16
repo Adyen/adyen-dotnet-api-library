@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Adyen.BalancePlatform.Client;
 using Adyen.BalancePlatform.Extensions;
 using Adyen.BalancePlatform.Models;
@@ -105,11 +106,11 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
             Assert.IsNotNull(result);
             Assert.AreEqual(2, result.VarPayoutScheduleExecutions.Count);
 
-            var skipped = result.VarPayoutScheduleExecutions[0];
-            Assert.AreEqual("PS0000000000001", skipped.Id);
-            Assert.AreEqual(ExecutionResult.Skipped, skipped.Result);
-            Assert.IsNotNull(skipped.TriggeredAt);
-            Assert.IsNotNull(skipped.ResultDetails);
+            var failed = result.VarPayoutScheduleExecutions[0];
+            Assert.AreEqual("PS0000000000001", failed.Id);
+            Assert.AreEqual(ExecutionResult.Failed, failed.Result);
+            Assert.IsNotNull(failed.TriggeredAt);
+            Assert.IsNotNull(failed.ResultDetails);
 
             var succeeded = result.VarPayoutScheduleExecutions[1];
             Assert.AreEqual("PS0000000000002", succeeded.Id);
@@ -164,6 +165,27 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 "retainedAmount must be present when set");
             Assert.IsFalse(root.TryGetProperty("frequency", out _),
                 "frequency must not be present when not set");
+        }
+
+        [TestMethod]
+        public void Given_BalanceAccountConfigurationUpdate_When_RoundTripped_Then_TypedValues_Are_Preserved()
+        {
+            string json = TestUtilities.GetTestFileContent("mocks/balanceplatform/BalanceAccountConfigurationUpdate.json");
+            var options = _jsonSerializerOptionsProvider.Options;
+
+            var update = JsonSerializer.Deserialize<BalanceAccountConfigurationUpdate>(json, options);
+
+            Assert.IsNotNull(update);
+            Assert.AreEqual("Weekly payout", update.Description);
+            Assert.AreEqual(false, update.Enabled);
+            Assert.AreEqual(5, update.FrequencyValue);
+            Assert.AreEqual(5_000_000_000L, update.MaxPayoutAmount);
+            Assert.AreEqual(3_000_000_000L, update.MinPayoutAmount);
+            Assert.AreEqual("weekly-5", update.Reference);
+            Assert.AreEqual("Friday payout", update.ReferenceForBeneficiary);
+            Assert.AreEqual(4_000_000_000L, update.RetainedAmount);
+            var actual = JsonSerializer.SerializeToNode(update, options);
+            Assert.IsTrue(JsonNode.DeepEquals(JsonNode.Parse(json), actual), $"Expected {json}, got {actual}");
         }
     }
 }
