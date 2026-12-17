@@ -187,5 +187,22 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
             var actual = JsonSerializer.SerializeToNode(update, options);
             Assert.IsTrue(JsonNode.DeepEquals(JsonNode.Parse(json), actual), $"Expected {json}, got {actual}");
         }
+
+        [TestMethod]
+        public void Given_PartialBalanceAccountConfigurationUpdate_When_RoundTripped_Then_NullsAndOmissions_Are_Preserved()
+        {
+            string json = TestUtilities.GetTestFileContent("mocks/balanceplatform/BalanceAccountConfigurationUpdateWithNulls.json");
+            var options = _jsonSerializerOptionsProvider.Options;
+
+            var update = JsonSerializer.Deserialize<BalanceAccountConfigurationUpdate>(json, options);
+
+            Assert.IsNotNull(update);
+            Assert.IsNull(update.Description);
+            Assert.IsNull(update.Enabled);
+            Assert.IsNull(update.FrequencyValue);
+            Assert.IsNull(update.RetainedAmount);
+            var actual = JsonSerializer.SerializeToNode(update, options);
+            Assert.IsTrue(JsonNode.DeepEquals(JsonNode.Parse(json), actual), $"Expected {json}, got {actual}");
+        }
     }
 }
