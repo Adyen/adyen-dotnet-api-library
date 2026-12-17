@@ -363,8 +363,10 @@ namespace Adyen.BalancePlatform.Models
 
             if (recurringTopUpUpdate._ReferenceForBeneficiaryOption.IsSet)
                 if (recurringTopUpUpdate._ReferenceForBeneficiaryOption.Value != null)
+                {
                     if (recurringTopUpUpdate.ReferenceForBeneficiary != null)
                     writer.WriteString("referenceForBeneficiary", recurringTopUpUpdate.ReferenceForBeneficiary);
+                }
                 else
                     writer.WriteNull("referenceForBeneficiary");
 

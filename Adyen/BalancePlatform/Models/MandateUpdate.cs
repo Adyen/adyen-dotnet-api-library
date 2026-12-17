@@ -153,8 +153,10 @@ namespace Adyen.BalancePlatform.Models
             
             if (mandateUpdate._PaymentInstrumentIdOption.IsSet)
                 if (mandateUpdate._PaymentInstrumentIdOption.Value != null)
+                {
                     if (mandateUpdate.PaymentInstrumentId != null)
                     writer.WriteString("paymentInstrumentId", mandateUpdate.PaymentInstrumentId);
+                }
                 else
                     writer.WriteNull("paymentInstrumentId");
         }

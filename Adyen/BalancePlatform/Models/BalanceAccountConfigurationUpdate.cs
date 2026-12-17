@@ -507,15 +507,19 @@ namespace Adyen.BalancePlatform.Models
             
             if (balanceAccountConfigurationUpdate._DescriptionOption.IsSet)
                 if (balanceAccountConfigurationUpdate._DescriptionOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate.Description != null)
                     writer.WriteString("description", balanceAccountConfigurationUpdate.Description);
+                }
                 else
                     writer.WriteNull("description");
 
             if (balanceAccountConfigurationUpdate._EnabledOption.IsSet)
                 if (balanceAccountConfigurationUpdate._EnabledOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate._EnabledOption.Value != null)
                     writer.WriteBoolean("enabled", balanceAccountConfigurationUpdate._EnabledOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("enabled");
 
@@ -527,43 +531,55 @@ namespace Adyen.BalancePlatform.Models
             
             if (balanceAccountConfigurationUpdate._FrequencyValueOption.IsSet)
                 if (balanceAccountConfigurationUpdate._FrequencyValueOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate._FrequencyValueOption.Value != null)
                     writer.WriteNumber("frequencyValue", balanceAccountConfigurationUpdate._FrequencyValueOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("frequencyValue");
 
             if (balanceAccountConfigurationUpdate._MaxPayoutAmountOption.IsSet)
                 if (balanceAccountConfigurationUpdate._MaxPayoutAmountOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate._MaxPayoutAmountOption.Value != null)
                     writer.WriteNumber("maxPayoutAmount", balanceAccountConfigurationUpdate._MaxPayoutAmountOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("maxPayoutAmount");
 
             if (balanceAccountConfigurationUpdate._MinPayoutAmountOption.IsSet)
                 if (balanceAccountConfigurationUpdate._MinPayoutAmountOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate._MinPayoutAmountOption.Value != null)
                     writer.WriteNumber("minPayoutAmount", balanceAccountConfigurationUpdate._MinPayoutAmountOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("minPayoutAmount");
 
             if (balanceAccountConfigurationUpdate._ReferenceOption.IsSet)
                 if (balanceAccountConfigurationUpdate._ReferenceOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate.Reference != null)
                     writer.WriteString("reference", balanceAccountConfigurationUpdate.Reference);
+                }
                 else
                     writer.WriteNull("reference");
 
             if (balanceAccountConfigurationUpdate._ReferenceForBeneficiaryOption.IsSet)
                 if (balanceAccountConfigurationUpdate._ReferenceForBeneficiaryOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate.ReferenceForBeneficiary != null)
                     writer.WriteString("referenceForBeneficiary", balanceAccountConfigurationUpdate.ReferenceForBeneficiary);
+                }
                 else
                     writer.WriteNull("referenceForBeneficiary");
 
             if (balanceAccountConfigurationUpdate._RetainedAmountOption.IsSet)
                 if (balanceAccountConfigurationUpdate._RetainedAmountOption.Value != null)
+                {
                     if (balanceAccountConfigurationUpdate._RetainedAmountOption.Value != null)
                     writer.WriteNumber("retainedAmount", balanceAccountConfigurationUpdate._RetainedAmountOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("retainedAmount");
 

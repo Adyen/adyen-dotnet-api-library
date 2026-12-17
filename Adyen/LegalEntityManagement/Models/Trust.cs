@@ -844,8 +844,10 @@ namespace Adyen.LegalEntityManagement.Models
 
             if (trust._DoingBusinessAsAbsentOption.IsSet)
                 if (trust._DoingBusinessAsAbsentOption.Value != null)
+                {
                     if (trust._DoingBusinessAsAbsentOption.Value != null)
                     writer.WriteBoolean("doingBusinessAsAbsent", trust._DoingBusinessAsAbsentOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("doingBusinessAsAbsent");
 
@@ -860,8 +862,10 @@ namespace Adyen.LegalEntityManagement.Models
 
             if (trust._ResidentialAddressIndicatorOption.IsSet)
                 if (trust._ResidentialAddressIndicatorOption.Value != null)
+                {
                     if (trust._ResidentialAddressIndicatorOption.Value != null)
                     writer.WriteBoolean("residentialAddressIndicator", trust._ResidentialAddressIndicatorOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("residentialAddressIndicator");
 

@@ -1,8 +1,8 @@
 {
   "service": "balanceplatform",
   "project": "dotnet",
-  "generatedAt": "2026-12-15T13:29:52Z",
-  "openapiCommitSha": "ed4694bce0337dc7a9b175d8b640a17ceb7fbfd4",
+  "generatedAt": "2026-12-17T12:23:05Z",
+  "openapiCommitSha": "b67c8184f98d9379a2ba7d9aec180cc56e946249",
   "automationCommitSha": "9872e44709a9bc04da59f3d6e48b97f33a3fbf97",
-  "libraryCommitSha": "b3b19f26b8dd8d510f7d07046f58bf9d4821b9c0"
+  "libraryCommitSha": "99dae0ab7aef549514790e55e31f358fcc09bae8"
 }

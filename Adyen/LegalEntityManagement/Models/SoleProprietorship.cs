@@ -551,8 +551,10 @@ namespace Adyen.LegalEntityManagement.Models
 
             if (soleProprietorship._DoingBusinessAsAbsentOption.IsSet)
                 if (soleProprietorship._DoingBusinessAsAbsentOption.Value != null)
+                {
                     if (soleProprietorship._DoingBusinessAsAbsentOption.Value != null)
                     writer.WriteBoolean("doingBusinessAsAbsent", soleProprietorship._DoingBusinessAsAbsentOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("doingBusinessAsAbsent");
 
@@ -572,15 +574,19 @@ namespace Adyen.LegalEntityManagement.Models
 
             if (soleProprietorship._ResidentialAddressIndicatorOption.IsSet)
                 if (soleProprietorship._ResidentialAddressIndicatorOption.Value != null)
+                {
                     if (soleProprietorship._ResidentialAddressIndicatorOption.Value != null)
                     writer.WriteBoolean("residentialAddressIndicator", soleProprietorship._ResidentialAddressIndicatorOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("residentialAddressIndicator");
 
             if (soleProprietorship._TaxAbsentOption.IsSet)
                 if (soleProprietorship._TaxAbsentOption.Value != null)
+                {
                     if (soleProprietorship._TaxAbsentOption.Value != null)
                     writer.WriteBoolean("taxAbsent", soleProprietorship._TaxAbsentOption.Value!.Value);
+                }
                 else
                     writer.WriteNull("taxAbsent");
 
