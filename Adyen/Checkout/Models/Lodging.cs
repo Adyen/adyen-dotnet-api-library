@@ -224,9 +224,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CustomerServicePhoneNumberOption { get; private set; }
 
         /// <summary>
-        /// The toll-free phone number for the lodging customer service. * Format: Alphanumeric * For US and CA numbers must be 10 characters in length * Must not start with a space * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
+        /// The toll-free phone number for the lodging customer service. * Format: Alphanumeric * Max length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start or end with a space, or be all spaces * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** &#x60;lodging.customerServiceTollFreeNumber&#x60;
         /// </summary>
-        /// <value>The toll-free phone number for the lodging customer service. * Format: Alphanumeric * For US and CA numbers must be 10 characters in length * Must not start with a space * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.customerServiceTollFreeNumber`</value>
+        /// <value>The toll-free phone number for the lodging customer service. * Format: Alphanumeric * Max length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start or end with a space, or be all spaces * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.customerServiceTollFreeNumber`</value>
         [JsonPropertyName("customerServicePhoneNumber")]
         public string? CustomerServicePhoneNumber { get { return this._CustomerServicePhoneNumberOption; } set { this._CustomerServicePhoneNumberOption = new(value); } }
 
@@ -265,9 +265,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _FoodBeverageChargesOption { get; private set; }
 
         /// <summary>
-        /// Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
+        /// Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;lodging.foodBeverageCharges&#x60;
         /// </summary>
-        /// <value>Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.foodBeverageCharges`</value>
+        /// <value>Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.foodBeverageCharges`</value>
         [JsonPropertyName("foodBeverageCharges")]
         public long? FoodBeverageCharges { get { return this._FoodBeverageChargesOption; } set { this._FoodBeverageChargesOption = new(value); } }
 
@@ -293,9 +293,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _PrepaidExpensesOption { get; private set; }
 
         /// <summary>
-        /// The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
+        /// The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;lodging.prepaidExpenses&#x60;
         /// </summary>
-        /// <value>The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.prepaidExpenses`</value>
+        /// <value>The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.prepaidExpenses`</value>
         [JsonPropertyName("prepaidExpenses")]
         public long? PrepaidExpenses { get { return this._PrepaidExpensesOption; } set { this._PrepaidExpensesOption = new(value); } }
 
@@ -307,9 +307,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _PropertyPhoneNumberOption { get; private set; }
 
         /// <summary>
-        /// The lodging property location&#39;s phone number. * Format: Alphanumeric * Min length: 10 characters * For US and CA numbers must be 10 characters in length * Must not start with a space * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
+        /// The lodging property location&#39;s phone number. * Format: Alphanumeric * Min length: 10 characters * Max length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start or end with a space, or be all spaces * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** &#x60;lodging.propertyPhoneNumber&#x60;
         /// </summary>
-        /// <value>The lodging property location's phone number. * Format: Alphanumeric * Min length: 10 characters * For US and CA numbers must be 10 characters in length * Must not start with a space * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.propertyPhoneNumber`</value>
+        /// <value>The lodging property location's phone number. * Format: Alphanumeric * Min length: 10 characters * Max length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start or end with a space, or be all spaces * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.propertyPhoneNumber`</value>
         [JsonPropertyName("propertyPhoneNumber")]
         public string? PropertyPhoneNumber { get { return this._PropertyPhoneNumberOption; } set { this._PropertyPhoneNumberOption = new(value); } }
 
@@ -321,9 +321,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _RenterNameOption { get; private set; }
 
         /// <summary>
-        /// The name of the person renting the room. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
+        /// The name of the person renting the room. * Format: ASCII * Min length: 1 character * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;lodging.renterName&#x60;
         /// </summary>
-        /// <value>The name of the person renting the room. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `lodging.renterName`</value>
+        /// <value>The name of the person renting the room. * Format: ASCII * Min length: 1 character * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `lodging.renterName`</value>
         [JsonPropertyName("renterName")]
         public string? RenterName { get { return this._RenterNameOption; } set { this._RenterNameOption = new(value); } }
 
@@ -335,9 +335,9 @@ namespace Adyen.Checkout.Models
         public Option<List<Room>?> _RoomsOption { get; private set; }
 
         /// <summary>
-        /// The list of rooms booked.
+        /// The list of rooms booked. * Maximum number of rooms: 100
         /// </summary>
-        /// <value>The list of rooms booked.</value>
+        /// <value>The list of rooms booked. * Maximum number of rooms: 100</value>
         [JsonPropertyName("rooms")]
         public List<Room>? Rooms { get { return this._RoomsOption; } set { this._RoomsOption = new(value); } }
 
@@ -349,9 +349,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _TotalRoomTaxOption { get; private set; }
 
         /// <summary>
-        /// The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
+        /// The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;lodging.totalRoomTax&#x60;
         /// </summary>
-        /// <value>The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.totalRoomTax`</value>
+        /// <value>The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.totalRoomTax`</value>
         [JsonPropertyName("totalRoomTax")]
         public long? TotalRoomTax { get { return this._TotalRoomTaxOption; } set { this._TotalRoomTaxOption = new(value); } }
 
@@ -363,9 +363,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _TotalTaxOption { get; private set; }
 
         /// <summary>
-        /// The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;lodging.totalTax&#x60;
+        /// The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;lodging.totalTax&#x60;
         /// </summary>
-        /// <value>The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.totalTax`</value>
+        /// <value>The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.totalTax`</value>
         [JsonPropertyName("totalTax")]
         public long? TotalTax { get { return this._TotalTaxOption; } set { this._TotalTaxOption = new(value); } }
 

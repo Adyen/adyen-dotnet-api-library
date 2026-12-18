@@ -44,9 +44,9 @@ namespace Adyen.Checkout.Models
         partial void OnCreated();
 
         /// <summary>
-        /// The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`.  Possible values: * **iOS** * **Android** * **Web**
+        /// The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`.  Possible values: * **iOS** * **Android** * **Web**  Not supported when `mode` is **hosted**.
         /// </summary>
-        /// <value>The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;.  Possible values: * **iOS** * **Android** * **Web**</value>
+        /// <value>The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;.  Possible values: * **iOS** * **Android** * **Web**  Not supported when &#x60;mode&#x60; is **hosted**.</value>
         [JsonConverter(typeof(ChannelEnumJsonConverter))]
         public class ChannelEnum : IEnum
         {
@@ -183,9 +183,9 @@ namespace Adyen.Checkout.Models
         public Option<ChannelEnum?> _ChannelOption { get; private set; }
 
         /// <summary>
-        /// The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`.  Possible values: * **iOS** * **Android** * **Web**
+        /// The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`.  Possible values: * **iOS** * **Android** * **Web**  Not supported when `mode` is **hosted**.
         /// </summary>
-        /// <value>The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;.  Possible values: * **iOS** * **Android** * **Web**</value>
+        /// <value>The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the &#x60;sdkVersion&#x60; or &#x60;token&#x60;.  Possible values: * **iOS** * **Android** * **Web**  Not supported when &#x60;mode&#x60; is **hosted**.</value>
         [JsonPropertyName("channel")]
         public ChannelEnum? Channel { get { return this._ChannelOption; } set { this._ChannelOption = new(value); } }
 
@@ -1390,9 +1390,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _RedirectFromIssuerMethodOption { get; private set; }
 
         /// <summary>
-        /// Specifies the redirect method (GET or POST) when redirecting back from the issuer.
+        /// Specifies the redirect method (GET or POST) when redirecting back from the issuer.  Not supported when &#x60;mode&#x60; is **hosted**.
         /// </summary>
-        /// <value>Specifies the redirect method (GET or POST) when redirecting back from the issuer.</value>
+        /// <value>Specifies the redirect method (GET or POST) when redirecting back from the issuer.  Not supported when `mode` is **hosted**.</value>
         [JsonPropertyName("redirectFromIssuerMethod")]
         public string? RedirectFromIssuerMethod { get { return this._RedirectFromIssuerMethodOption; } set { this._RedirectFromIssuerMethodOption = new(value); } }
 
@@ -1404,9 +1404,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _RedirectToIssuerMethodOption { get; private set; }
 
         /// <summary>
-        /// Specifies the redirect method (GET or POST) when redirecting to the issuer.
+        /// Specifies the redirect method (GET or POST) when redirecting to the issuer.  Not supported when &#x60;mode&#x60; is **hosted**.
         /// </summary>
-        /// <value>Specifies the redirect method (GET or POST) when redirecting to the issuer.</value>
+        /// <value>Specifies the redirect method (GET or POST) when redirecting to the issuer.  Not supported when `mode` is **hosted**.</value>
         [JsonPropertyName("redirectToIssuerMethod")]
         public string? RedirectToIssuerMethod { get { return this._RedirectToIssuerMethodOption; } set { this._RedirectToIssuerMethodOption = new(value); } }
 
@@ -1459,9 +1459,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ShopperIPOption { get; private set; }
 
         /// <summary>
-        /// The shopper&#39;s IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). &gt; Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the &#x60;shopperEmail&#x60;. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).
+        /// The shopper&#39;s IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). &gt; Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the &#x60;shopperEmail&#x60;. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).  Not supported when &#x60;mode&#x60; is **hosted**.
         /// </summary>
-        /// <value>The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).</value>
+        /// <value>The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new).  Not supported when `mode` is **hosted**.</value>
         [JsonPropertyName("shopperIP")]
         public string? ShopperIP { get { return this._ShopperIPOption; } set { this._ShopperIPOption = new(value); } }
 
@@ -1619,6 +1619,19 @@ namespace Adyen.Checkout.Models
         public bool? StorePaymentMethod { get { return this._StorePaymentMethodOption; } set { this._StorePaymentMethodOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="TaxCalculation"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<BrTaxCalculation?> _TaxCalculationOption { get; private set; }
+
+        /// <summary>
+        /// <see cref="TaxCalculation"/>.
+        /// </summary>
+        [JsonPropertyName("taxCalculation")]
+        public BrTaxCalculation? TaxCalculation { get { return this._TaxCalculationOption; } set { this._TaxCalculationOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="TelephoneNumber"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -1680,9 +1693,9 @@ namespace Adyen.Checkout.Models
         public Option<bool?> _ThreeDSAuthenticationOnlyOption { get; private set; }
 
         /// <summary>
-        /// Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization.Default: **false**.
+        /// Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization.  Default: **false**.  Not supported when &#x60;mode&#x60; is **hosted**.
         /// </summary>
-        /// <value>Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization.Default: **false**.</value>
+        /// <value>Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization.  Default: **false**.  Not supported when `mode` is **hosted**.</value>
         [JsonPropertyName("threeDSAuthenticationOnly")]
         /* Deprecated since Adyen Checkout API v69: Use `authenticationData.authenticationOnly` instead. */
         [Obsolete("Deprecated since Adyen Checkout API v69.")]
@@ -1784,6 +1797,7 @@ namespace Adyen.Checkout.Models
             sb.Append("  StoreFiltrationMode: ").Append(StoreFiltrationMode).Append("\n");
             sb.Append("  StorePaymentMethod: ").Append(StorePaymentMethod).Append("\n");
             sb.Append("  StorePaymentMethodMode: ").Append(StorePaymentMethodMode).Append("\n");
+            sb.Append("  TaxCalculation: ").Append(TaxCalculation).Append("\n");
             sb.Append("  TelephoneNumber: ").Append(TelephoneNumber).Append("\n");
             sb.Append("  ThemeId: ").Append(ThemeId).Append("\n");
             sb.Append("  ThirdPartyTokenRedundancyInfo: ").Append(ThirdPartyTokenRedundancyInfo).Append("\n");
@@ -1893,6 +1907,7 @@ namespace Adyen.Checkout.Models
             Option<CreateCheckoutSessionResponse.StoreFiltrationModeEnum?> storeFiltrationMode = default;
             Option<bool?> storePaymentMethod = default;
             Option<CreateCheckoutSessionResponse.StorePaymentMethodModeEnum?> storePaymentMethodMode = default;
+            Option<BrTaxCalculation?> taxCalculation = default;
             Option<string?> telephoneNumber = default;
             Option<string?> themeId = default;
             Option<ThirdPartyTokenRedundancyInfo?> thirdPartyTokenRedundancyInfo = default;
@@ -2102,6 +2117,9 @@ namespace Adyen.Checkout.Models
                             string? storePaymentMethodModeRawValue = utf8JsonReader.GetString();
                             storePaymentMethodMode = new Option<CreateCheckoutSessionResponse.StorePaymentMethodModeEnum?>(CreateCheckoutSessionResponse.StorePaymentMethodModeEnum.FromStringOrDefault(storePaymentMethodModeRawValue) ?? (CreateCheckoutSessionResponse.StorePaymentMethodModeEnum)storePaymentMethodModeRawValue);
                             break;
+                        case "taxCalculation":
+                            taxCalculation = new Option<BrTaxCalculation?>(JsonSerializer.Deserialize<BrTaxCalculation>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "telephoneNumber":
                             telephoneNumber = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -2251,6 +2269,8 @@ namespace Adyen.Checkout.Models
                 createCheckoutSessionResponse.StorePaymentMethod = storePaymentMethod.Value;
             if (storePaymentMethodMode.IsSet)
                 createCheckoutSessionResponse.StorePaymentMethodMode = storePaymentMethodMode.Value;
+            if (taxCalculation.IsSet)
+                createCheckoutSessionResponse.TaxCalculation = taxCalculation.Value;
             if (telephoneNumber.IsSet)
                 createCheckoutSessionResponse.TelephoneNumber = telephoneNumber.Value;
             if (themeId.IsSet)
@@ -2560,6 +2580,11 @@ namespace Adyen.Checkout.Models
                 writer.WriteString("storePaymentMethodMode", storePaymentMethodModeRawValue);
             }
             
+            if (createCheckoutSessionResponse._TaxCalculationOption.IsSet)
+            {
+                writer.WritePropertyName("taxCalculation");
+                JsonSerializer.Serialize(writer, createCheckoutSessionResponse.TaxCalculation, jsonSerializerOptions);
+            }
             if (createCheckoutSessionResponse._TelephoneNumberOption.IsSet)
                 if (createCheckoutSessionResponse.TelephoneNumber != null)
                     writer.WriteString("telephoneNumber", createCheckoutSessionResponse.TelephoneNumber);
