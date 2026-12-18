@@ -91,6 +91,19 @@ namespace Adyen.Management.Models
         public Links? Links { get { return this._LinksOption; } set { this._LinksOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="AccountAccess"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<AccountAccess?> _AccountAccessOption { get; private set; }
+
+        /// <summary>
+        /// <see cref="AccountAccess"/>.
+        /// </summary>
+        [JsonPropertyName("accountAccess")]
+        public AccountAccess? AccountAccess { get { return this._AccountAccessOption; } set { this._AccountAccessOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="AccountGroups"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -173,6 +186,7 @@ namespace Adyen.Management.Models
             sb.Append("  TimeZoneCode: ").Append(TimeZoneCode).Append("\n");
             sb.Append("  Username: ").Append(Username).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
+            sb.Append("  AccountAccess: ").Append(AccountAccess).Append("\n");
             sb.Append("  AccountGroups: ").Append(AccountGroups).Append("\n");
             sb.Append("  Active: ").Append(Active).Append("\n");
             sb.Append("  Apps: ").Append(Apps).Append("\n");
@@ -211,6 +225,7 @@ namespace Adyen.Management.Models
             Option<string?> timeZoneCode = default;
             Option<string?> username = default;
             Option<Links?> links = default;
+            Option<AccountAccess?> accountAccess = default;
             Option<List<string>?> accountGroups = default;
             Option<bool?> active = default;
             Option<List<string>?> apps = default;
@@ -250,6 +265,9 @@ namespace Adyen.Management.Models
                         case "_links":
                             links = new Option<Links?>(JsonSerializer.Deserialize<Links>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "accountAccess":
+                            accountAccess = new Option<AccountAccess?>(JsonSerializer.Deserialize<AccountAccess>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "accountGroups":
                             accountGroups = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -285,6 +303,8 @@ namespace Adyen.Management.Models
                 createCompanyUserResponse.Username = username.Value!;
             if (links.IsSet)
                 createCompanyUserResponse.Links = links.Value;
+            if (accountAccess.IsSet)
+                createCompanyUserResponse.AccountAccess = accountAccess.Value;
             if (accountGroups.IsSet)
                 createCompanyUserResponse.AccountGroups = accountGroups.Value;
             if (active.IsSet)
@@ -342,6 +362,11 @@ namespace Adyen.Management.Models
             {
                 writer.WritePropertyName("_links");
                 JsonSerializer.Serialize(writer, createCompanyUserResponse.Links, jsonSerializerOptions);
+            }
+            if (createCompanyUserResponse._AccountAccessOption.IsSet)
+            {
+                writer.WritePropertyName("accountAccess");
+                JsonSerializer.Serialize(writer, createCompanyUserResponse.AccountAccess, jsonSerializerOptions);
             }
             if (createCompanyUserResponse._AccountGroupsOption.IsSet)
             {
