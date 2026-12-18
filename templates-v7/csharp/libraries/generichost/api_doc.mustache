@@ -33,12 +33,12 @@ IHost host = Host.CreateDefaultBuilder()
         });
 
         // Inject individual services that you need.
-        services.AddSingleton<{{interfacePrefix}}{{classname}}, {{classname}}>().AddHttpClient();
+        services.Add{{classname}}();
     })
     .Build();
 
     // You can inject this service in your constructor.
-    {{interfacePrefix}}{{classname}} {{#lambda.camelcase_sanitize_param}}{{classname}}{{/lambda.camelcase_sanitize_param}} = host.Services.GetRequiredService<{{interfacePrefix}}{{classname}}>();
+    var {{#lambda.camelcase_sanitize_param}}{{classname}}{{/lambda.camelcase_sanitize_param}} = host.Services.GetRequiredService<{{classname}}>();
 ```
 
 
@@ -69,7 +69,7 @@ IHost host = Host.CreateDefaultBuilder()
     .Build();
 
     // You can inject this service in your constructor.
-    {{interfacePrefix}}{{classname}} {{#lambda.camelcase_sanitize_param}}{{classname}}{{/lambda.camelcase_sanitize_param}} = host.Services.GetRequiredService<{{interfacePrefix}}{{classname}}>();
+    var {{#lambda.camelcase_sanitize_param}}{{classname}}{{/lambda.camelcase_sanitize_param}} = host.Services.GetRequiredService<{{classname}}>();
 ```
 
 

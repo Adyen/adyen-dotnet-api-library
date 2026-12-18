@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.SCADeviceManagement
                 })
                 .Build();
 
-            var scaDeviceManagementService = testHost.Services.GetRequiredService<ISCADeviceManagementService>();
+            var scaDeviceManagementService = testHost.Services.GetRequiredService<SCADeviceManagementService>();
             var request = new BeginScaDeviceRegistrationRequest
             {
                 Name = "My Device",
@@ -95,7 +95,7 @@ namespace Adyen.Test.BalancePlatform.SCADeviceManagement
                 })
                 .Build();
 
-            var scaDeviceManagementService = testHost.Services.GetRequiredService<ISCADeviceManagementService>();
+            var scaDeviceManagementService = testHost.Services.GetRequiredService<SCADeviceManagementService>();
             var request = new FinishScaDeviceRegistrationRequest { SdkOutput = "UNIQUE_SDK_OUTPUT_DATA" };
 
             // Act
@@ -144,7 +144,7 @@ namespace Adyen.Test.BalancePlatform.SCADeviceManagement
                 })
                 .Build();
 
-            var scaDeviceManagementService = testHost.Services.GetRequiredService<ISCADeviceManagementService>();
+            var scaDeviceManagementService = testHost.Services.GetRequiredService<SCADeviceManagementService>();
             var request = new SubmitScaAssociationRequest
             {
                 Entities = new List<ScaEntity>

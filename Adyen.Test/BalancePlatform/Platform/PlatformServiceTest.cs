@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.Platform
                 })
                 .Build();
 
-            var platformService = testHost.Services.GetRequiredService<IPlatformService>();
+            var platformService = testHost.Services.GetRequiredService<PlatformService>();
 
             // Act
             IGetBalancePlatformApiResponse response = await platformService.GetBalancePlatformAsync("YOUR_BALANCE_PLATFORM");
@@ -88,7 +88,7 @@ namespace Adyen.Test.BalancePlatform.Platform
                 })
                 .Build();
 
-            var platformService = testHost.Services.GetRequiredService<IPlatformService>();
+            var platformService = testHost.Services.GetRequiredService<PlatformService>();
 
             // Act
             IGetAllAccountHoldersUnderBalancePlatformApiResponse response =
@@ -136,7 +136,7 @@ namespace Adyen.Test.BalancePlatform.Platform
                 })
                 .Build();
 
-            var platformService = testHost.Services.GetRequiredService<IPlatformService>();
+            var platformService = testHost.Services.GetRequiredService<PlatformService>();
 
             // Act
             IGetAllTransactionRulesForBalancePlatformApiResponse response =

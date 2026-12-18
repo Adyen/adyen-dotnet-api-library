@@ -43,7 +43,7 @@ namespace Adyen.Test.BalancePlatform.CardOrders
                 })
                 .Build();
 
-            var cardOrdersService = testHost.Services.GetRequiredService<ICardOrdersService>();
+            var cardOrdersService = testHost.Services.GetRequiredService<CardOrdersService>();
 
             // Act
             IListCardOrdersApiResponse response = await cardOrdersService.ListCardOrdersAsync();
@@ -93,7 +93,7 @@ namespace Adyen.Test.BalancePlatform.CardOrders
                 })
                 .Build();
 
-            var cardOrdersService = testHost.Services.GetRequiredService<ICardOrdersService>();
+            var cardOrdersService = testHost.Services.GetRequiredService<CardOrdersService>();
 
             // Act
             IListCardOrdersApiResponse response = await cardOrdersService.ListCardOrdersAsync(status: new Option<string>("closed"));
@@ -136,7 +136,7 @@ namespace Adyen.Test.BalancePlatform.CardOrders
                 })
                 .Build();
 
-            var cardOrdersService = testHost.Services.GetRequiredService<ICardOrdersService>();
+            var cardOrdersService = testHost.Services.GetRequiredService<CardOrdersService>();
 
             // Act
             IGetCardOrderItemsApiResponse response = await cardOrdersService.GetCardOrderItemsAsync("UNIQUE_CARD_ORDER_ID");

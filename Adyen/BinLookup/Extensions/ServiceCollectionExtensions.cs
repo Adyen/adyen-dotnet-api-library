@@ -44,7 +44,7 @@ namespace Adyen.BinLookup.Extensions
 
 
         /// <summary>
-        /// Add <see cref="BinLookupService"/> as the implementation of <see cref="IBinLookupService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="BinLookupService"/> and its legacy interface <see cref="IBinLookupService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.BinLookup.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<BinLookupService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

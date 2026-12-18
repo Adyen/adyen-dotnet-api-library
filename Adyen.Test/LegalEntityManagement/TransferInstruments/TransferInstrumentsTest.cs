@@ -1,23 +1,21 @@
 using System.Net;
 using Adyen.Core;
-using Adyen.Core.Client;
 using Adyen.Core.Options;
-using Adyen.LegalEntityManagement.Client;
+using Adyen.Core.Client;
 using Adyen.LegalEntityManagement.Extensions;
 using Adyen.LegalEntityManagement.Models;
 using Adyen.LegalEntityManagement.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NSubstitute;
 
 namespace Adyen.Test.LegalEntityManagement.TransferInstruments
 {
     [TestClass]
     public class TransferInstrumentsTest
     {
-        private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly ITransferInstrumentsService _transferInstrumentsService;
+        private readonly HttpResponseMessage _response = new(HttpStatusCode.OK);
+        private readonly TransferInstrumentsService _transferInstrumentsService;
 
         public TransferInstrumentsTest()
         {
@@ -28,10 +26,11 @@ namespace Adyen.Test.LegalEntityManagement.TransferInstruments
                     {
                         options.Environment = AdyenEnvironment.Test;
                     });
+                    services.AddTransferInstrumentsService(httpClientBuilderOptions: builder =>
+                        builder.ConfigurePrimaryHttpMessageHandler(() => new MockDelegatingHandler(_ => _response)));
                 })
                 .Build();
-            _jsonSerializerOptionsProvider = testHost.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-            _transferInstrumentsService = Substitute.For<ITransferInstrumentsService>();
+            _transferInstrumentsService = testHost.Services.GetRequiredService<TransferInstrumentsService>();
         }
 
         [TestMethod]
@@ -41,21 +40,7 @@ namespace Adyen.Test.LegalEntityManagement.TransferInstruments
             var json = TestUtilities.GetTestFileContent("mocks/legalentitymanagement/TransferInstrument.json");
             var transferInstrumentInfo = new TransferInstrumentInfo();
 
-            _transferInstrumentsService.CreateTransferInstrumentAsync(
-                    Arg.Any<TransferInstrumentInfo>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<ICreateTransferInstrumentApiResponse>(
-                        new TransferInstrumentsService.CreateTransferInstrumentApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<TransferInstrumentsService.CreateTransferInstrumentApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            "/transferInstruments",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _transferInstrumentsService.CreateTransferInstrumentAsync(new Option<TransferInstrumentInfo>(transferInstrumentInfo), new RequestOptions().AddxRequestedVerificationCodeHeader("x-requested-verification-code"), CancellationToken.None);
@@ -76,21 +61,7 @@ namespace Adyen.Test.LegalEntityManagement.TransferInstruments
             var json = TestUtilities.GetTestFileContent("mocks/legalentitymanagement/TransferInstrument.json");
             var transferInstrumentId = "SE576BH223222F5GJVKHH6BDT";
 
-            _transferInstrumentsService.GetTransferInstrumentAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IGetTransferInstrumentApiResponse>(
-                        new TransferInstrumentsService.GetTransferInstrumentApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<TransferInstrumentsService.GetTransferInstrumentApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/transferInstruments/{transferInstrumentId}",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _transferInstrumentsService.GetTransferInstrumentAsync(transferInstrumentId, new RequestOptions(), CancellationToken.None);
@@ -111,22 +82,7 @@ namespace Adyen.Test.LegalEntityManagement.TransferInstruments
             var transferInstrumentId = "SE576BH223222F5GJVKHH6BDT";
             var transferInstrumentInfo = new TransferInstrumentInfo();
 
-            _transferInstrumentsService.UpdateTransferInstrumentAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<TransferInstrumentInfo>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IUpdateTransferInstrumentApiResponse>(
-                        new TransferInstrumentsService.UpdateTransferInstrumentApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<TransferInstrumentsService.UpdateTransferInstrumentApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/transferInstruments/{transferInstrumentId}",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _transferInstrumentsService.UpdateTransferInstrumentAsync(transferInstrumentId, new Option<TransferInstrumentInfo>(transferInstrumentInfo), new RequestOptions().AddxRequestedVerificationCodeHeader("x-requested-verification-code"), CancellationToken.None);
@@ -145,21 +101,7 @@ namespace Adyen.Test.LegalEntityManagement.TransferInstruments
             // Arrange
             var transferInstrumentId = "SE576BH223222F5GJVKHH6BDT";
 
-            _transferInstrumentsService.DeleteTransferInstrumentAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(),
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IDeleteTransferInstrumentApiResponse>(
-                        new TransferInstrumentsService.DeleteTransferInstrumentApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<TransferInstrumentsService.DeleteTransferInstrumentApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.NoContent },
-                            "",
-                            $"/transferInstruments/{transferInstrumentId}",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.StatusCode = HttpStatusCode.NoContent;
 
             // Act
             var response = await _transferInstrumentsService.DeleteTransferInstrumentAsync(transferInstrumentId);

@@ -14,7 +14,7 @@ namespace Adyen.Test.Recurring
     public class RecurringTest
     {
         private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly IRecurringService _recurringService;
+        private readonly RecurringService _recurringService;
 
         public RecurringTest()
         { 
@@ -30,7 +30,7 @@ namespace Adyen.Test.Recurring
                 .Build();
 
             _jsonSerializerOptionsProvider = host.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-            _recurringService = host.Services.GetRequiredService<IRecurringService>();
+            _recurringService = host.Services.GetRequiredService<RecurringService>();
         }
         
         [TestMethod]

@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.ManageSCADevices
                 })
                 .Build();
 
-            var manageSCADevicesService = testHost.Services.GetRequiredService<IManageSCADevicesService>();
+            var manageSCADevicesService = testHost.Services.GetRequiredService<ManageSCADevicesService>();
             var request = new RegisterSCARequest
             {
                 PaymentInstrumentId = "PI3227C223222B5BPCMFXD2XG",
@@ -94,7 +94,7 @@ namespace Adyen.Test.BalancePlatform.ManageSCADevices
                 })
                 .Build();
 
-            var manageSCADevicesService = testHost.Services.GetRequiredService<IManageSCADevicesService>();
+            var manageSCADevicesService = testHost.Services.GetRequiredService<ManageSCADevicesService>();
 
             // Act
             IListRegisteredScaDevicesApiResponse response =
@@ -138,7 +138,7 @@ namespace Adyen.Test.BalancePlatform.ManageSCADevices
                 })
                 .Build();
 
-            var manageSCADevicesService = testHost.Services.GetRequiredService<IManageSCADevicesService>();
+            var manageSCADevicesService = testHost.Services.GetRequiredService<ManageSCADevicesService>();
 
             // Act
             IDeleteRegistrationOfScaDeviceApiResponse response =

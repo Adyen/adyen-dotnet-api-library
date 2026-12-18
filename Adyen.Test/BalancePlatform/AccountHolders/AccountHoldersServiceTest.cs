@@ -48,7 +48,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IAccountHoldersService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<AccountHoldersService>();
 
             var accountHolderInfo = new AccountHolderInfo { LegalEntityId = "LE322JV223222D5GG42KN6869" };
 
@@ -88,7 +88,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IAccountHoldersService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<AccountHoldersService>();
 
             // Act
             IGetAccountHolderApiResponse response = await service.GetAccountHolderAsync(accountHolderId);
@@ -126,7 +126,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IAccountHoldersService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<AccountHoldersService>();
 
             // Act
             IGetAllBalanceAccountsOfAccountHolderApiResponse response =
@@ -166,7 +166,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IAccountHoldersService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<AccountHoldersService>();
 
             // Act
             IGetAllTransactionRulesForAccountHolderApiResponse response =
@@ -208,7 +208,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IAccountHoldersService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<AccountHoldersService>();
 
             // Act
             IGetTaxFormApiResponse response = await service.GetTaxFormAsync(accountHolderId, formType, year);
@@ -252,7 +252,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IAccountHoldersService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<AccountHoldersService>();
 
             // Act
             IGetTaxFormSummaryApiResponse response = await service.GetTaxFormSummaryAsync(accountHolderId, formType);
@@ -295,7 +295,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IAccountHoldersService>();
+            var service = BuildTestHost(mockHandler).Services.GetRequiredService<AccountHoldersService>();
 
             var updateRequest = new AccountHolderUpdateRequest();
 

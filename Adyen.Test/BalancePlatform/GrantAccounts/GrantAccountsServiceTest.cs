@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.GrantAccounts
                 })
                 .Build();
 
-            var grantAccountsService = testHost.Services.GetRequiredService<IGrantAccountsService>();
+            var grantAccountsService = testHost.Services.GetRequiredService<GrantAccountsService>();
 
             // Act
             IGetGrantAccountApiResponse response = await grantAccountsService.GetGrantAccountAsync("UNIQUE_GRANT_ACCOUNT_ID");

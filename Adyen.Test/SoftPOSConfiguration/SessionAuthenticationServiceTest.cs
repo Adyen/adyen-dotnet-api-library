@@ -75,7 +75,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             HttpRequestMessage capturedRequest = null;
             var handler = CreateMockHandler(HttpStatusCode.Created, "{\"sdkData\":\"SDK_DATA\"}", (request, _) => capturedRequest = request);
             using IHost host = CreateHost(AdyenEnvironment.Live, handler, "test-api-key", region);
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             var response = await service.IssueCertificatesAsync(CreateRequest());
 
@@ -94,7 +94,7 @@ namespace Adyen.Test.SoftPOSConfiguration
         public void Given_TestRegion_When_ServiceIsResolved_Then_UsesSharedTestEndpoint(Region region)
         {
             using IHost host = CreateHost(AdyenEnvironment.Test, region: region);
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             Assert.AreEqual("https://softposconfig-test.adyen.com/softposconfig/v3", service.HttpClient.BaseAddress!.AbsoluteUri);
         }
@@ -106,7 +106,7 @@ namespace Adyen.Test.SoftPOSConfiguration
         {
             using IHost host = CreateHost(AdyenEnvironment.Live, region: region);
 
-            Assert.Throws<ArgumentOutOfRangeException>(() => host.Services.GetRequiredService<ISessionAuthenticationService>());
+            Assert.Throws<ArgumentOutOfRangeException>(() => host.Services.GetRequiredService<SessionAuthenticationService>());
         }
 
         [TestMethod]
@@ -115,7 +115,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             HttpRequestMessage capturedRequest = null;
             var handler = CreateMockHandler(HttpStatusCode.Created, "{\"sdkData\":\"SDK_DATA\"}", (request, _) => capturedRequest = request);
             using IHost host = CreateHost(AdyenEnvironment.Live, handler, "test-api-key");
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             var response = await service.IssueCertificatesAsync(CreateRequest());
 
@@ -132,7 +132,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             using IHost host = CreateHost(AdyenEnvironment.Test);
 
             // Act
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Assert
             Assert.AreEqual("https://softposconfig-test.adyen.com/softposconfig/v3", service.HttpClient.BaseAddress!.ToString());
@@ -145,7 +145,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             using IHost host = CreateHost(AdyenEnvironment.Live);
 
             // Act
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Assert
             Assert.AreEqual("https://softposconfig-live.adyen.com/softposconfig/v3", service.HttpClient.BaseAddress!.ToString());
@@ -168,7 +168,7 @@ namespace Adyen.Test.SoftPOSConfiguration
                 .Build();
 
             // Act
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Assert
             Assert.AreEqual("https://softposconfig-live.adyen.com/softposconfig/v3", service.HttpClient.BaseAddress!.ToString());
@@ -194,7 +194,7 @@ namespace Adyen.Test.SoftPOSConfiguration
                 .Build();
 
             // Act
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Assert
             Assert.AreEqual("https://softposconfig-live-au.adyen.com/softposconfig/v3", service.HttpClient.BaseAddress!.ToString());
@@ -217,7 +217,7 @@ namespace Adyen.Test.SoftPOSConfiguration
                 capturedBody = body;
             });
             using IHost host = CreateHost(AdyenEnvironment.Test, mockHandler);
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Act
             var response = await service.IssueCertificatesAsync(CreateRequest());
@@ -253,7 +253,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             string capturedBody = null;
             var mockHandler = CreateMockHandler(HttpStatusCode.Created, json, (request, body) => capturedBody = body);
             using IHost host = CreateHost(AdyenEnvironment.Test, mockHandler);
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             CertificateLoadingRequest request = CreateRequest();
             request.SubMerchantData = new SubMerchantData
@@ -300,7 +300,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             string capturedBody = null;
             var mockHandler = CreateMockHandler(HttpStatusCode.Created, json, (request, body) => capturedBody = body);
             using IHost host = CreateHost(AdyenEnvironment.Test, mockHandler);
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             CertificateLoadingRequest request = CreateRequest();
             request.SubMerchantData = new SubMerchantData
@@ -330,7 +330,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             HttpRequestMessage capturedRequest = null;
             var mockHandler = CreateMockHandler(HttpStatusCode.Created, json, (request, body) => capturedRequest = request);
             using IHost host = CreateHost(AdyenEnvironment.Test, mockHandler, apiKey: "test-api-key");
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Act
             await service.IssueCertificatesAsync(CreateRequest());
@@ -348,7 +348,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             string json = TestUtilities.GetTestFileContent("mocks/softposconfiguration/error-response-422.json");
             var mockHandler = CreateMockHandler((HttpStatusCode)422, json, (request, body) => { });
             using IHost host = CreateHost(AdyenEnvironment.Test, mockHandler);
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Act
             var response = await service.IssueCertificatesAsync(CreateRequest());
@@ -380,7 +380,7 @@ namespace Adyen.Test.SoftPOSConfiguration
             string json = TestUtilities.GetTestFileContent("mocks/softposconfiguration/" + mockFile);
             var mockHandler = CreateMockHandler((HttpStatusCode)statusCode, json, (request, body) => { });
             using IHost host = CreateHost(AdyenEnvironment.Test, mockHandler);
-            var service = host.Services.GetRequiredService<ISessionAuthenticationService>();
+            var service = host.Services.GetRequiredService<SessionAuthenticationService>();
 
             // Act
             var response = await service.IssueCertificatesAsync(CreateRequest());

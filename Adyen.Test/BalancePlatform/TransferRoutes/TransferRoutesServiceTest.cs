@@ -42,7 +42,7 @@ namespace Adyen.Test.BalancePlatform.TransferRoutes
                 })
                 .Build();
 
-            var transferRoutesService = testHost.Services.GetRequiredService<ITransferRoutesService>();
+            var transferRoutesService = testHost.Services.GetRequiredService<TransferRoutesService>();
             var request = new TransferRouteRequest
             {
                 BalancePlatform = "YOUR_BALANCE_PLATFORM",

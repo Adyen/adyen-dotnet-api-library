@@ -46,7 +46,7 @@ namespace Adyen.Test.Capital
                 })
                 .Build();
 
-            var dynamicOffersService = testHost.Services.GetRequiredService<IDynamicOffersService>();
+            var dynamicOffersService = testHost.Services.GetRequiredService<DynamicOffersService>();
 
             // Act
             var response = await dynamicOffersService.GetAllDynamicOffersAsync(accountHolderId);
@@ -105,7 +105,7 @@ namespace Adyen.Test.Capital
                 })
                 .Build();
 
-            var dynamicOffersService = testHost.Services.GetRequiredService<IDynamicOffersService>();
+            var dynamicOffersService = testHost.Services.GetRequiredService<DynamicOffersService>();
 
             // Act
             var response = await dynamicOffersService.CalculatePreliminaryOfferFromDynamicOfferAsync(dynamicOfferId, request);
@@ -161,7 +161,7 @@ namespace Adyen.Test.Capital
                 })
                 .Build();
 
-            var dynamicOffersService = testHost.Services.GetRequiredService<IDynamicOffersService>();
+            var dynamicOffersService = testHost.Services.GetRequiredService<DynamicOffersService>();
 
             // Act
             var response = await dynamicOffersService.CreateStaticOfferFromDynamicOfferAsync(dynamicOfferId, request);

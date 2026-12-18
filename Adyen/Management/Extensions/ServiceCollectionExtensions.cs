@@ -72,7 +72,7 @@ namespace Adyen.Management.Extensions
 
 
         /// <summary>
-        /// Add <see cref="APICredentialsCompanyLevelService"/> as the implementation of <see cref="IAPICredentialsCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="APICredentialsCompanyLevelService"/> and its legacy interface <see cref="IAPICredentialsCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -88,12 +88,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<APICredentialsCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="APICredentialsMerchantLevelService"/> as the implementation of <see cref="IAPICredentialsMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="APICredentialsMerchantLevelService"/> and its legacy interface <see cref="IAPICredentialsMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -109,12 +110,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<APICredentialsMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="APIKeyCompanyLevelService"/> as the implementation of <see cref="IAPIKeyCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="APIKeyCompanyLevelService"/> and its legacy interface <see cref="IAPIKeyCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -130,12 +132,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<APIKeyCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="APIKeyMerchantLevelService"/> as the implementation of <see cref="IAPIKeyMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="APIKeyMerchantLevelService"/> and its legacy interface <see cref="IAPIKeyMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -151,12 +154,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<APIKeyMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="AccountCompanyLevelService"/> as the implementation of <see cref="IAccountCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="AccountCompanyLevelService"/> and its legacy interface <see cref="IAccountCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -172,12 +176,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<AccountCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="AccountMerchantLevelService"/> as the implementation of <see cref="IAccountMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="AccountMerchantLevelService"/> and its legacy interface <see cref="IAccountMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -193,12 +198,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<AccountMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="AccountStoreLevelService"/> as the implementation of <see cref="IAccountStoreLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="AccountStoreLevelService"/> and its legacy interface <see cref="IAccountStoreLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -214,12 +220,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<AccountStoreLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="AllowedOriginsCompanyLevelService"/> as the implementation of <see cref="IAllowedOriginsCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="AllowedOriginsCompanyLevelService"/> and its legacy interface <see cref="IAllowedOriginsCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -235,12 +242,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<AllowedOriginsCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="AllowedOriginsMerchantLevelService"/> as the implementation of <see cref="IAllowedOriginsMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="AllowedOriginsMerchantLevelService"/> and its legacy interface <see cref="IAllowedOriginsMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -256,12 +264,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<AllowedOriginsMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="AndroidFilesCompanyLevelService"/> as the implementation of <see cref="IAndroidFilesCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="AndroidFilesCompanyLevelService"/> and its legacy interface <see cref="IAndroidFilesCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -277,12 +286,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<AndroidFilesCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="ClientKeyCompanyLevelService"/> as the implementation of <see cref="IClientKeyCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="ClientKeyCompanyLevelService"/> and its legacy interface <see cref="IClientKeyCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -298,12 +308,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<ClientKeyCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="ClientKeyMerchantLevelService"/> as the implementation of <see cref="IClientKeyMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="ClientKeyMerchantLevelService"/> and its legacy interface <see cref="IClientKeyMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -319,12 +330,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<ClientKeyMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="MyAPICredentialService"/> as the implementation of <see cref="IMyAPICredentialService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="MyAPICredentialService"/> and its legacy interface <see cref="IMyAPICredentialService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -340,12 +352,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<MyAPICredentialService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="PaymentMethodsMerchantLevelService"/> as the implementation of <see cref="IPaymentMethodsMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="PaymentMethodsMerchantLevelService"/> and its legacy interface <see cref="IPaymentMethodsMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -361,12 +374,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<PaymentMethodsMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="PayoutSettingsMerchantLevelService"/> as the implementation of <see cref="IPayoutSettingsMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="PayoutSettingsMerchantLevelService"/> and its legacy interface <see cref="IPayoutSettingsMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -382,12 +396,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<PayoutSettingsMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="SplitConfigurationMerchantLevelService"/> as the implementation of <see cref="ISplitConfigurationMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="SplitConfigurationMerchantLevelService"/> and its legacy interface <see cref="ISplitConfigurationMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -403,12 +418,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<SplitConfigurationMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalActionsCompanyLevelService"/> as the implementation of <see cref="ITerminalActionsCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalActionsCompanyLevelService"/> and its legacy interface <see cref="ITerminalActionsCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -424,12 +440,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalActionsCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalActionsTerminalLevelService"/> as the implementation of <see cref="ITerminalActionsTerminalLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalActionsTerminalLevelService"/> and its legacy interface <see cref="ITerminalActionsTerminalLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -445,12 +462,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalActionsTerminalLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalOrdersCompanyLevelService"/> as the implementation of <see cref="ITerminalOrdersCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalOrdersCompanyLevelService"/> and its legacy interface <see cref="ITerminalOrdersCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -466,12 +484,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalOrdersCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalOrdersMerchantLevelService"/> as the implementation of <see cref="ITerminalOrdersMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalOrdersMerchantLevelService"/> and its legacy interface <see cref="ITerminalOrdersMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -487,12 +506,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalOrdersMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalSettingsCompanyLevelService"/> as the implementation of <see cref="ITerminalSettingsCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalSettingsCompanyLevelService"/> and its legacy interface <see cref="ITerminalSettingsCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -508,12 +528,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalSettingsCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalSettingsMerchantLevelService"/> as the implementation of <see cref="ITerminalSettingsMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalSettingsMerchantLevelService"/> and its legacy interface <see cref="ITerminalSettingsMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -529,12 +550,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalSettingsMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalSettingsStoreLevelService"/> as the implementation of <see cref="ITerminalSettingsStoreLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalSettingsStoreLevelService"/> and its legacy interface <see cref="ITerminalSettingsStoreLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -550,12 +572,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalSettingsStoreLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalSettingsTerminalLevelService"/> as the implementation of <see cref="ITerminalSettingsTerminalLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalSettingsTerminalLevelService"/> and its legacy interface <see cref="ITerminalSettingsTerminalLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -571,12 +594,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalSettingsTerminalLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="TerminalsTerminalLevelService"/> as the implementation of <see cref="ITerminalsTerminalLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="TerminalsTerminalLevelService"/> and its legacy interface <see cref="ITerminalsTerminalLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -592,12 +616,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<TerminalsTerminalLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="UsersCompanyLevelService"/> as the implementation of <see cref="IUsersCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="UsersCompanyLevelService"/> and its legacy interface <see cref="IUsersCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -613,12 +638,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<UsersCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="UsersMerchantLevelService"/> as the implementation of <see cref="IUsersMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="UsersMerchantLevelService"/> and its legacy interface <see cref="IUsersMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -634,12 +660,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<UsersMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="WebhooksCompanyLevelService"/> as the implementation of <see cref="IWebhooksCompanyLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="WebhooksCompanyLevelService"/> and its legacy interface <see cref="IWebhooksCompanyLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -655,12 +682,13 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<WebhooksCompanyLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }
 
         /// <summary>
-        /// Add <see cref="WebhooksMerchantLevelService"/> as the implementation of <see cref="IWebhooksMerchantLevelService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="WebhooksMerchantLevelService"/> and its legacy interface <see cref="IWebhooksMerchantLevelService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -676,6 +704,7 @@ namespace Adyen.Management.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<WebhooksMerchantLevelService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

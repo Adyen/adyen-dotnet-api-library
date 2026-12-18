@@ -44,7 +44,7 @@ namespace Adyen.Disputes.Extensions
 
 
         /// <summary>
-        /// Add <see cref="DisputesService"/> as the implementation of <see cref="IDisputesService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="DisputesService"/> and its legacy interface <see cref="IDisputesService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.Disputes.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<DisputesService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

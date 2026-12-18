@@ -51,7 +51,7 @@ namespace {{packageName}}.{{apiName}}.Extensions
 {{/model.vendorExtensions.x-has-at-least-one-webhook-root}}{{/models}}
 {{#apiInfo}}{{#apis}}
         /// <summary>
-        /// Add <see cref="{{classname}}"/> as the implementation of <see cref="{{interfacePrefix}}{{classname}}"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="{{classname}}"/> and its legacy interface <see cref="{{interfacePrefix}}{{classname}}"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -67,6 +67,7 @@ namespace {{packageName}}.{{apiName}}.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<{{classname}}>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

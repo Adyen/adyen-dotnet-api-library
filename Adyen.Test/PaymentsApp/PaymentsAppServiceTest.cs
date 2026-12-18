@@ -33,7 +33,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Assert
             Assert.AreEqual("https://management-test.adyen.com/v1", paymentsAppService.HttpClient.BaseAddress.ToString());
@@ -55,7 +55,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Assert
             Assert.AreEqual("https://management-live.adyen.com/v1", paymentsAppService.HttpClient.BaseAddress.ToString());
@@ -78,7 +78,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Assert
             Assert.AreEqual("https://management-live.adyen.com/v1", paymentsAppService.HttpClient.BaseAddress.ToString());
@@ -115,7 +115,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
             var boardingRequest = new BoardingTokenRequest
             {
                 BoardingRequestToken = "test-boarding-token"
@@ -164,7 +164,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
             var boardingRequest = new BoardingTokenRequest
             {
                 BoardingRequestToken = "invalid-token"
@@ -215,7 +215,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
             var boardingRequest = new BoardingTokenRequest
             {
                 BoardingRequestToken = "test-token"
@@ -269,7 +269,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
             var boardingRequest = new BoardingTokenRequest
             {
                 BoardingRequestToken = "store-boarding-token"
@@ -322,7 +322,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Act
             var response = await paymentsAppService.ListPaymentsAppForMerchantAsync("TestMerchantAccount");
@@ -366,7 +366,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Act
             var response = await paymentsAppService.ListPaymentsAppForMerchantAsync(
@@ -407,7 +407,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Act
             var response = await paymentsAppService.ListPaymentsAppForMerchantAsync(
@@ -457,7 +457,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Act
             var response = await paymentsAppService.ListPaymentsAppForStoreAsync(
@@ -501,7 +501,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Act
             var response = await paymentsAppService.RevokePaymentsAppAsync(
@@ -541,7 +541,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
 
             // Act
             var response = await paymentsAppService.RevokePaymentsAppAsync(
@@ -596,7 +596,7 @@ namespace Adyen.Test.PaymentsApp
                 })
                 .Build();
 
-            var paymentsAppService = testHost.Services.GetRequiredService<IPaymentsAppService>();
+            var paymentsAppService = testHost.Services.GetRequiredService<PaymentsAppService>();
             var boardingRequest = new BoardingTokenRequest { BoardingRequestToken = "test-boarding-token" };
 
             // Act

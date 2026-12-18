@@ -32,7 +32,7 @@ namespace Adyen.Test.Recurring
             
 
             // Act
-            var recurringService = host.Services.GetRequiredService<IRecurringService>();     
+            var recurringService = host.Services.GetRequiredService<RecurringService>();
             
             // Assert
             Assert.IsNotNull(recurringService.HttpClient.BaseAddress);
@@ -60,7 +60,7 @@ namespace Adyen.Test.Recurring
             
 
             // Act
-            var recurringService = host.Services.GetRequiredService<IRecurringService>();
+            var recurringService = host.Services.GetRequiredService<RecurringService>();
             
             // Assert
             Assert.IsNotNull(recurringService.HttpClient.BaseAddress);

@@ -40,7 +40,7 @@ namespace Adyen.Test.LegalEntityManagement.LegalEntities
                 })
                 .Build();
 
-            var legalEntitiesService = testHost.Services.GetRequiredService<ILegalEntitiesService>();
+            var legalEntitiesService = testHost.Services.GetRequiredService<LegalEntitiesService>();
 
             // Act
             IGetLegalEntityApiResponse response = await legalEntitiesService.GetLegalEntityAsync("LE322JV223222D5GG42KN6869");

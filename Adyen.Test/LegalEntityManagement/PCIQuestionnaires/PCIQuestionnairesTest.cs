@@ -1,23 +1,20 @@
 using System.Net;
 using Adyen.Core;
-using Adyen.Core.Client;
 using Adyen.Core.Options;
-using Adyen.LegalEntityManagement.Client;
 using Adyen.LegalEntityManagement.Extensions;
 using Adyen.LegalEntityManagement.Models;
 using Adyen.LegalEntityManagement.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NSubstitute;
 
 namespace Adyen.Test.LegalEntityManagement.PCIQuestionnaires
 {
     [TestClass]
     public class PCIQuestionnairesTest
     {
-        private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly IPCIQuestionnairesService  _pciQuestionnairesService;
+        private readonly HttpResponseMessage _response = new(HttpStatusCode.OK);
+        private readonly PCIQuestionnairesService _pciQuestionnairesService;
 
         public PCIQuestionnairesTest()
         {
@@ -28,10 +25,11 @@ namespace Adyen.Test.LegalEntityManagement.PCIQuestionnaires
                     {
                         options.Environment = AdyenEnvironment.Test;
                     });
+                    services.AddPCIQuestionnairesService(httpClientBuilderOptions: builder =>
+                        builder.ConfigurePrimaryHttpMessageHandler(() => new MockDelegatingHandler(_ => _response)));
                 })
                 .Build();
-            _jsonSerializerOptionsProvider = testHost.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-            _pciQuestionnairesService = Substitute.For<IPCIQuestionnairesService>();
+            _pciQuestionnairesService = testHost.Services.GetRequiredService<PCIQuestionnairesService>();
         }
 
         [TestMethod]
@@ -42,22 +40,7 @@ namespace Adyen.Test.LegalEntityManagement.PCIQuestionnaires
             var legalEntityId = "LE123";
             var request = new CalculatePciStatusRequest();
 
-            _pciQuestionnairesService.CalculatePciStatusOfLegalEntityAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<CalculatePciStatusRequest>(),
-                    Arg.Any<RequestOptions>(), 
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<ICalculatePciStatusOfLegalEntityApiResponse>(
-                        new PCIQuestionnairesService.CalculatePciStatusOfLegalEntityApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<PCIQuestionnairesService.CalculatePciStatusOfLegalEntityApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/legalEntities/{legalEntityId}/pciQuestionnaires/signingRequired",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _pciQuestionnairesService.CalculatePciStatusOfLegalEntityAsync(legalEntityId, new Option<CalculatePciStatusRequest>(request));
@@ -78,22 +61,7 @@ namespace Adyen.Test.LegalEntityManagement.PCIQuestionnaires
             var legalEntityId = "LE123";
             var request = new GeneratePciDescriptionRequest();
 
-            _pciQuestionnairesService.GeneratePciQuestionnaireAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<GeneratePciDescriptionRequest>(),
-                    Arg.Any<RequestOptions>(), 
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IGeneratePciQuestionnaireApiResponse>(
-                        new PCIQuestionnairesService.GeneratePciQuestionnaireApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<PCIQuestionnairesService.GeneratePciQuestionnaireApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/legalEntities/{legalEntityId}/pciQuestionnaires/generatePciTemplates",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _pciQuestionnairesService.GeneratePciQuestionnaireAsync(legalEntityId, new Option<GeneratePciDescriptionRequest>(request));
@@ -115,22 +83,7 @@ namespace Adyen.Test.LegalEntityManagement.PCIQuestionnaires
             var legalEntityId = "LE123";
             var pciId = "PCI123";
 
-            _pciQuestionnairesService.GetPciQuestionnaireAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(), 
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IGetPciQuestionnaireApiResponse>(
-                        new PCIQuestionnairesService.GetPciQuestionnaireApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<PCIQuestionnairesService.GetPciQuestionnaireApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/legalEntities/{legalEntityId}/pciQuestionnaires/{pciId}",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _pciQuestionnairesService.GetPciQuestionnaireAsync(legalEntityId, pciId);
@@ -150,21 +103,7 @@ namespace Adyen.Test.LegalEntityManagement.PCIQuestionnaires
             var json = "{\n  \"data\": [\n    {\n      \"createdAt\": \"2023-03-02T17:54:19.538365Z\",\n      \"id\": \"PCID422GZ22322565HHMH48CW63CPH\",\n      \"validUntil\": \"2024-03-01T17:54:19.538365Z\"\n    },\n    {\n      \"createdAt\": \"2023-03-02T17:54:19.538365Z\",\n      \"id\": \"PCID422GZ22322565HHMH49CW75Z9H\",\n      \"validUntil\": \"2024-03-01T17:54:19.538365Z\"\n    }\n  ]\n}";
             var legalEntityId = "LE123";
 
-            _pciQuestionnairesService.GetPciQuestionnaireDetailsAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<RequestOptions>(), 
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<IGetPciQuestionnaireDetailsApiResponse>(
-                        new PCIQuestionnairesService.GetPciQuestionnaireDetailsApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<PCIQuestionnairesService.GetPciQuestionnaireDetailsApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/legalEntities/{legalEntityId}/pciQuestionnaires",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _pciQuestionnairesService.GetPciQuestionnaireDetailsAsync(legalEntityId);
@@ -186,22 +125,7 @@ namespace Adyen.Test.LegalEntityManagement.PCIQuestionnaires
             var legalEntityId = "LE123";
             var request = new PciSigningRequest();
 
-            _pciQuestionnairesService.SignPciQuestionnaireAsync(
-                    Arg.Any<string>(),
-                    Arg.Any<PciSigningRequest>(),
-                    Arg.Any<RequestOptions>(), 
-                    Arg.Any<CancellationToken>())
-                .Returns(
-                    Task.FromResult<ISignPciQuestionnaireApiResponse>(
-                        new PCIQuestionnairesService.SignPciQuestionnaireApiResponse(
-                            Substitute.For<Microsoft.Extensions.Logging.ILogger<PCIQuestionnairesService.SignPciQuestionnaireApiResponse>>(),
-                            new HttpRequestMessage(),
-                            new HttpResponseMessage { StatusCode = HttpStatusCode.OK },
-                            json,
-                            $"/legalEntities/{legalEntityId}/pciQuestionnaires/signPciTemplates",
-                            DateTime.UtcNow,
-                            _jsonSerializerOptionsProvider.Options)
-                    ));
+            _response.Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
 
             // Act
             var response = await _pciQuestionnairesService.SignPciQuestionnaireAsync(legalEntityId, new Option<PciSigningRequest>(request));

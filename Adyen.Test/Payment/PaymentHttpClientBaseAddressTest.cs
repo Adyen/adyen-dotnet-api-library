@@ -28,7 +28,7 @@ namespace Adyen.Test.Payment
             
 
             // Act
-            var paymentsService = host.Services.GetRequiredService<IPaymentsService>();     
+            var paymentsService = host.Services.GetRequiredService<PaymentsService>();
             
             // Assert
             Assert.IsNotNull(paymentsService.HttpClient.BaseAddress);
@@ -56,7 +56,7 @@ namespace Adyen.Test.Payment
             
 
             // Act
-            var paymentsService = host.Services.GetRequiredService<IPaymentsService>();     
+            var paymentsService = host.Services.GetRequiredService<PaymentsService>();
             
             // Assert
             Assert.IsNotNull(paymentsService.HttpClient.BaseAddress);

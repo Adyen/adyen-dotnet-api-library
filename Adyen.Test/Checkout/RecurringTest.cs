@@ -257,7 +257,7 @@ namespace Adyen.Test.Checkout
                 .Build();
 
             // Act
-            var recurringService = testHost.Services.GetRequiredService<IRecurringService>();
+            var recurringService = testHost.Services.GetRequiredService<RecurringService>();
 
             // Assert
             Assert.AreEqual("https://checkout-test.adyen.com/v72", recurringService.HttpClient.BaseAddress.ToString());
@@ -282,7 +282,7 @@ namespace Adyen.Test.Checkout
                 .Build();
 
             // Act
-            var recurringService = liveHost.Services.GetRequiredService<IRecurringService>();
+            var recurringService = liveHost.Services.GetRequiredService<RecurringService>();
 
             // Assert
             Assert.AreEqual("https://prefix-checkout-live.adyenpayments.com/checkout/v72", recurringService.HttpClient.BaseAddress.ToString());

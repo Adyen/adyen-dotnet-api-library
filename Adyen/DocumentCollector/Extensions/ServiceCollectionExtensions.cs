@@ -44,7 +44,7 @@ namespace Adyen.DocumentCollector.Extensions
 
 
         /// <summary>
-        /// Add <see cref="DocumentsService"/> as the implementation of <see cref="IDocumentsService"/> to the Dependency Injection container <see cref="IServiceCollection"/>. 
+        /// Register <see cref="DocumentsService"/> and its legacy interface <see cref="IDocumentsService"/>.
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/>.</param>
         /// <param name="serviceLifetime">Configures the <see cref="ServiceLifetime"/>, defaults to <see cref="ServiceLifetime.Singleton"/>.</param>
@@ -60,6 +60,7 @@ namespace Adyen.DocumentCollector.Extensions
                 httpClientOptions?.Invoke(httpClient);
             });
 
+            builder.AddTypedClient<DocumentsService>();
             httpClientBuilderOptions?.Invoke(builder);
             return services;
         }

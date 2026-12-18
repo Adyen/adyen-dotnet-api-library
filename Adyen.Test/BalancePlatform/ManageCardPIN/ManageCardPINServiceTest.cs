@@ -43,7 +43,7 @@ namespace Adyen.Test.BalancePlatform.ManageCardPIN
                 })
                 .Build();
 
-            var manageCardPINService = testHost.Services.GetRequiredService<IManageCardPINService>();
+            var manageCardPINService = testHost.Services.GetRequiredService<ManageCardPINService>();
             var pinChangeRequest = new PinChangeRequest
             {
                 PaymentInstrumentId = "PI6789678967896789",
@@ -96,7 +96,7 @@ namespace Adyen.Test.BalancePlatform.ManageCardPIN
                 })
                 .Build();
 
-            var manageCardPINService = testHost.Services.GetRequiredService<IManageCardPINService>();
+            var manageCardPINService = testHost.Services.GetRequiredService<ManageCardPINService>();
             var revealPinRequest = new RevealPinRequest
             {
                 PaymentInstrumentId = "PI3227C223222B5BPCMFXD2XG",
@@ -148,7 +148,7 @@ namespace Adyen.Test.BalancePlatform.ManageCardPIN
                 })
                 .Build();
 
-            var manageCardPINService = testHost.Services.GetRequiredService<IManageCardPINService>();
+            var manageCardPINService = testHost.Services.GetRequiredService<ManageCardPINService>();
 
             // Act
             IPublicKeyApiResponse response = await manageCardPINService.PublicKeyAsync(
@@ -202,7 +202,7 @@ namespace Adyen.Test.BalancePlatform.ManageCardPIN
                 })
                 .Build();
 
-            var manageCardPINService = testHost.Services.GetRequiredService<IManageCardPINService>();
+            var manageCardPINService = testHost.Services.GetRequiredService<ManageCardPINService>();
 
             // Act
             IPublicKeyApiResponse response = await manageCardPINService.PublicKeyAsync();

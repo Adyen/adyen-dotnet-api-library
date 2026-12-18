@@ -73,6 +73,11 @@ dotnet add package Adyen
 dotnet add package Microsoft.Extensions.Hosting --version 8.0.1
 ```
 
+Generated endpoint interfaces are deprecated and will be removed in the next major release.
+Replace `IPaymentsService` with `PaymentsService` in constructors and `GetRequiredService` calls.
+Keep `AddPaymentsService()`, your HTTP configuration, and endpoint calls unchanged.
+If you mock the interface, you can [inject a test HTTP handler instead](Adyen.Test/Checkout/PaymentsServiceTest.cs).
+
 The following example makes a Checkout payment request. Since v35, use object initializers for model properties:
 ```csharp
 using Adyen.Checkout.Models;
@@ -97,7 +102,7 @@ using IHost host = Host.CreateDefaultBuilder()
               })
           .Build();
 
-var paymentsService = host.Services.GetRequiredService<IPaymentsService>();
+var paymentsService = host.Services.GetRequiredService<PaymentsService>();
 
 var request = new PaymentRequest
 {
