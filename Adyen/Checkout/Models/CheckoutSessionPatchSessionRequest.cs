@@ -43,17 +43,38 @@ namespace Adyen.Checkout.Models
         partial void OnCreated();
 
         /// <summary>
+        /// For a session that you have not updated: The encoded payment session data from the &#x60;beforeSubmit&#x60; callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).  If you have already updated the session: The &#x60;sessionData&#x60; returned by your previous update of this session.  Each successful update returns a new &#x60;sessionData&#x60; value. Use it for further updates to the session, and pass it to Drop-in or the Component. Previous &#x60;sessionData&#x60; can no longer be used to update the session.
+        /// </summary>
+        /// <value>For a session that you have not updated: The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount).  If you have already updated the session: The `sessionData` returned by your previous update of this session.  Each successful update returns a new `sessionData` value. Use it for further updates to the session, and pass it to Drop-in or the Component. Previous `sessionData` can no longer be used to update the session.</value>
+        [JsonPropertyName("sessionData")]
+        public string? SessionData { get; set; }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="Amount"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<SessionAmountUpdate?> _AmountOption { get; private set; }
+
+        /// <summary>
         /// <see cref="Amount"/>.
         /// </summary>
         [JsonPropertyName("amount")]
-        public SessionAmountUpdate? Amount { get; set; }
+        public SessionAmountUpdate? Amount { get { return this._AmountOption; } set { this._AmountOption = new(value); } }
 
         /// <summary>
-        /// The encoded payment session data from the &#x60;beforeSubmit&#x60; callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
+        /// This is used to track if an optional field is set. If set, <see cref="LineItems"/> will be populated.
         /// </summary>
-        /// <value>The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount).</value>
-        [JsonPropertyName("sessionData")]
-        public string? SessionData { get; set; }
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<SessionPatchLineItem>?> _LineItemsOption { get; private set; }
+
+        /// <summary>
+        /// The price and product information about the purchased items. Replaces all line items of the session.  * If you do not include this field, or send &#x60;null&#x60;, the session keeps its current line items. * If you send an empty array, the session&#39;s line items are removed. * Otherwise, the total of the line items must equal the session amount after the update.
+        /// </summary>
+        /// <value>The price and product information about the purchased items. Replaces all line items of the session.  * If you do not include this field, or send `null`, the session keeps its current line items. * If you send an empty array, the session's line items are removed. * Otherwise, the total of the line items must equal the session amount after the update.</value>
+        [JsonPropertyName("lineItems")]
+        public List<SessionPatchLineItem>? LineItems { get { return this._LineItemsOption; } set { this._LineItemsOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Payable"/> will be populated.
@@ -70,6 +91,34 @@ namespace Adyen.Checkout.Models
         public bool? Payable { get { return this._PayableOption; } set { this._PayableOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ReturnUrl"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _ReturnUrlOption { get; private set; }
+
+        /// <summary>
+        /// The URL to return to in case of a redirection. Replaces the session&#39;s &#x60;returnUrl&#x60;. If you do not include this field, or send &#x60;null&#x60;, the session keeps its current &#x60;returnUrl&#x60;. It cannot be removed.  The format depends on the channel.  * For web, include the protocol &#x60;http://&#x60; or &#x60;https://&#x60;. You can also include your own additional query parameters, for example, shopper ID or order reference number. Example: &#x60;https://your-company.example.com/checkout?shopperOrder&#x3D;12xy&#x60; * For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer to the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app). Example: &#x60;my-app://&#x60; * For Android, use a custom URL handled by an Activity on your app. You can configure it with an [intent filter](https://developer.android.com/guide/components/intents-filters). Example: &#x60;my-app://your.package.name&#x60;  If the URL to return to includes non-ASCII characters, like spaces or special letters, URL encode the value. &gt; The URL must not include personally identifiable information (PII), for example name or email address.
+        /// </summary>
+        /// <value>The URL to return to in case of a redirection. Replaces the session's `returnUrl`. If you do not include this field, or send `null`, the session keeps its current `returnUrl`. It cannot be removed.  The format depends on the channel.  * For web, include the protocol `http://` or `https://`. You can also include your own additional query parameters, for example, shopper ID or order reference number. Example: `https://your-company.example.com/checkout?shopperOrder=12xy` * For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer to the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app). Example: `my-app://` * For Android, use a custom URL handled by an Activity on your app. You can configure it with an [intent filter](https://developer.android.com/guide/components/intents-filters). Example: `my-app://your.package.name`  If the URL to return to includes non-ASCII characters, like spaces or special letters, URL encode the value. > The URL must not include personally identifiable information (PII), for example name or email address.</value>
+        [JsonPropertyName("returnUrl")]
+        public string? ReturnUrl { get { return this._ReturnUrlOption; } set { this._ReturnUrlOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="Splits"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<SessionPatchSplit>?> _SplitsOption { get; private set; }
+
+        /// <summary>
+        /// An array of objects specifying how to split a payment when using [Adyen for Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information), [Classic Platforms integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information), or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the session.  * If you do not include this field, or send &#x60;null&#x60;, the session keeps its current splits. * If you send an empty array, the session&#39;s splits are removed. * Otherwise, the splits are validated against the session amount after the update.
+        /// </summary>
+        /// <value>An array of objects specifying how to split a payment when using [Adyen for Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information), [Classic Platforms integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information), or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the session.  * If you do not include this field, or send `null`, the session keeps its current splits. * If you send an empty array, the session's splits are removed. * Otherwise, the splits are validated against the session amount after the update.</value>
+        [JsonPropertyName("splits")]
+        public List<SessionPatchSplit>? Splits { get { return this._SplitsOption; } set { this._SplitsOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -77,9 +126,12 @@ namespace Adyen.Checkout.Models
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class CheckoutSessionPatchSessionRequest {\n");
-            sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("  SessionData: ").Append(SessionData).Append("\n");
+            sb.Append("  Amount: ").Append(Amount).Append("\n");
+            sb.Append("  LineItems: ").Append(LineItems).Append("\n");
             sb.Append("  Payable: ").Append(Payable).Append("\n");
+            sb.Append("  ReturnUrl: ").Append(ReturnUrl).Append("\n");
+            sb.Append("  Splits: ").Append(Splits).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -107,9 +159,12 @@ namespace Adyen.Checkout.Models
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<SessionAmountUpdate?> amount = default;
             Option<string?> sessionData = default;
+            Option<SessionAmountUpdate?> amount = default;
+            Option<List<SessionPatchLineItem>?> lineItems = default;
             Option<bool?> payable = default;
+            Option<string?> returnUrl = default;
+            Option<List<SessionPatchSplit>?> splits = default;
 
             while (utf8JsonReader.Read())
             {
@@ -126,14 +181,23 @@ namespace Adyen.Checkout.Models
 
                     switch (jsonPropertyName)
                     {
-                        case "amount":
-                            amount = new Option<SessionAmountUpdate?>(JsonSerializer.Deserialize<SessionAmountUpdate>(ref utf8JsonReader, jsonSerializerOptions)!);
-                            break;
                         case "sessionData":
                             sessionData = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "amount":
+                            amount = new Option<SessionAmountUpdate?>(JsonSerializer.Deserialize<SessionAmountUpdate>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "lineItems":
+                            lineItems = new Option<List<SessionPatchLineItem>?>(JsonSerializer.Deserialize<List<SessionPatchLineItem>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "payable":
                             payable = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "returnUrl":
+                            returnUrl = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "splits":
+                            splits = new Option<List<SessionPatchSplit>?>(JsonSerializer.Deserialize<List<SessionPatchSplit>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             break;
@@ -143,12 +207,18 @@ namespace Adyen.Checkout.Models
             
 
             var checkoutSessionPatchSessionRequest = new CheckoutSessionPatchSessionRequest();
-            if (amount.IsSet)
-                checkoutSessionPatchSessionRequest.Amount = amount.Value!;
             if (sessionData.IsSet)
                 checkoutSessionPatchSessionRequest.SessionData = sessionData.Value!;
+            if (amount.IsSet)
+                checkoutSessionPatchSessionRequest.Amount = amount.Value;
+            if (lineItems.IsSet)
+                checkoutSessionPatchSessionRequest.LineItems = lineItems.Value;
             if (payable.IsSet)
                 checkoutSessionPatchSessionRequest.Payable = payable.Value;
+            if (returnUrl.IsSet)
+                checkoutSessionPatchSessionRequest.ReturnUrl = returnUrl.Value;
+            if (splits.IsSet)
+                checkoutSessionPatchSessionRequest.Splits = splits.Value;
             return checkoutSessionPatchSessionRequest;
         }
 
@@ -178,14 +248,32 @@ namespace Adyen.Checkout.Models
         public void WriteProperties(Utf8JsonWriter writer, CheckoutSessionPatchSessionRequest checkoutSessionPatchSessionRequest, JsonSerializerOptions jsonSerializerOptions)
         {
             
-            writer.WritePropertyName("amount");
-            JsonSerializer.Serialize(writer, checkoutSessionPatchSessionRequest.Amount, jsonSerializerOptions);
             if (checkoutSessionPatchSessionRequest.SessionData != null)
                 writer.WriteString("sessionData", checkoutSessionPatchSessionRequest.SessionData);
 
+            if (checkoutSessionPatchSessionRequest._AmountOption.IsSet)
+            {
+                writer.WritePropertyName("amount");
+                JsonSerializer.Serialize(writer, checkoutSessionPatchSessionRequest.Amount, jsonSerializerOptions);
+            }
+            if (checkoutSessionPatchSessionRequest._LineItemsOption.IsSet)
+            {
+                writer.WritePropertyName("lineItems");
+                JsonSerializer.Serialize(writer, checkoutSessionPatchSessionRequest.LineItems, jsonSerializerOptions);
+            }
             if (checkoutSessionPatchSessionRequest._PayableOption.IsSet)
                 if (checkoutSessionPatchSessionRequest._PayableOption.Value != null)
                     writer.WriteBoolean("payable", checkoutSessionPatchSessionRequest._PayableOption.Value!.Value);
+
+            if (checkoutSessionPatchSessionRequest._ReturnUrlOption.IsSet)
+                if (checkoutSessionPatchSessionRequest.ReturnUrl != null)
+                    writer.WriteString("returnUrl", checkoutSessionPatchSessionRequest.ReturnUrl);
+
+            if (checkoutSessionPatchSessionRequest._SplitsOption.IsSet)
+            {
+                writer.WritePropertyName("splits");
+                JsonSerializer.Serialize(writer, checkoutSessionPatchSessionRequest.Splits, jsonSerializerOptions);
+            }
         }
     }
 }

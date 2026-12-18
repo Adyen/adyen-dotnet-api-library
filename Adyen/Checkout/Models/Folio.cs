@@ -50,9 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _CashAdvancesOption { get; private set; }
 
         /// <summary>
-        /// The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
+        /// The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;lodging.folioCashAdvances&#x60;
         /// </summary>
-        /// <value>The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.folioCashAdvances`</value>
+        /// <value>The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.folioCashAdvances`</value>
         [JsonPropertyName("cashAdvances")]
         public long? CashAdvances { get { return this._CashAdvancesOption; } set { this._CashAdvancesOption = new(value); } }
 
@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _NumberOption { get; private set; }
 
         /// <summary>
-        /// The card acceptor&#39;s internal invoice or billing ID reference number. * Format: Alphanumeric * Must not start with a space * Must not contain any special characters * Must not be all zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
+        /// The card acceptor&#39;s internal invoice or billing ID reference number. * Format: Alphanumeric * Max length: 25 characters * Must not start with a space * Must not contain any special characters * Must not be all zeros. * **additionalData key:** &#x60;lodging.folioNumber&#x60;
         /// </summary>
-        /// <value>The card acceptor's internal invoice or billing ID reference number. * Format: Alphanumeric * Must not start with a space * Must not contain any special characters * Must not be all zeros. * **additionalData key:** `lodging.folioNumber`</value>
+        /// <value>The card acceptor's internal invoice or billing ID reference number. * Format: Alphanumeric * Max length: 25 characters * Must not start with a space * Must not contain any special characters * Must not be all zeros. * **additionalData key:** `lodging.folioNumber`</value>
         [JsonPropertyName("number")]
         public string? Number { get { return this._NumberOption; } set { this._NumberOption = new(value); } }
 
