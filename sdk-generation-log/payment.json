@@ -1,8 +1,8 @@
 {
   "service": "payment",
   "project": "dotnet",
-  "generatedAt": "2026-09-01T13:20:32Z",
-  "openapiCommitSha": "4265e8ffe6cc4c35fe6804d5a395598621d3da53",
-  "automationCommitSha": "2f180b958babc6bbd6f0b6b73d7e4c6feefe256e",
-  "libraryCommitSha": "b48e91283309bd4f8b3c877cc621f250ccea5a2f"
+  "generatedAt": "2026-12-18T14:48:21Z",
+  "openapiCommitSha": "08f2ebeb2ef2f459c7c2e1a5a6d61d8f11cb16ec",
+  "automationCommitSha": "9872e44709a9bc04da59f3d6e48b97f33a3fbf97",
+  "libraryCommitSha": "79124b4879c838c26cc1c4f6c364b9ad679af4fb"
 }
