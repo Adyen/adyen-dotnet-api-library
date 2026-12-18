@@ -43,6 +43,19 @@ namespace Adyen.Management.Models
         partial void OnCreated();
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="AccountAccess"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<AccountAccess?> _AccountAccessOption { get; private set; }
+
+        /// <summary>
+        /// <see cref="AccountAccess"/>.
+        /// </summary>
+        [JsonPropertyName("accountAccess")]
+        public AccountAccess? AccountAccess { get { return this._AccountAccessOption; } set { this._AccountAccessOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="AccountGroups"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -78,9 +91,9 @@ namespace Adyen.Management.Models
         public Option<List<string>?> _AssociatedMerchantAccountsOption { get; private set; }
 
         /// <summary>
-        /// The list of [merchant accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate the user with.
+        /// The list of [merchant accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate the user with. Replaces the explicit merchant assignments. When omitted, existing merchant assignments remain unchanged. An empty list removes explicit merchant assignments. This field does not change company assignments.
         /// </summary>
-        /// <value>The list of [merchant accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate the user with.</value>
+        /// <value>The list of [merchant accounts](https://docs.adyen.com/account/account-structure#merchant-accounts) to associate the user with. Replaces the explicit merchant assignments. When omitted, existing merchant assignments remain unchanged. An empty list removes explicit merchant assignments. This field does not change company assignments.</value>
         [JsonPropertyName("associatedMerchantAccounts")]
         public List<string>? AssociatedMerchantAccounts { get { return this._AssociatedMerchantAccountsOption; } set { this._AssociatedMerchantAccountsOption = new(value); } }
 
@@ -161,6 +174,7 @@ namespace Adyen.Management.Models
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpdateCompanyUserRequest {\n");
+            sb.Append("  AccountAccess: ").Append(AccountAccess).Append("\n");
             sb.Append("  AccountGroups: ").Append(AccountGroups).Append("\n");
             sb.Append("  Active: ").Append(Active).Append("\n");
             sb.Append("  AssociatedMerchantAccounts: ").Append(AssociatedMerchantAccounts).Append("\n");
@@ -196,6 +210,7 @@ namespace Adyen.Management.Models
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<AccountAccess?> accountAccess = default;
             Option<List<string>?> accountGroups = default;
             Option<bool?> active = default;
             Option<List<string>?> associatedMerchantAccounts = default;
@@ -220,6 +235,9 @@ namespace Adyen.Management.Models
 
                     switch (jsonPropertyName)
                     {
+                        case "accountAccess":
+                            accountAccess = new Option<AccountAccess?>(JsonSerializer.Deserialize<AccountAccess>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "accountGroups":
                             accountGroups = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -252,6 +270,8 @@ namespace Adyen.Management.Models
             
 
             var updateCompanyUserRequest = new UpdateCompanyUserRequest();
+            if (accountAccess.IsSet)
+                updateCompanyUserRequest.AccountAccess = accountAccess.Value;
             if (accountGroups.IsSet)
                 updateCompanyUserRequest.AccountGroups = accountGroups.Value;
             if (active.IsSet)
@@ -297,6 +317,11 @@ namespace Adyen.Management.Models
         public void WriteProperties(Utf8JsonWriter writer, UpdateCompanyUserRequest updateCompanyUserRequest, JsonSerializerOptions jsonSerializerOptions)
         {
             
+            if (updateCompanyUserRequest._AccountAccessOption.IsSet)
+            {
+                writer.WritePropertyName("accountAccess");
+                JsonSerializer.Serialize(writer, updateCompanyUserRequest.AccountAccess, jsonSerializerOptions);
+            }
             if (updateCompanyUserRequest._AccountGroupsOption.IsSet)
             {
                 writer.WritePropertyName("accountGroups");
