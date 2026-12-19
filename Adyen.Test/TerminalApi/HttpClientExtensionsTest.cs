@@ -29,6 +29,16 @@ namespace Adyen.Test
         }
 
         [TestMethod]
+        public void Given_DefaultConfig_When_ConfigureHttpMessageHandler_Then_IdleConnectionsCloseBeforeTheServerClosesThem()
+        {
+            var handler = HttpClientExtensions.ConfigureHttpMessageHandler(new Config { Environment = Environment.Live });
+
+            var socketsHandler = handler as SocketsHttpHandler;
+            Assert.IsNotNull(socketsHandler);
+            Assert.IsTrue(socketsHandler.PooledConnectionIdleTimeout < TimeSpan.FromSeconds(60));
+        }
+
+        [TestMethod]
         [DataRow("P400-123456789.live.terminal.adyen.com")]
         [DataRow("P400-12345678AB.live.terminal.adyen.com")]
         [DataRow("legacy-terminal-certificate.live.terminal.adyen.com")]
