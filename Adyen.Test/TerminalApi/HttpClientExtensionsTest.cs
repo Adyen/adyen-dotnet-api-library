@@ -35,7 +35,7 @@ namespace Adyen.Test
 
             var socketsHandler = handler as SocketsHttpHandler;
             Assert.IsNotNull(socketsHandler);
-            Assert.IsTrue(socketsHandler.PooledConnectionIdleTimeout < TimeSpan.FromSeconds(60));
+            Assert.AreEqual(TimeSpan.FromSeconds(50), socketsHandler.PooledConnectionIdleTimeout);
         }
 
         [TestMethod]
