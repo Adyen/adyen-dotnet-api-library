@@ -29,13 +29,13 @@ namespace Adyen.Test
         }
 
         [TestMethod]
-        public void Given_DefaultConfig_When_ConfigureHttpMessageHandler_Then_IdleConnectionsCloseBeforeTheServerClosesThem()
+        public void Given_DefaultConfig_When_ConfigureHttpMessageHandler_Then_IdleTimeoutIs40Seconds()
         {
             var handler = HttpClientExtensions.ConfigureHttpMessageHandler(new Config { Environment = Environment.Live });
 
             var socketsHandler = handler as SocketsHttpHandler;
             Assert.IsNotNull(socketsHandler);
-            Assert.AreEqual(TimeSpan.FromSeconds(50), socketsHandler.PooledConnectionIdleTimeout);
+            Assert.AreEqual(TimeSpan.FromSeconds(40), socketsHandler.PooledConnectionIdleTimeout);
         }
 
         [TestMethod]
