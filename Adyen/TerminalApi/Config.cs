@@ -49,12 +49,12 @@ namespace Adyen
 
         /// <summary>
         /// Close idle connections after the specified time.
-        /// Keep this below 60 seconds: the Terminal API closes idle connections after 60 seconds, and a request sent on a connection that the server is closing fails.
+        /// Allow time for periodic connection pool cleanup before the Terminal API closes idle connections at 60 seconds.
         /// This value is only used in <seealso cref="Adyen.HttpClient.HttpClientExtensions"/> when no default <see cref="HttpClient"/> was passed in the <see cref="Client"/> constructor.
         /// In > NET6.0, we recommend configuring your own <see cref="HttpClient"/> and pass it in the constructor.
         /// The values shown here are defaults, if no <see cref="HttpClient"/> is provided.
         /// </summary>
-        public TimeSpan PooledConnectionIdleTimeout { get; set; } = TimeSpan.FromSeconds(50);
+        public TimeSpan PooledConnectionIdleTimeout { get; set; } = TimeSpan.FromSeconds(40);
 
         /// <summary>
         /// Maximum number of concurrent TCP connections per server.
