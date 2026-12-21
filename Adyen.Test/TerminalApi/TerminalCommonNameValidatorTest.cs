@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Adyen.Test
@@ -6,6 +8,30 @@ namespace Adyen.Test
     [TestClass]
     public class TerminalCommonNameValidatorTest
     {
+        [TestMethod]
+        public void Given_LongSubject_When_ValidationTimesOut_Then_RejectsCertificate()
+        {
+            const string commonName = ", CN=P400-123456789.live.terminal.adyen.com";
+            const string attribute = ", 2.5.4.11=A";
+            Assert.IsTrue(Security.TerminalCommonNameValidator.ValidateCertificate("O=Mock" + attribute + commonName, Model.Environment.Live));
+
+            // Numeric attribute names keep the search for the valid CN within a single match timeout.
+            var subject = new StringBuilder("O=Mock");
+            for (int i = 0; i < 4_000_000; i++)
+            {
+                subject.Append(attribute);
+            }
+            var input = subject.Append(commonName).ToString();
+
+            var timer = Stopwatch.StartNew();
+            var valid = Security.TerminalCommonNameValidator.ValidateCertificate(input, Model.Environment.Live);
+            timer.Stop();
+
+            Assert.IsFalse(valid);
+            Assert.IsTrue(timer.ElapsedMilliseconds >= 90 && timer.ElapsedMilliseconds <= 250,
+                $"Expected a timeout around 100 ms, got {timer.ElapsedMilliseconds} ms.");
+        }
+
         [TestMethod]
         public void TerminalCertificateCommonNameTest()
         {
