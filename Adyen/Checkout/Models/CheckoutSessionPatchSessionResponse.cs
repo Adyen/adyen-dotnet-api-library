@@ -50,8 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _SessionDataOption { get; private set; }
 
         /// <summary>
-        /// <see cref="SessionData"/>.
+        /// The encoded payment session data after the update. Use this value for subsequent updates and pass it to [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform&#x3D;Web&amp;integration&#x3D;Components#update-the-session-amount).
         /// </summary>
+        /// <value>The encoded payment session data after the update. Use this value for subsequent updates and pass it to [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount).</value>
         [JsonPropertyName("sessionData")]
         public string? SessionData { get { return this._SessionDataOption; } set { this._SessionDataOption = new(value); } }
 
