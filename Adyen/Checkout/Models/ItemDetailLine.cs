@@ -92,9 +92,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ProductCodeOption { get; private set; }
 
         /// <summary>
-        /// The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer&#39;s product code.  * Encoding: ASCII. * Max length: 12 characters * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
+        /// The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer&#39;s product code.  * Encoding: ASCII. * Max length: 12 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].productCode&#x60;
         /// </summary>
-        /// <value>The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code.  * Encoding: ASCII. * Max length: 12 characters * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].productCode`</value>
+        /// <value>The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code.  * Encoding: ASCII. * Max length: 12 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].productCode`</value>
         [JsonPropertyName("productCode")]
         public string? ProductCode { get { return this._ProductCodeOption; } set { this._ProductCodeOption = new(value); } }
 
@@ -134,9 +134,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _UnitOfMeasureOption { get; private set; }
 
         /// <summary>
-        /// The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
+        /// The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.itemDetailLine[N].unitOfMeasure&#x60;
         /// </summary>
-        /// <value>The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].unitOfMeasure`</value>
+        /// <value>The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].unitOfMeasure`</value>
         [JsonPropertyName("unitOfMeasure")]
         public string? UnitOfMeasure { get { return this._UnitOfMeasureOption; } set { this._UnitOfMeasureOption = new(value); } }
 

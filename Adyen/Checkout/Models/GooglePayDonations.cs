@@ -190,6 +190,143 @@ namespace Adyen.Checkout.Models
         public FundingSourceEnum? FundingSource { get { return this._FundingSourceOption; } set { this._FundingSourceOption = new(value); } }
 
         /// <summary>
+        /// The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.
+        /// </summary>
+        /// <value>The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.</value>
+        [JsonConverter(typeof(SubtypeEnumJsonConverter))]
+        public class SubtypeEnum : IEnum
+        {
+            /// <summary>
+            /// Returns the value of the SubtypeEnum.
+            /// </summary>
+            public string? Value { get; set; }
+
+            /// <summary>
+            /// SubtypeEnum.Express - express
+            /// </summary>
+            public static readonly SubtypeEnum Express = new("express");
+
+            /// <summary>
+            /// SubtypeEnum.Sdk - sdk
+            /// </summary>
+            public static readonly SubtypeEnum Sdk = new("sdk");
+        
+            private SubtypeEnum(string? value)
+            {
+                Value = value;
+            }
+
+            /// <summary>
+            /// Converts a string to a <see cref="SubtypeEnum"/> implicitly.
+            /// </summary>
+            /// <param name="value">The string value to convert. Defaults to null.</param>
+            /// <returns>A new <see cref="SubtypeEnum"/> instance initialized with the string value.</returns>
+            public static implicit operator SubtypeEnum?(string? value) => value == null ? null : new SubtypeEnum(value);
+    
+            /// <summary>
+            /// Converts a <see cref="SubtypeEnum"/> instance to a string implicitly.
+            /// </summary>
+            /// <param name="option">The <see cref="SubtypeEnum"/> instance. Default to null.</param>
+            /// <returns>String value of the <see cref="SubtypeEnum"/> instance.</returns>
+            public static implicit operator string?(SubtypeEnum? option) => option?.Value;
+        
+            /// <summary>
+            /// Compares two <see cref="SubtypeEnum"/> instances for equality.
+            /// </summary>
+            public static bool operator ==(SubtypeEnum? left, SubtypeEnum? right) => string.Equals(left?.Value, right?.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Compares two <see cref="SubtypeEnum"/> instances for inequality.
+            /// </summary>
+            public static bool operator !=(SubtypeEnum? left, SubtypeEnum? right) => !string.Equals(left?.Value, right?.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Returns true if the given object is equal to this <see cref="SubtypeEnum"/> instance.
+            /// </summary>
+            public override bool Equals(object? obj) => obj is SubtypeEnum other && string.Equals(Value, other.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Returns a hash code for this <see cref="SubtypeEnum"/> instance.
+            /// </summary>
+            public override int GetHashCode() => Value?.GetHashCode() ?? 0;
+
+            /// <summary>
+            /// Returns the string value of the <see cref="SubtypeEnum"/> instance.
+            /// </summary>
+            public override string ToString() => Value ?? string.Empty;
+        
+            /// <summary>
+            /// Returns a <see cref="SubtypeEnum?"/>.
+            /// </summary>
+            /// <param name="value"></param>
+            /// <returns><see cref="SubtypeEnum"/> or null.</returns>
+            public static SubtypeEnum? FromStringOrDefault(string value)
+            {
+                return value switch {
+                    "express" => SubtypeEnum.Express,
+                    "sdk" => SubtypeEnum.Sdk,
+                    _ => null,
+                };
+            }
+    
+            /// <summary>
+            /// Converts the <see cref="SubtypeEnum"/> to the json value.
+            /// </summary>
+            /// <param name="value"><see cref="SubtypeEnum"/></param>
+            /// <returns>String value of the enum.</returns>
+            public static string? ToJsonValue(SubtypeEnum? value)
+            {
+                if (value == null)
+                    return null;
+            
+                if (value == SubtypeEnum.Express)
+                    return "express";
+                
+                if (value == SubtypeEnum.Sdk)
+                    return "sdk";
+                
+                return value.Value;
+            }
+            
+            /// <summary>
+            /// JsonConverter for writing SubtypeEnum.               
+            /// </summary>
+            public class SubtypeEnumJsonConverter : JsonConverter<SubtypeEnum>
+            {
+                /// <summary>
+                /// Deserializes a <see cref="SubtypeEnum"/> from JSON.
+                /// </summary>
+                public override SubtypeEnum? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions jsonOptions)
+                {
+                    string value = reader.GetString();
+                    return value == null ? null : SubtypeEnum.FromStringOrDefault(value) ?? new SubtypeEnum(value);
+                }
+
+                /// <summary>
+                /// Serializes a <see cref="SubtypeEnum"/> to JSON.
+                /// </summary>
+                public override void Write(Utf8JsonWriter writer, SubtypeEnum value, JsonSerializerOptions jsonOptions)
+                {
+                    writer.WriteStringValue(SubtypeEnum.ToJsonValue(value));
+                }
+            }
+        }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="Subtype"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<SubtypeEnum?> _SubtypeOption { get; private set; }
+
+        /// <summary>
+        /// The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.
+        /// </summary>
+        /// <value>The type of flow to initiate. Set to **express** for the Google Pay express checkout flow.</value>
+        [JsonPropertyName("subtype")]
+        public SubtypeEnum? Subtype { get { return this._SubtypeOption; } set { this._SubtypeOption = new(value); } }
+
+        /// <summary>
         /// **googlepay**, **paywithgoogle**
         /// </summary>
         /// <value>**googlepay**, **paywithgoogle**</value>
@@ -425,6 +562,7 @@ namespace Adyen.Checkout.Models
             sb.Append("  RecurringDetailReference: ").Append(RecurringDetailReference).Append("\n");
             sb.Append("  SdkData: ").Append(SdkData).Append("\n");
             sb.Append("  StoredPaymentMethodId: ").Append(StoredPaymentMethodId).Append("\n");
+            sb.Append("  Subtype: ").Append(Subtype).Append("\n");
             sb.Append("  ThreeDS2SdkVersion: ").Append(ThreeDS2SdkVersion).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("}\n");
@@ -461,6 +599,7 @@ namespace Adyen.Checkout.Models
             Option<string?> recurringDetailReference = default;
             Option<string?> sdkData = default;
             Option<string?> storedPaymentMethodId = default;
+            Option<GooglePayDonations.SubtypeEnum?> subtype = default;
             Option<string?> threeDS2SdkVersion = default;
             Option<GooglePayDonations.TypeEnum?> type = default;
 
@@ -501,6 +640,10 @@ namespace Adyen.Checkout.Models
                         case "storedPaymentMethodId":
                             storedPaymentMethodId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "subtype":
+                            string? subtypeRawValue = utf8JsonReader.GetString();
+                            subtype = new Option<GooglePayDonations.SubtypeEnum?>(GooglePayDonations.SubtypeEnum.FromStringOrDefault(subtypeRawValue) ?? (GooglePayDonations.SubtypeEnum)subtypeRawValue);
+                            break;
                         case "threeDS2SdkVersion":
                             threeDS2SdkVersion = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -530,6 +673,8 @@ namespace Adyen.Checkout.Models
                 googlePayDonations.SdkData = sdkData.Value;
             if (storedPaymentMethodId.IsSet)
                 googlePayDonations.StoredPaymentMethodId = storedPaymentMethodId.Value;
+            if (subtype.IsSet)
+                googlePayDonations.Subtype = subtype.Value;
             if (threeDS2SdkVersion.IsSet)
                 googlePayDonations.ThreeDS2SdkVersion = threeDS2SdkVersion.Value;
             if (type.IsSet)
@@ -592,6 +737,12 @@ namespace Adyen.Checkout.Models
                 if (googlePayDonations.StoredPaymentMethodId != null)
                     writer.WriteString("storedPaymentMethodId", googlePayDonations.StoredPaymentMethodId);
 
+            if (googlePayDonations._SubtypeOption.IsSet && googlePayDonations.Subtype != null) 
+            {
+                string? subtypeRawValue = GooglePayDonations.SubtypeEnum.ToJsonValue(googlePayDonations._SubtypeOption.Value!.Value);
+                writer.WriteString("subtype", subtypeRawValue);
+            }
+            
             if (googlePayDonations._ThreeDS2SdkVersionOption.IsSet)
                 if (googlePayDonations.ThreeDS2SdkVersion != null)
                     writer.WriteString("threeDS2SdkVersion", googlePayDonations.ThreeDS2SdkVersion);

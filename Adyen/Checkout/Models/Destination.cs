@@ -50,9 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CountryCodeOption { get; private set; }
 
         /// <summary>
-        /// The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * **additionalData key:** &#x60;enhancedSchemeData.destinationCountryCode&#x60;
+        /// The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must contain only uppercase letters (A-Z). * **additionalData key:** &#x60;enhancedSchemeData.destinationCountryCode&#x60;
         /// </summary>
-        /// <value>The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * **additionalData key:** `enhancedSchemeData.destinationCountryCode`</value>
+        /// <value>The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must contain only uppercase letters (A-Z). * **additionalData key:** `enhancedSchemeData.destinationCountryCode`</value>
         [JsonPropertyName("countryCode")]
         public string? CountryCode { get { return this._CountryCodeOption; } set { this._CountryCodeOption = new(value); } }
 
@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _PostalCodeOption { get; private set; }
 
         /// <summary>
-        /// The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters * Must not start with a space. * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
+        /// The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters * Must not start with a space. * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.destinationPostalCode&#x60;
         /// </summary>
-        /// <value>The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters * Must not start with a space. * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * **additionalData key:** `enhancedSchemeData.destinationPostalCode`</value>
+        /// <value>The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters * Must not start with a space. * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.destinationPostalCode`</value>
         [JsonPropertyName("postalCode")]
         public string? PostalCode { get { return this._PostalCodeOption; } set { this._PostalCodeOption = new(value); } }
 
@@ -78,9 +78,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _StateOrProvinceOption { get; private set; }
 
         /// <summary>
-        /// The state or province code of the destination address. * Encoding: ASCII * Max length: 3 characters * Must not start with a space. * **additionalData key:** &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
+        /// The state or province code of the destination address. * Encoding: ASCII * Max length: 3 characters * Must not start with a space. * Min length: 2 characters * Must contain only uppercase letters (A-Z). * **additionalData key:** &#x60;enhancedSchemeData.destinationStateProvinceCode&#x60;
         /// </summary>
-        /// <value>The state or province code of the destination address. * Encoding: ASCII * Max length: 3 characters * Must not start with a space. * **additionalData key:** `enhancedSchemeData.destinationStateProvinceCode`</value>
+        /// <value>The state or province code of the destination address. * Encoding: ASCII * Max length: 3 characters * Must not start with a space. * Min length: 2 characters * Must contain only uppercase letters (A-Z). * **additionalData key:** `enhancedSchemeData.destinationStateProvinceCode`</value>
         [JsonPropertyName("stateOrProvince")]
         public string? StateOrProvince { get { return this._StateOrProvinceOption; } set { this._StateOrProvinceOption = new(value); } }
 
