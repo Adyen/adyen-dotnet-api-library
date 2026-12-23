@@ -21,7 +21,7 @@ namespace Adyen.Test.Payment
 
         public ModificationTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePayment((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

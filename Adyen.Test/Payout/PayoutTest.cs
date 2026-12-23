@@ -16,7 +16,7 @@ namespace Adyen.Test
 
         public PayoutTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigurePayout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

@@ -22,7 +22,7 @@ namespace Adyen.Test.PaymentsApp
         {
             // Arrange
             // Act
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -44,7 +44,7 @@ namespace Adyen.Test.PaymentsApp
         {
             // Arrange
             // Act
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -66,7 +66,7 @@ namespace Adyen.Test.PaymentsApp
         {
             // Arrange
             // Act
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -104,7 +104,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -153,7 +153,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -204,7 +204,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -258,7 +258,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -311,7 +311,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -355,7 +355,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -396,7 +396,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -446,7 +446,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -490,7 +490,7 @@ namespace Adyen.Test.PaymentsApp
                 return new HttpResponseMessage(HttpStatusCode.OK);
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -530,7 +530,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -581,7 +581,7 @@ namespace Adyen.Test.PaymentsApp
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigurePaymentsApp((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

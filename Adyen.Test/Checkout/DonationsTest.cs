@@ -16,7 +16,7 @@ namespace Adyen.Test.Checkout
 
         public DonationsTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

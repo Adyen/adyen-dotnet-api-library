@@ -16,7 +16,7 @@ namespace Adyen.Test.LegalEntityManagement.BusinessLines
         
         public BusinessLineTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureLegalEntityManagement((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

@@ -92,7 +92,7 @@ namespace Adyen.Test.Checkout
                 };
             });
 
-            IHost testHost = CreateTestHost(mockHandler);
+            using IHost testHost = CreateTestHost(mockHandler);
             var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
 
             // Act
@@ -146,7 +146,7 @@ namespace Adyen.Test.Checkout
                     Content = new StringContent(errorJson, Encoding.UTF8, "application/json")
                 });
 
-            IHost testHost = CreateTestHost(mockHandler);
+            using IHost testHost = CreateTestHost(mockHandler);
             var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
 
             // Act
@@ -181,7 +181,7 @@ namespace Adyen.Test.Checkout
                 };
             });
 
-            IHost testHost = CreateTestHost(mockHandler);
+            using IHost testHost = CreateTestHost(mockHandler);
             var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
 
             // Act
@@ -225,7 +225,7 @@ namespace Adyen.Test.Checkout
                     Content = new StringContent(json, Encoding.UTF8, "application/json")
                 });
 
-            IHost testHost = CreateTestHost(mockHandler);
+            using IHost testHost = CreateTestHost(mockHandler);
             var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
 
             // Act
@@ -254,7 +254,7 @@ namespace Adyen.Test.Checkout
                     Content = new StringContent(errorJson, Encoding.UTF8, "application/json")
                 });
 
-            IHost testHost = CreateTestHost(mockHandler);
+            using IHost testHost = CreateTestHost(mockHandler);
             var utilityService = testHost.Services.GetRequiredService<IUtilityService>();
 
             // Act

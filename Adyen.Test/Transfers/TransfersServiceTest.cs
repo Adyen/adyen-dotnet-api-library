@@ -30,7 +30,7 @@ namespace Adyen.Test.Transfers
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureTransfers((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -83,7 +83,7 @@ namespace Adyen.Test.Transfers
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureTransfers((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });

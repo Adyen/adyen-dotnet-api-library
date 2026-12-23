@@ -16,7 +16,7 @@ namespace Adyen.Test.StoredValue
 
         public StoredValueTest()
         { 
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureStoredValue((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

@@ -16,7 +16,7 @@ namespace Adyen.Test.BinLookup
 
         public BinLookupTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureBinLookup((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

@@ -12,19 +12,25 @@ namespace Adyen.Test.ManagementWebhooks
     [TestClass]
     public class ManagementWebhooksTest
     {
-        private readonly IManagementWebhooksHandler _managementWebhooksHandler;
+        private IManagementWebhooksHandler _managementWebhooksHandler;
 
-        public ManagementWebhooksTest()
+        private IHost _host;
+
+        [TestInitialize]
+        public void Initialize()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            _host = Host.CreateDefaultBuilder()
                 .ConfigureManagementWebhooks((context, services, config) =>
                 {
                     services.AddManagementWebhooksHandler();
                 })
                 .Build();
 
-            _managementWebhooksHandler = host.Services.GetRequiredService<IManagementWebhooksHandler>();
+            _managementWebhooksHandler = _host.Services.GetRequiredService<IManagementWebhooksHandler>();
         }
+
+        [TestCleanup]
+        public void DisposeHost() => _host?.Dispose();
 
         [TestMethod]
         public void Given_Deserialize_When_Event_Is_Merchant_Created()
@@ -203,7 +209,7 @@ namespace Adyen.Test.ManagementWebhooks
         public void Given_IsValidHmacSignature_When_Hmac_Key_Is_Not_Configured_Then_Throws_InvalidOperationException()
         {
             // Arrange - handler built without HMAC key
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureManagementWebhooks((context, services, config) =>
                 {
                     services.AddManagementWebhooksHandler();
@@ -222,7 +228,7 @@ namespace Adyen.Test.ManagementWebhooks
         public void Given_IsValidHmacSignature_When_Hmac_Signature_Is_Invalid_Then_Returns_False()
         {
             // Arrange - key must be a valid 64-char hex string
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureManagementWebhooks((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

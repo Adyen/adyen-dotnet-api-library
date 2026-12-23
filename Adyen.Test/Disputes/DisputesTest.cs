@@ -16,7 +16,7 @@ namespace Adyen.Test.Disputes
 
         public DisputesTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureDisputes((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

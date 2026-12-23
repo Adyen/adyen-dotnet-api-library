@@ -21,7 +21,7 @@ namespace Adyen.Test.Checkout
 
         public PaymentsTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -164,7 +164,7 @@ namespace Adyen.Test.Checkout
         public async Task Given_ConfigureCheckout_When_Timeout_Is_Provided_Then_Timeout_Is_Set()
         {
             // Arrange
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -188,7 +188,7 @@ namespace Adyen.Test.Checkout
         public async Task Given_Empty_ConfigureCheckout_When_No_AdyenOptions_Provided_Then_IPaymentService_Should_Throw_InvalidOperationException()
         {
             // Arrange
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     // Empty
@@ -208,7 +208,7 @@ namespace Adyen.Test.Checkout
         public async Task Given_IPaymentsService_When_Live_Url_And_Prefix_Are_Set_Returns_Correct_Live_Url_Endpoint_And_No_Prefix()
         {
             // Arrange
-            IHost liveHost = Host.CreateDefaultBuilder()
+            using IHost liveHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -233,7 +233,7 @@ namespace Adyen.Test.Checkout
         public async Task Given_IPaymentsService_When_Test_Url_Returns_Correct_Test_Url_Endpoint_And_No_Prefix()
         {
             // Arrange
-            IHost liveHost = Host.CreateDefaultBuilder()
+            using IHost liveHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -256,7 +256,7 @@ namespace Adyen.Test.Checkout
         public async Task Given_IPaymentsService_When_Live_Url_And_Prefix_Not_Set_Throws_InvalidOperationException()
         {
             // Arrange
-            IHost liveHost = Host.CreateDefaultBuilder()
+            using IHost liveHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -279,7 +279,7 @@ namespace Adyen.Test.Checkout
         public async Task Given_ConfigureCheckout_When_Live_Url_And_Prefix_Not_Set_Throws_InvalidOperationException()
         {
             // Arrange
-            IHost liveHost = Host.CreateDefaultBuilder()
+            using IHost liveHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

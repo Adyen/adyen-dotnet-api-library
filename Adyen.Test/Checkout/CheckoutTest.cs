@@ -18,7 +18,7 @@ namespace Adyen.Test.Checkout
 
         public CheckoutTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -35,7 +35,7 @@ namespace Adyen.Test.Checkout
         public void Given_ConfigureAdyenOptions_When_ApiKeyIsProvided_Then_ApiToken_Is_Not_Null()
         {
             // Arrange
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -57,7 +57,7 @@ namespace Adyen.Test.Checkout
         public void Given_ConfigureCheckout_When_AddAllCheckoutServices_Is_Called_Result_Is_Not_Null()
         {
             // Arrange
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -115,7 +115,7 @@ namespace Adyen.Test.Checkout
         public void Given_ConfigureCheckoutDefaults_When_Configure_AdyenOptions_Is_Called_Result_Is_Not_Null()
         {
             // Arrange
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckoutDefaults((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -170,7 +170,7 @@ namespace Adyen.Test.Checkout
         [TestMethod]
         public void Given_ConfigureCheckout_When_AddPaymentsService_Is_Called_Result_PaymentsServiceEvents_Is_Not_Null()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -193,7 +193,7 @@ namespace Adyen.Test.Checkout
         [TestMethod]
         public void Given_ConfigureCheckout_When_PaymentsService_Is_Initialized_Through_DI_Result_PaymentsServiceEvents_Is_Null()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -220,7 +220,7 @@ namespace Adyen.Test.Checkout
         [TestMethod]
         public void Given_ConfigureCheckout_When_PaymentsService_And_PaymentsServiceEvents_Are_Injected_Result_Is_Not_Null()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

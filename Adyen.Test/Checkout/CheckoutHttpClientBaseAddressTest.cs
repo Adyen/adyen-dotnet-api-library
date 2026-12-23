@@ -15,7 +15,7 @@ namespace Adyen.Test.Checkout
         public async Task CheckoutService_TestUrl_IsCorrect()
         {
             // Arrange with test configuration
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -42,7 +42,7 @@ namespace Adyen.Test.Checkout
         public async Task RecurringService_LiveUrl_IsCorrect()
         {
             // Arrange with live configuration
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

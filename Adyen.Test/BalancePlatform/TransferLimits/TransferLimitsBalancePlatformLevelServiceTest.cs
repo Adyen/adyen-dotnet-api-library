@@ -51,7 +51,8 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
 
             // Act
             ICreateTransferLimitApiResponse response =
@@ -89,7 +90,8 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
 
             // Act
             IGetTransferLimitsApiResponse response = await service.GetTransferLimitsAsync(BalancePlatformId);
@@ -127,7 +129,8 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
 
             // Act
             IGetSpecificTransferLimitApiResponse response =
@@ -160,7 +163,8 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
                 return new HttpResponseMessage(HttpStatusCode.NoContent);
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransferLimitsBalancePlatformLevelService>();
 
             // Act
             IDeletePendingTransferLimitApiResponse response =

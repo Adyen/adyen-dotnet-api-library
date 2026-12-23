@@ -13,11 +13,14 @@ namespace Adyen.Test.Webhooks
     public class WebhookHandlerTest : BaseTest
     {
         private const string TestHmacKey = "DFB1EB5485895CFA84146406857104ABB4CBCABDC8AAF103A624C8F6A3EAAB00";
-        private readonly IWebhooksHandler _webhooksHandler;
+        private IWebhooksHandler _webhooksHandler;
 
-        public WebhookHandlerTest()
+        private IHost _host;
+
+        [TestInitialize]
+        public void Initialize()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            _host = Host.CreateDefaultBuilder()
                 .ConfigureWebhooks((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.AdyenHmacKey = TestHmacKey; });
@@ -25,8 +28,11 @@ namespace Adyen.Test.Webhooks
                 })
                 .Build();
 
-            _webhooksHandler = host.Services.GetRequiredService<IWebhooksHandler>();
+            _webhooksHandler = _host.Services.GetRequiredService<IWebhooksHandler>();
         }
+
+        [TestCleanup]
+        public void DisposeHost() => _host?.Dispose();
 
         [TestMethod]
         public void TestAuthorisationSuccess()
@@ -195,7 +201,7 @@ namespace Adyen.Test.Webhooks
         [TestMethod]
         public void TestIsValidHmacSignatureThrowsWhenHmacKeyNotConfigured()
         {
-            IHost hostWithoutHmacKey = Host.CreateDefaultBuilder()
+            using IHost hostWithoutHmacKey = Host.CreateDefaultBuilder()
                 .ConfigureWebhooks((context, services, config) =>
                 {
                     services.AddWebhooksHandler();

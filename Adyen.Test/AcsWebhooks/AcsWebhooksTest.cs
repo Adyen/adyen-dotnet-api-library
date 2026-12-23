@@ -14,13 +14,16 @@ namespace Adyen.Test.AcsWebhooks
     [TestClass]
     public class AcsWebhooksTest
     {
-        private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly IAcsWebhooksHandler _acsWebhooksHandler;
+        private JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
+        private IAcsWebhooksHandler _acsWebhooksHandler;
         private const string TestHmacKey = "D7DD5BA6146493707BF0BE7496F6404EC7A63616B7158EC927B9F54BB436765F"; // Test key
 
-        public AcsWebhooksTest()
+        private IHost _host;
+
+        [TestInitialize]
+        public void Initialize()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            _host = Host.CreateDefaultBuilder()
                 .ConfigureAcsWebhooks((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -31,15 +34,18 @@ namespace Adyen.Test.AcsWebhooks
                 })
                 .Build();
 
-              _jsonSerializerOptionsProvider = host.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-              _acsWebhooksHandler = host.Services.GetRequiredService<IAcsWebhooksHandler>();
+              _jsonSerializerOptionsProvider = _host.Services.GetRequiredService<JsonSerializerOptionsProvider>();
+              _acsWebhooksHandler = _host.Services.GetRequiredService<IAcsWebhooksHandler>();
         }
+
+        [TestCleanup]
+        public void DisposeHost() => _host?.Dispose();
 
         [TestMethod]
         public void Given_ConfigureAdyenOptions_When_HmacTokenIsProvided_Then_HmacToken_Is_Not_Null()
         {
             // Arrange
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureAcsWebhooks((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

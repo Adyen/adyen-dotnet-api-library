@@ -16,7 +16,7 @@ namespace Adyen.Test.DataProtection
 
         public DataProtectionTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureDataProtection((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

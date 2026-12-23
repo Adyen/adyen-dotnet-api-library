@@ -31,7 +31,7 @@ namespace Adyen.Test.BalancePlatform.NetworkTokens
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -73,7 +73,7 @@ namespace Adyen.Test.BalancePlatform.NetworkTokens
                 return new HttpResponseMessage(HttpStatusCode.Accepted);
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });

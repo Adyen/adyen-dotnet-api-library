@@ -16,7 +16,7 @@ namespace Adyen.Test.BalancePlatform.GrantAccounts
 
         public GrantAccountsTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

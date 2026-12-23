@@ -21,7 +21,7 @@ namespace Adyen.Test.BalancePlatform.SCAAssociationManagement
 
         public SCAAssociationManagementServiceTest()
         {
-            var host = Host.CreateDefaultBuilder()
+            using var host = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

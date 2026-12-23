@@ -18,7 +18,7 @@ namespace Adyen.Test.BalancePlatform.PaymentInstruments
 
         public PaymentInstrumentTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
             .ConfigureBalancePlatform((context, services, config) =>
             {
                 config.ConfigureAdyenOptions(options =>

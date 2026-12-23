@@ -16,7 +16,7 @@ namespace Adyen.Test.Management
 
         public InstallAndroidAppDetailsTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureManagement((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
