@@ -388,4 +388,204 @@ namespace Adyen.Core.Client
         /// <returns></returns>
         bool TryDeserializeNotFoundResponse([NotNullWhen(true)]out TType? result);
     }
+
+    /// <summary>
+    /// An interface for responses of type Conflict.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IConflict<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is Conflict.
+        /// </summary>
+        /// <returns></returns>
+        TType Conflict();
+
+        /// <summary>
+        /// Returns true if the response is Conflict and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeConflictResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type MethodNotAllowed.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IMethodNotAllowed<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is MethodNotAllowed.
+        /// </summary>
+        /// <returns></returns>
+        TType MethodNotAllowed();
+
+        /// <summary>
+        /// Returns true if the response is MethodNotAllowed and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeMethodNotAllowedResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type RequestTimeout.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IRequestTimeout<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is RequestTimeout.
+        /// </summary>
+        /// <returns></returns>
+        TType RequestTimeout();
+
+        /// <summary>
+        /// Returns true if the response is RequestTimeout and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeRequestTimeoutResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type Gone.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IGone<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is Gone.
+        /// </summary>
+        /// <returns></returns>
+        TType Gone();
+
+        /// <summary>
+        /// Returns true if the response is Gone and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeGoneResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type PreconditionFailed.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IPreconditionFailed<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is PreconditionFailed.
+        /// </summary>
+        /// <returns></returns>
+        TType PreconditionFailed();
+
+        /// <summary>
+        /// Returns true if the response is PreconditionFailed and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializePreconditionFailedResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type ContentTooLarge.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IContentTooLarge<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is ContentTooLarge.
+        /// </summary>
+        /// <returns></returns>
+        TType ContentTooLarge();
+
+        /// <summary>
+        /// Returns true if the response is ContentTooLarge and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeContentTooLargeResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type UnsupportedMediaType.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IUnsupportedMediaType<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is UnsupportedMediaType.
+        /// </summary>
+        /// <returns></returns>
+        TType UnsupportedMediaType();
+
+        /// <summary>
+        /// Returns true if the response is UnsupportedMediaType and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeUnsupportedMediaTypeResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type NotImplemented.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface INotImplemented<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is NotImplemented.
+        /// </summary>
+        /// <returns></returns>
+        TType NotImplemented();
+
+        /// <summary>
+        /// Returns true if the response is NotImplemented and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeNotImplementedResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type BadGateway.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IBadGateway<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is BadGateway.
+        /// </summary>
+        /// <returns></returns>
+        TType BadGateway();
+
+        /// <summary>
+        /// Returns true if the response is BadGateway and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeBadGatewayResponse([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type GatewayTimeout.
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IGatewayTimeout<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is GatewayTimeout.
+        /// </summary>
+        /// <returns></returns>
+        TType GatewayTimeout();
+
+        /// <summary>
+        /// Returns true if the response is GatewayTimeout and the deserialized response is not null.
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryDeserializeGatewayTimeoutResponse([NotNullWhen(true)]out TType? result);
+    }
 }
