@@ -31,7 +31,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -79,7 +79,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -122,7 +122,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 return new HttpResponseMessage(HttpStatusCode.Accepted);
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -162,7 +162,7 @@ namespace Adyen.Test.BalancePlatform.DirectDebitMandates
                 return new HttpResponseMessage(HttpStatusCode.Accepted);
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });

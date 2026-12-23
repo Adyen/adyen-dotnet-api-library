@@ -33,7 +33,7 @@ namespace Adyen.Test.Checkout
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -88,7 +88,7 @@ namespace Adyen.Test.Checkout
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -148,7 +148,7 @@ namespace Adyen.Test.Checkout
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });

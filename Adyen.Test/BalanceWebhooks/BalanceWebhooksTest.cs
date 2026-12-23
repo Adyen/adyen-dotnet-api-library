@@ -12,19 +12,25 @@ namespace Adyen.Test.BalanceWebhooks
     [TestClass]
     public class BalanceWebhooksTest
     {
-        private readonly IBalanceWebhooksHandler _balanceWebhooksHandler;
+        private IBalanceWebhooksHandler _balanceWebhooksHandler;
 
-        public BalanceWebhooksTest()
+        private IHost _host;
+
+        [TestInitialize]
+        public void Initialize()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            _host = Host.CreateDefaultBuilder()
                 .ConfigureBalanceWebhooks((context, services, config) =>
                 {
                     services.AddBalanceWebhooksHandler();
                 })
                 .Build();
 
-            _balanceWebhooksHandler = host.Services.GetRequiredService<IBalanceWebhooksHandler>();
+            _balanceWebhooksHandler = _host.Services.GetRequiredService<IBalanceWebhooksHandler>();
         }
+
+        [TestCleanup]
+        public void DisposeHost() => _host?.Dispose();
 
         [TestMethod]
         public void Given_Deserialize_When_Event_Is_BalancePlatform_BalanceAccount_Balance_Block_Released()

@@ -48,7 +48,8 @@ namespace Adyen.Test.BalancePlatform.BalanceAccounts
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IBalanceAccountsService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IBalanceAccountsService>();
 
             var balanceAccountInfo = new BalanceAccountInfo { AccountHolderId = "AH32272223222C5GXTD343TKP" };
 
@@ -88,7 +89,8 @@ namespace Adyen.Test.BalancePlatform.BalanceAccounts
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IBalanceAccountsService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IBalanceAccountsService>();
 
             // Act
             IGetBalanceAccountApiResponse response = await service.GetBalanceAccountAsync(balanceAccountId);
@@ -126,7 +128,8 @@ namespace Adyen.Test.BalancePlatform.BalanceAccounts
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IBalanceAccountsService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IBalanceAccountsService>();
 
             // Act
             IGetAllTransactionRulesForBalanceAccountApiResponse response =
@@ -166,7 +169,8 @@ namespace Adyen.Test.BalancePlatform.BalanceAccounts
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IBalanceAccountsService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IBalanceAccountsService>();
 
             // Act
             IGetPaymentInstrumentsLinkedToBalanceAccountApiResponse response =
@@ -206,7 +210,8 @@ namespace Adyen.Test.BalancePlatform.BalanceAccounts
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IBalanceAccountsService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IBalanceAccountsService>();
 
             var updateRequest = new BalanceAccountUpdateRequest();
 

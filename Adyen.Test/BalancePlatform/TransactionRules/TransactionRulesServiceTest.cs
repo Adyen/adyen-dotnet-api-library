@@ -63,7 +63,8 @@ namespace Adyen.Test.BalancePlatform.TransactionRules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransactionRulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransactionRulesService>();
 
             // Act
             ICreateTransactionRuleApiResponse response =
@@ -102,7 +103,8 @@ namespace Adyen.Test.BalancePlatform.TransactionRules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransactionRulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransactionRulesService>();
 
             // Act
             IGetTransactionRuleApiResponse response =
@@ -141,7 +143,8 @@ namespace Adyen.Test.BalancePlatform.TransactionRules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransactionRulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransactionRulesService>();
 
             // Act
             IUpdateTransactionRuleApiResponse response =
@@ -179,7 +182,8 @@ namespace Adyen.Test.BalancePlatform.TransactionRules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<ITransactionRulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<ITransactionRulesService>();
 
             // Act
             IDeleteTransactionRuleApiResponse response =

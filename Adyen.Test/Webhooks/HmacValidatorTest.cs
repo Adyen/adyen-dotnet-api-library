@@ -13,19 +13,25 @@ namespace Adyen.Test.Webhooks
     [TestClass]
     public class HmacValidatorTest : BaseTest
     {
-        private readonly IWebhooksHandler _webhooksHandler;
+        private IWebhooksHandler _webhooksHandler;
 
-        public HmacValidatorTest()
+        private IHost _host;
+
+        [TestInitialize]
+        public void Initialize()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            _host = Host.CreateDefaultBuilder()
                 .ConfigureWebhooks((context, services, config) =>
                 {
                     services.AddWebhooksHandler();
                 })
                 .Build();
 
-            _webhooksHandler = host.Services.GetRequiredService<IWebhooksHandler>();
+            _webhooksHandler = _host.Services.GetRequiredService<IWebhooksHandler>();
         }
+
+        [TestCleanup]
+        public void DisposeHost() => _host?.Dispose();
 
         [TestMethod]
         public void TestHmac()

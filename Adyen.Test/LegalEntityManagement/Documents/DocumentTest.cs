@@ -23,7 +23,7 @@ namespace Adyen.Test.LegalEntityManagement.Documents
         
         public DocumentTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureLegalEntityManagement((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

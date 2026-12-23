@@ -21,7 +21,7 @@ namespace Adyen.Test.LegalEntityManagement.TransferInstruments
 
         public TransferInstrumentsTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureLegalEntityManagement((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

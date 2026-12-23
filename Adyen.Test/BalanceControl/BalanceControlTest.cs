@@ -17,7 +17,7 @@ namespace Adyen.Test.BalanceControl
 
         public BalanceControlTest()
         {  
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureBalanceControl((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -128,7 +128,7 @@ namespace Adyen.Test.BalanceControl
         public async Task Given_IBalanceControlService_When_Live_Url_And_Prefix_Are_Set_Returns_Correct_Live_Url_Endpoint()
         {
             // Arrange
-            IHost liveHost = Host.CreateDefaultBuilder()
+            using IHost liveHost = Host.CreateDefaultBuilder()
                 .ConfigureBalanceControl((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

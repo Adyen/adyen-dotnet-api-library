@@ -31,7 +31,7 @@ namespace Adyen.Test.BalancePlatform.AuthorizedCardUsers
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -75,7 +75,7 @@ namespace Adyen.Test.BalancePlatform.AuthorizedCardUsers
                 return new HttpResponseMessage(HttpStatusCode.NoContent);
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });
@@ -115,7 +115,7 @@ namespace Adyen.Test.BalancePlatform.AuthorizedCardUsers
                 return new HttpResponseMessage(HttpStatusCode.NoContent);
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options => { options.Environment = AdyenEnvironment.Test; });

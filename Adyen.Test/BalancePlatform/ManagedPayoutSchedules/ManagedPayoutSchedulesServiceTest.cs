@@ -52,7 +52,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
 
             // Act
             IGetBalanceAccountManagedSchedulesApiResponse response =
@@ -91,7 +92,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
             var request = new BalanceAccountConfigurationRequest
             {
                 BalancePlatformPayoutScheduleId = "PSPC00000000000000000000000001",
@@ -136,7 +138,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
 
             // Act
             IGetBalanceAccountManagedScheduleByIdApiResponse response =
@@ -171,7 +174,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 return new HttpResponseMessage(HttpStatusCode.NoContent);
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
 
             // Act
             IDeleteBalanceAccountManagedScheduleApiResponse response =
@@ -206,7 +210,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
             var update = new BalanceAccountConfigurationUpdate
             {
                 Description = "Updated payout description",
@@ -253,7 +258,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
 
             // Act
             IGetPayoutScheduleExecutionsApiResponse response =
@@ -293,7 +299,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
 
             // Act
             IGetBalancePlatformManagedSchedulesApiResponse response =
@@ -321,7 +328,8 @@ namespace Adyen.Test.BalancePlatform.ManagedPayoutSchedules
                 };
             });
 
-            var service = BuildTestHost(mockHandler).Services.GetRequiredService<IManagedPayoutSchedulesService>();
+            using IHost host = BuildTestHost(mockHandler);
+            var service = host.Services.GetRequiredService<IManagedPayoutSchedulesService>();
 
             // Act
             IGetBalancePlatformManagedScheduleByIdApiResponse response =

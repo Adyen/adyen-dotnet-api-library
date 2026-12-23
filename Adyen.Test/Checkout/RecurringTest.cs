@@ -17,7 +17,7 @@ namespace Adyen.Test.Checkout
 
         public RecurringTest()
         {
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -244,7 +244,7 @@ namespace Adyen.Test.Checkout
         public void Given_IRecurringService_When_Test_Url_Returns_Correct_Endpoint()
         {
             // Arrange
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -267,7 +267,7 @@ namespace Adyen.Test.Checkout
         public void Given_IRecurringService_When_Live_Url_And_Prefix_Set_Returns_Correct_Live_Endpoint()
         {
             // Arrange
-            IHost liveHost = Host.CreateDefaultBuilder()
+            using IHost liveHost = Host.CreateDefaultBuilder()
                 .ConfigureCheckout((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

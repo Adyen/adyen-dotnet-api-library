@@ -16,7 +16,7 @@ namespace Adyen.Test.PosMobile
 
         public PosMobileTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigurePosMobile((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

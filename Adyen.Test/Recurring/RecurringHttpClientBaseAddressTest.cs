@@ -19,7 +19,7 @@ namespace Adyen.Test.Recurring
         public async Task RecurringService_TestUrl_IsCorrect()
         {
             // Arrange with test configuration
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureRecurring((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -46,7 +46,7 @@ namespace Adyen.Test.Recurring
         public async Task RecurringService_LiveUrl_IsCorrect()
         {
             // Arrange with live configuration
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
                 .ConfigureRecurring((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

@@ -17,7 +17,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
 
         public AccountHolderTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
             .ConfigureBalancePlatform((context, services, config) =>
             {
                 config.ConfigureAdyenOptions(options =>
@@ -79,7 +79,7 @@ namespace Adyen.Test.BalancePlatform.AccountHolders
         public async Task Given_IAccountHolderService_When_Live_Url_And_Prefix_Are_Set_Returns_Correct_Live_Url_Endpoint_And_No_Prefix()
         {
             // Arrange
-            IHost liveHost = Host.CreateDefaultBuilder()
+            using IHost liveHost = Host.CreateDefaultBuilder()
                 .ConfigureBalancePlatform((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

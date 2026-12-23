@@ -30,7 +30,7 @@ namespace Adyen.Test.Capital
                 };
             });
 
-            IHost testHost = Host.CreateDefaultBuilder()
+            using IHost testHost = Host.CreateDefaultBuilder()
                 .ConfigureCapital((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>

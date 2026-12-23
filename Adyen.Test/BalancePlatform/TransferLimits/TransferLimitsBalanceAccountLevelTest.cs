@@ -16,7 +16,7 @@ namespace Adyen.Test.BalancePlatform.TransferLimits
 
         public TransferLimitsBalanceAccountLevelTest()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            using IHost host = Host.CreateDefaultBuilder()
             .ConfigureBalancePlatform((context, services, config) =>
             {
                 config.ConfigureAdyenOptions(options =>

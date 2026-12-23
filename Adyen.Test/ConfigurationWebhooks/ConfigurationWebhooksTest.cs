@@ -13,19 +13,25 @@ namespace Adyen.Test.ConfigurationWebhooks
     [TestClass]
     public class ConfigurationWebhooksTest
     {
-        private readonly IConfigurationWebhooksHandler _configurationWebhooksHandler;
+        private IConfigurationWebhooksHandler _configurationWebhooksHandler;
 
-        public ConfigurationWebhooksTest()
+        private IHost _host;
+
+        [TestInitialize]
+        public void Initialize()
         {
-            IHost host = Host.CreateDefaultBuilder()
+            _host = Host.CreateDefaultBuilder()
                 .ConfigureConfigurationWebhooks((context, services, config) =>
                 {
                     services.AddConfigurationWebhooksHandler();
                 })
                 .Build();
 
-            _configurationWebhooksHandler = host.Services.GetRequiredService<IConfigurationWebhooksHandler>();
+            _configurationWebhooksHandler = _host.Services.GetRequiredService<IConfigurationWebhooksHandler>();
         }
+
+        [TestCleanup]
+        public void DisposeHost() => _host?.Dispose();
 
         [TestMethod]
         public void Given_Deserialize_When_Event_Is_NetworkToken_Created()

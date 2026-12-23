@@ -13,12 +13,15 @@ namespace Adyen.Test.Recurring
     [TestClass]
     public class RecurringTest
     {
-        private readonly JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
-        private readonly IRecurringService _recurringService;
+        private JsonSerializerOptionsProvider _jsonSerializerOptionsProvider;
+        private IRecurringService _recurringService;
 
-        public RecurringTest()
+        private IHost _host;
+
+        [TestInitialize]
+        public void Initialize()
         { 
-            IHost host = Host.CreateDefaultBuilder()
+            _host = Host.CreateDefaultBuilder()
                 .ConfigureRecurring((context, services, config) =>
                 {
                     config.ConfigureAdyenOptions(options =>
@@ -29,9 +32,12 @@ namespace Adyen.Test.Recurring
                 })
                 .Build();
 
-            _jsonSerializerOptionsProvider = host.Services.GetRequiredService<JsonSerializerOptionsProvider>();
-            _recurringService = host.Services.GetRequiredService<IRecurringService>();
+            _jsonSerializerOptionsProvider = _host.Services.GetRequiredService<JsonSerializerOptionsProvider>();
+            _recurringService = _host.Services.GetRequiredService<IRecurringService>();
         }
+
+        [TestCleanup]
+        public void DisposeHost() => _host?.Dispose();
         
         [TestMethod]
         public async Task Given_Deserialize_When_ListRecurringDetails_Result_Returns_Not_Null()
