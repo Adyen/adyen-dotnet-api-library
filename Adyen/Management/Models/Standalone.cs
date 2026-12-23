@@ -85,6 +85,48 @@ namespace Adyen.Management.Models
         public bool? EnableStandalone { get { return this._EnableStandaloneOption; } set { this._EnableStandaloneOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="MerchantReference"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _MerchantReferenceOption { get; private set; }
+
+        /// <summary>
+        /// The merchant reference to be sent with every transaction when the terminal is in standalone mode. Used for reconciliation.  This property also accepts one or more variables as input, together with plain text. When this property reaches the terminal, the terminal replaces the variables with the values that apply to it. For the list of allowed variables, see [Configure the merchant reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference). 
+        /// </summary>
+        /// <value>The merchant reference to be sent with every transaction when the terminal is in standalone mode. Used for reconciliation.  This property also accepts one or more variables as input, together with plain text. When this property reaches the terminal, the terminal replaces the variables with the values that apply to it. For the list of allowed variables, see [Configure the merchant reference](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#configure-merchant-reference). </value>
+        [JsonPropertyName("merchantReference")]
+        public string? MerchantReference { get { return this._MerchantReferenceOption; } set { this._MerchantReferenceOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ShowMerchantReference"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> _ShowMerchantReferenceOption { get; private set; }
+
+        /// <summary>
+        /// Indicates whether a standalone payment terminal shows the merchant reference on the last screen of the transaction flow.
+        /// </summary>
+        /// <value>Indicates whether a standalone payment terminal shows the merchant reference on the last screen of the transaction flow.</value>
+        [JsonPropertyName("showMerchantReference")]
+        public bool? ShowMerchantReference { get { return this._ShowMerchantReferenceOption; } set { this._ShowMerchantReferenceOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ShowStandalonePaymentButton"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> _ShowStandalonePaymentButtonOption { get; private set; }
+
+        /// <summary>
+        /// Indicates whether a standalone payment terminal shows a button to start a payment.
+        /// </summary>
+        /// <value>Indicates whether a standalone payment terminal shows a button to start a payment.</value>
+        [JsonPropertyName("showStandalonePaymentButton")]
+        public bool? ShowStandalonePaymentButton { get { return this._ShowStandalonePaymentButtonOption; } set { this._ShowStandalonePaymentButtonOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -95,6 +137,9 @@ namespace Adyen.Management.Models
             sb.Append("  CurrencyCode: ").Append(CurrencyCode).Append("\n");
             sb.Append("  EnableGratuities: ").Append(EnableGratuities).Append("\n");
             sb.Append("  EnableStandalone: ").Append(EnableStandalone).Append("\n");
+            sb.Append("  MerchantReference: ").Append(MerchantReference).Append("\n");
+            sb.Append("  ShowMerchantReference: ").Append(ShowMerchantReference).Append("\n");
+            sb.Append("  ShowStandalonePaymentButton: ").Append(ShowStandalonePaymentButton).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -125,6 +170,9 @@ namespace Adyen.Management.Models
             Option<string?> currencyCode = default;
             Option<bool?> enableGratuities = default;
             Option<bool?> enableStandalone = default;
+            Option<string?> merchantReference = default;
+            Option<bool?> showMerchantReference = default;
+            Option<bool?> showStandalonePaymentButton = default;
 
             while (utf8JsonReader.Read())
             {
@@ -150,6 +198,15 @@ namespace Adyen.Management.Models
                         case "enableStandalone":
                             enableStandalone = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "merchantReference":
+                            merchantReference = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "showMerchantReference":
+                            showMerchantReference = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "showStandalonePaymentButton":
+                            showStandalonePaymentButton = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         default:
                             break;
                     }
@@ -164,6 +221,12 @@ namespace Adyen.Management.Models
                 standalone.EnableGratuities = enableGratuities.Value;
             if (enableStandalone.IsSet)
                 standalone.EnableStandalone = enableStandalone.Value;
+            if (merchantReference.IsSet)
+                standalone.MerchantReference = merchantReference.Value;
+            if (showMerchantReference.IsSet)
+                standalone.ShowMerchantReference = showMerchantReference.Value;
+            if (showStandalonePaymentButton.IsSet)
+                standalone.ShowStandalonePaymentButton = showStandalonePaymentButton.Value;
             return standalone;
         }
 
@@ -204,6 +267,23 @@ namespace Adyen.Management.Models
             if (standalone._EnableStandaloneOption.IsSet)
                 if (standalone._EnableStandaloneOption.Value != null)
                     writer.WriteBoolean("enableStandalone", standalone._EnableStandaloneOption.Value!.Value);
+
+            if (standalone._MerchantReferenceOption.IsSet)
+                if (standalone.MerchantReference != null)
+                    writer.WriteString("merchantReference", standalone.MerchantReference);
+
+            if (standalone._ShowMerchantReferenceOption.IsSet)
+                if (standalone._ShowMerchantReferenceOption.Value != null)
+                {
+                    if (standalone._ShowMerchantReferenceOption.Value != null)
+                    writer.WriteBoolean("showMerchantReference", standalone._ShowMerchantReferenceOption.Value!.Value);
+                }
+                else
+                    writer.WriteNull("showMerchantReference");
+
+            if (standalone._ShowStandalonePaymentButtonOption.IsSet)
+                if (standalone._ShowStandalonePaymentButtonOption.Value != null)
+                    writer.WriteBoolean("showStandalonePaymentButton", standalone._ShowStandalonePaymentButtonOption.Value!.Value);
         }
     }
 }

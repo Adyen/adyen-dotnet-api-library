@@ -1,8 +1,8 @@
 {
   "service": "management",
   "project": "dotnet",
-  "generatedAt": "2026-07-01T13:12:18Z",
-  "openapiCommitSha": "28ffef4cd4f884082b1ed2e2c6b452a10481cab0",
-  "automationCommitSha": "5f1d5ab9643886ef722a2626e23afef8db5d52a6",
-  "libraryCommitSha": "11195aa91ab55cb9b2f3d5aa1dbbec22d971407d"
+  "generatedAt": "2026-12-23T14:23:17Z",
+  "openapiCommitSha": "965853cf45cf708edab9147fd3b94d12ee73c88f",
+  "automationCommitSha": "3b8cb3c3374c6e675632329ea3392650c4ab5a35",
+  "libraryCommitSha": "cf5fd4ab22edabd2a56ecff5c8d65c085c40ae54"
 }

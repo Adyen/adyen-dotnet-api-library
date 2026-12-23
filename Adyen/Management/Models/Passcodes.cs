@@ -71,6 +71,20 @@ namespace Adyen.Management.Models
         public string? RefundPin { get { return this._RefundPinOption; } set { this._RefundPinOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ScreenLockEnabled"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> _ScreenLockEnabledOption { get; private set; }
+
+        /// <summary>
+        /// Indicates if a passcode is needed to unlock the terminal after a period of inactivity:  * If **true** and a &#x60;screenLockPin&#x60; is set, the passcode must be entered. * No passcode is needed if **false**, or if **true** and no &#x60;screenLockPin&#x60; is set.
+        /// </summary>
+        /// <value>Indicates if a passcode is needed to unlock the terminal after a period of inactivity:  * If **true** and a `screenLockPin` is set, the passcode must be entered. * No passcode is needed if **false**, or if **true** and no `screenLockPin` is set.</value>
+        [JsonPropertyName("screenLockEnabled")]
+        public bool? ScreenLockEnabled { get { return this._ScreenLockEnabledOption; } set { this._ScreenLockEnabledOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="ScreenLockPin"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -78,9 +92,9 @@ namespace Adyen.Management.Models
         public Option<string?> _ScreenLockPinOption { get; private set; }
 
         /// <summary>
-        /// The passcode to unlock the terminal screen after a timeout.
+        /// The passcode to unlock the terminal screen after a period of inactivity.
         /// </summary>
-        /// <value>The passcode to unlock the terminal screen after a timeout.</value>
+        /// <value>The passcode to unlock the terminal screen after a period of inactivity.</value>
         [JsonPropertyName("screenLockPin")]
         public string? ScreenLockPin { get { return this._ScreenLockPinOption; } set { this._ScreenLockPinOption = new(value); } }
 
@@ -108,6 +122,7 @@ namespace Adyen.Management.Models
             sb.Append("class Passcodes {\n");
             sb.Append("  AdminMenuPin: ").Append(AdminMenuPin).Append("\n");
             sb.Append("  RefundPin: ").Append(RefundPin).Append("\n");
+            sb.Append("  ScreenLockEnabled: ").Append(ScreenLockEnabled).Append("\n");
             sb.Append("  ScreenLockPin: ").Append(ScreenLockPin).Append("\n");
             sb.Append("  TxMenuPin: ").Append(TxMenuPin).Append("\n");
             sb.Append("}\n");
@@ -139,6 +154,7 @@ namespace Adyen.Management.Models
 
             Option<string?> adminMenuPin = default;
             Option<string?> refundPin = default;
+            Option<bool?> screenLockEnabled = default;
             Option<string?> screenLockPin = default;
             Option<string?> txMenuPin = default;
 
@@ -163,6 +179,9 @@ namespace Adyen.Management.Models
                         case "refundPin":
                             refundPin = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "screenLockEnabled":
+                            screenLockEnabled = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "screenLockPin":
                             screenLockPin = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -181,6 +200,8 @@ namespace Adyen.Management.Models
                 passcodes.AdminMenuPin = adminMenuPin.Value;
             if (refundPin.IsSet)
                 passcodes.RefundPin = refundPin.Value;
+            if (screenLockEnabled.IsSet)
+                passcodes.ScreenLockEnabled = screenLockEnabled.Value;
             if (screenLockPin.IsSet)
                 passcodes.ScreenLockPin = screenLockPin.Value;
             if (txMenuPin.IsSet)
@@ -221,6 +242,15 @@ namespace Adyen.Management.Models
             if (passcodes._RefundPinOption.IsSet)
                 if (passcodes.RefundPin != null)
                     writer.WriteString("refundPin", passcodes.RefundPin);
+
+            if (passcodes._ScreenLockEnabledOption.IsSet)
+                if (passcodes._ScreenLockEnabledOption.Value != null)
+                {
+                    if (passcodes._ScreenLockEnabledOption.Value != null)
+                    writer.WriteBoolean("screenLockEnabled", passcodes._ScreenLockEnabledOption.Value!.Value);
+                }
+                else
+                    writer.WriteNull("screenLockEnabled");
 
             if (passcodes._ScreenLockPinOption.IsSet)
                 if (passcodes.ScreenLockPin != null)
