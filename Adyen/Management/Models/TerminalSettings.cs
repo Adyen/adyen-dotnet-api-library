@@ -50,8 +50,9 @@ namespace Adyen.Management.Models
         public Option<CardholderReceipt?> _CardholderReceiptOption { get; private set; }
 
         /// <summary>
-        /// <see cref="CardholderReceipt"/>.
+        /// Settings to define the header of the shopper receipt.
         /// </summary>
+        /// <value>Settings to define the header of the shopper receipt.</value>
         [JsonPropertyName("cardholderReceipt")]
         public CardholderReceipt? CardholderReceipt { get { return this._CardholderReceiptOption; } set { this._CardholderReceiptOption = new(value); } }
 
@@ -63,8 +64,9 @@ namespace Adyen.Management.Models
         public Option<Connectivity?> _ConnectivityOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Connectivity"/>.
+        /// Settings for terminal connectivity features.
         /// </summary>
+        /// <value>Settings for terminal connectivity features.</value>
         [JsonPropertyName("connectivity")]
         public Connectivity? Connectivity { get { return this._ConnectivityOption; } set { this._ConnectivityOption = new(value); } }
 
@@ -76,8 +78,9 @@ namespace Adyen.Management.Models
         public Option<Dcc?> _DccOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Dcc"/>.
+        /// Settings for Dynamic Currency Conversion (DCC).
         /// </summary>
+        /// <value>Settings for Dynamic Currency Conversion (DCC).</value>
         [JsonPropertyName("dcc")]
         public Dcc? Dcc { get { return this._DccOption; } set { this._DccOption = new(value); } }
 
@@ -103,8 +106,9 @@ namespace Adyen.Management.Models
         public Option<Hardware?> _HardwareOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Hardware"/>.
+        /// Settings for terminal hardware features.
         /// </summary>
+        /// <value>Settings for terminal hardware features.</value>
         [JsonPropertyName("hardware")]
         public Hardware? Hardware { get { return this._HardwareOption; } set { this._HardwareOption = new(value); } }
 
@@ -116,8 +120,9 @@ namespace Adyen.Management.Models
         public Option<HomeScreenSettings?> _HomeScreenOption { get; private set; }
 
         /// <summary>
-        /// <see cref="HomeScreen"/>.
+        /// Settings for the home screen.
         /// </summary>
+        /// <value>Settings for the home screen.</value>
         [JsonPropertyName("homeScreen")]
         public HomeScreenSettings? HomeScreen { get { return this._HomeScreenOption; } set { this._HomeScreenOption = new(value); } }
 
@@ -129,8 +134,9 @@ namespace Adyen.Management.Models
         public Option<KioskModeSettings?> _KioskModeOption { get; private set; }
 
         /// <summary>
-        /// <see cref="KioskMode"/>.
+        /// Settings for kiosk mode.
         /// </summary>
+        /// <value>Settings for kiosk mode.</value>
         [JsonPropertyName("kioskMode")]
         public KioskModeSettings? KioskMode { get { return this._KioskModeOption; } set { this._KioskModeOption = new(value); } }
 
@@ -142,8 +148,9 @@ namespace Adyen.Management.Models
         public Option<Localization?> _LocalizationOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Localization"/>.
+        /// Settings for localization.
         /// </summary>
+        /// <value>Settings for localization.</value>
         [JsonPropertyName("localization")]
         public Localization? Localization { get { return this._LocalizationOption; } set { this._LocalizationOption = new(value); } }
 
@@ -155,8 +162,9 @@ namespace Adyen.Management.Models
         public Option<Moto?> _MotoOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Moto"/>.
+        /// Settings for Mail Order/Telephone Order transactions.
         /// </summary>
+        /// <value>Settings for Mail Order/Telephone Order transactions.</value>
         [JsonPropertyName("moto")]
         public Moto? Moto { get { return this._MotoOption; } set { this._MotoOption = new(value); } }
 
@@ -168,8 +176,9 @@ namespace Adyen.Management.Models
         public Option<Nexo?> _NexoOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Nexo"/>.
+        /// Settings for a Terminal API integration.
         /// </summary>
+        /// <value>Settings for a Terminal API integration.</value>
         [JsonPropertyName("nexo")]
         public Nexo? Nexo { get { return this._NexoOption; } set { this._NexoOption = new(value); } }
 
@@ -181,8 +190,9 @@ namespace Adyen.Management.Models
         public Option<OfflineProcessing?> _OfflineProcessingOption { get; private set; }
 
         /// <summary>
-        /// <see cref="OfflineProcessing"/>.
+        /// Settings for EMV [offline payment](https://docs.adyen.com/point-of-sale/offline-payments) features.
         /// </summary>
+        /// <value>Settings for EMV [offline payment](https://docs.adyen.com/point-of-sale/offline-payments) features.</value>
         [JsonPropertyName("offlineProcessing")]
         public OfflineProcessing? OfflineProcessing { get { return this._OfflineProcessingOption; } set { this._OfflineProcessingOption = new(value); } }
 
@@ -194,8 +204,9 @@ namespace Adyen.Management.Models
         public Option<Opi?> _OpiOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Opi"/>.
+        /// Settings for an Oracle Payment Interface (OPI) integration.
         /// </summary>
+        /// <value>Settings for an Oracle Payment Interface (OPI) integration.</value>
         [JsonPropertyName("opi")]
         public Opi? Opi { get { return this._OpiOption; } set { this._OpiOption = new(value); } }
 
@@ -207,8 +218,9 @@ namespace Adyen.Management.Models
         public Option<Passcodes?> _PasscodesOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Passcodes"/>.
+        /// Settings for [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab&#x3D;manage_passcodes_with_an_api_call_2#manage-passcodes) features.
         /// </summary>
+        /// <value>Settings for [passcodes](https://docs.adyen.com/point-of-sale/managing-terminals/menu-access?tab=manage_passcodes_with_an_api_call_2#manage-passcodes) features.</value>
         [JsonPropertyName("passcodes")]
         public Passcodes? Passcodes { get { return this._PasscodesOption; } set { this._PasscodesOption = new(value); } }
 
@@ -220,8 +232,9 @@ namespace Adyen.Management.Models
         public Option<PayAtTable?> _PayAtTableOption { get; private set; }
 
         /// <summary>
-        /// <see cref="PayAtTable"/>.
+        /// Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x) features.
         /// </summary>
+        /// <value>Settings for [Pay-at-table](https://docs.adyen.com/point-of-sale/pay-at-x) features.</value>
         [JsonPropertyName("payAtTable")]
         public PayAtTable? PayAtTable { get { return this._PayAtTableOption; } set { this._PayAtTableOption = new(value); } }
 
@@ -233,8 +246,9 @@ namespace Adyen.Management.Models
         public Option<Payment?> _PaymentOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Payment"/>.
+        /// Settings for payment features.
         /// </summary>
+        /// <value>Settings for payment features.</value>
         [JsonPropertyName("payment")]
         public Payment? Payment { get { return this._PaymentOption; } set { this._PaymentOption = new(value); } }
 
@@ -246,8 +260,9 @@ namespace Adyen.Management.Models
         public Option<ReceiptOptions?> _ReceiptOptionsOption { get; private set; }
 
         /// <summary>
-        /// <see cref="ReceiptOptions"/>.
+        /// Generic receipt settings.
         /// </summary>
+        /// <value>Generic receipt settings.</value>
         [JsonPropertyName("receiptOptions")]
         public ReceiptOptions? ReceiptOptions { get { return this._ReceiptOptionsOption; } set { this._ReceiptOptionsOption = new(value); } }
 
@@ -259,8 +274,9 @@ namespace Adyen.Management.Models
         public Option<ReceiptPrinting?> _ReceiptPrintingOption { get; private set; }
 
         /// <summary>
-        /// <see cref="ReceiptPrinting"/>.
+        /// Transaction outcomes that you want the terminal to print a merchant receipt or a shopper receipt for.
         /// </summary>
+        /// <value>Transaction outcomes that you want the terminal to print a merchant receipt or a shopper receipt for.</value>
         [JsonPropertyName("receiptPrinting")]
         public ReceiptPrinting? ReceiptPrinting { get { return this._ReceiptPrintingOption; } set { this._ReceiptPrintingOption = new(value); } }
 
@@ -272,10 +288,25 @@ namespace Adyen.Management.Models
         public Option<Refunds?> _RefundsOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Refunds"/>.
+        /// Settings for refunds.
         /// </summary>
+        /// <value>Settings for refunds.</value>
         [JsonPropertyName("refunds")]
         public Refunds? Refunds { get { return this._RefundsOption; } set { this._RefundsOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ShowCalculatedPercentageTippingAmount"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> _ShowCalculatedPercentageTippingAmountOption { get; private set; }
+
+        /// <summary>
+        /// Show the tipping amount calculated from the percentage next to each tipping percentage option on the terminal screen, for example &#x60;10 % | 10 EUR&#x60; for a 100 EUR payment.
+        /// </summary>
+        /// <value>Show the tipping amount calculated from the percentage next to each tipping percentage option on the terminal screen, for example `10 % | 10 EUR` for a 100 EUR payment.</value>
+        [JsonPropertyName("showCalculatedPercentageTippingAmount")]
+        public bool? ShowCalculatedPercentageTippingAmount { get { return this._ShowCalculatedPercentageTippingAmountOption; } set { this._ShowCalculatedPercentageTippingAmountOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Signature"/> will be populated.
@@ -285,10 +316,25 @@ namespace Adyen.Management.Models
         public Option<Signature?> _SignatureOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Signature"/>.
+        /// Settings to skip signature, sign on display, or sign on receipt.
         /// </summary>
+        /// <value>Settings to skip signature, sign on display, or sign on receipt.</value>
         [JsonPropertyName("signature")]
         public Signature? Signature { get { return this._SignatureOption; } set { this._SignatureOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="SkipTipConfirmationOnTerminal"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> _SkipTipConfirmationOnTerminalOption { get; private set; }
+
+        /// <summary>
+        /// Skip the tip confirmation step of the Adyen payment app on the terminal. Set to **true** only if your own app that handles tipping is installed on the same terminal. If your app is not installed on the terminal, set to **false**.
+        /// </summary>
+        /// <value>Skip the tip confirmation step of the Adyen payment app on the terminal. Set to **true** only if your own app that handles tipping is installed on the same terminal. If your app is not installed on the terminal, set to **false**.</value>
+        [JsonPropertyName("skipTipConfirmationOnTerminal")]
+        public bool? SkipTipConfirmationOnTerminal { get { return this._SkipTipConfirmationOnTerminalOption; } set { this._SkipTipConfirmationOnTerminalOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Standalone"/> will be populated.
@@ -298,8 +344,9 @@ namespace Adyen.Management.Models
         public Option<Standalone?> _StandaloneOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Standalone"/>.
+        /// Settings for [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call) features.
         /// </summary>
+        /// <value>Settings for [standalone](https://docs.adyen.com/point-of-sale/standalone/standalone-build/set-up-standalone#set-up-standalone-using-an-api-call) features.</value>
         [JsonPropertyName("standalone")]
         public Standalone? Standalone { get { return this._StandaloneOption; } set { this._StandaloneOption = new(value); } }
 
@@ -311,8 +358,9 @@ namespace Adyen.Management.Models
         public Option<StoreAndForward?> _StoreAndForwardOption { get; private set; }
 
         /// <summary>
-        /// <see cref="StoreAndForward"/>.
+        /// Settings for store-and-forward offline payments. The &#x60;maxAmount&#x60;, &#x60;maxPayments&#x60;, and &#x60;supportedCardTypes&#x60; parameters must be configured, either in the request or inherited from a higher level in your account structure.
         /// </summary>
+        /// <value>Settings for store-and-forward offline payments. The `maxAmount`, `maxPayments`, and `supportedCardTypes` parameters must be configured, either in the request or inherited from a higher level in your account structure.</value>
         [JsonPropertyName("storeAndForward")]
         public StoreAndForward? StoreAndForward { get { return this._StoreAndForwardOption; } set { this._StoreAndForwardOption = new(value); } }
 
@@ -324,8 +372,9 @@ namespace Adyen.Management.Models
         public Option<Surcharge?> _SurchargeOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Surcharge"/>.
+        /// Settings for payment [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.
         /// </summary>
+        /// <value>Settings for payment [surcharge](https://docs.adyen.com/point-of-sale/surcharge) features.</value>
         [JsonPropertyName("surcharge")]
         public Surcharge? Surcharge { get { return this._SurchargeOption; } set { this._SurchargeOption = new(value); } }
 
@@ -337,8 +386,9 @@ namespace Adyen.Management.Models
         public Option<TapToPay?> _TapToPayOption { get; private set; }
 
         /// <summary>
-        /// <see cref="TapToPay"/>.
+        /// Settings for Tap to Pay.
         /// </summary>
+        /// <value>Settings for Tap to Pay.</value>
         [JsonPropertyName("tapToPay")]
         public TapToPay? TapToPay { get { return this._TapToPayOption; } set { this._TapToPayOption = new(value); } }
 
@@ -350,8 +400,9 @@ namespace Adyen.Management.Models
         public Option<TerminalInstructions?> _TerminalInstructionsOption { get; private set; }
 
         /// <summary>
-        /// <see cref="TerminalInstructions"/>.
+        /// Settings to define the behaviour of the payment terminal.
         /// </summary>
+        /// <value>Settings to define the behaviour of the payment terminal.</value>
         [JsonPropertyName("terminalInstructions")]
         public TerminalInstructions? TerminalInstructions { get { return this._TerminalInstructionsOption; } set { this._TerminalInstructionsOption = new(value); } }
 
@@ -363,8 +414,9 @@ namespace Adyen.Management.Models
         public Option<Timeouts?> _TimeoutsOption { get; private set; }
 
         /// <summary>
-        /// <see cref="Timeouts"/>.
+        /// Settings for device [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).
         /// </summary>
+        /// <value>Settings for device [time-outs](https://docs.adyen.com/point-of-sale/pos-timeouts#device-time-out).</value>
         [JsonPropertyName("timeouts")]
         public Timeouts? Timeouts { get { return this._TimeoutsOption; } set { this._TimeoutsOption = new(value); } }
 
@@ -376,8 +428,9 @@ namespace Adyen.Management.Models
         public Option<WifiProfiles?> _WifiProfilesOption { get; private set; }
 
         /// <summary>
-        /// <see cref="WifiProfiles"/>.
+        /// Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.
         /// </summary>
+        /// <value>Remote Wi-Fi profiles for WPA and WPA2 PSK and EAP Wi-Fi networks.</value>
         [JsonPropertyName("wifiProfiles")]
         public WifiProfiles? WifiProfiles { get { return this._WifiProfilesOption; } set { this._WifiProfilesOption = new(value); } }
 
@@ -407,7 +460,9 @@ namespace Adyen.Management.Models
             sb.Append("  ReceiptOptions: ").Append(ReceiptOptions).Append("\n");
             sb.Append("  ReceiptPrinting: ").Append(ReceiptPrinting).Append("\n");
             sb.Append("  Refunds: ").Append(Refunds).Append("\n");
+            sb.Append("  ShowCalculatedPercentageTippingAmount: ").Append(ShowCalculatedPercentageTippingAmount).Append("\n");
             sb.Append("  Signature: ").Append(Signature).Append("\n");
+            sb.Append("  SkipTipConfirmationOnTerminal: ").Append(SkipTipConfirmationOnTerminal).Append("\n");
             sb.Append("  Standalone: ").Append(Standalone).Append("\n");
             sb.Append("  StoreAndForward: ").Append(StoreAndForward).Append("\n");
             sb.Append("  Surcharge: ").Append(Surcharge).Append("\n");
@@ -460,7 +515,9 @@ namespace Adyen.Management.Models
             Option<ReceiptOptions?> receiptOptions = default;
             Option<ReceiptPrinting?> receiptPrinting = default;
             Option<Refunds?> refunds = default;
+            Option<bool?> showCalculatedPercentageTippingAmount = default;
             Option<Signature?> signature = default;
+            Option<bool?> skipTipConfirmationOnTerminal = default;
             Option<Standalone?> standalone = default;
             Option<StoreAndForward?> storeAndForward = default;
             Option<Surcharge?> surcharge = default;
@@ -485,82 +542,88 @@ namespace Adyen.Management.Models
                     switch (jsonPropertyName)
                     {
                         case "cardholderReceipt":
-                            cardholderReceipt = new Option<CardholderReceipt?>(JsonSerializer.Deserialize<CardholderReceipt>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            cardholderReceipt = new Option<CardholderReceipt?>(JsonSerializer.Deserialize<CardholderReceipt>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "connectivity":
-                            connectivity = new Option<Connectivity?>(JsonSerializer.Deserialize<Connectivity>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            connectivity = new Option<Connectivity?>(JsonSerializer.Deserialize<Connectivity>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "dcc":
-                            dcc = new Option<Dcc?>(JsonSerializer.Deserialize<Dcc>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            dcc = new Option<Dcc?>(JsonSerializer.Deserialize<Dcc>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "gratuities":
                             gratuities = new Option<List<Gratuity>?>(JsonSerializer.Deserialize<List<Gratuity>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "hardware":
-                            hardware = new Option<Hardware?>(JsonSerializer.Deserialize<Hardware>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            hardware = new Option<Hardware?>(JsonSerializer.Deserialize<Hardware>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "homeScreen":
-                            homeScreen = new Option<HomeScreenSettings?>(JsonSerializer.Deserialize<HomeScreenSettings>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            homeScreen = new Option<HomeScreenSettings?>(JsonSerializer.Deserialize<HomeScreenSettings>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "kioskMode":
-                            kioskMode = new Option<KioskModeSettings?>(JsonSerializer.Deserialize<KioskModeSettings>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            kioskMode = new Option<KioskModeSettings?>(JsonSerializer.Deserialize<KioskModeSettings>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "localization":
-                            localization = new Option<Localization?>(JsonSerializer.Deserialize<Localization>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            localization = new Option<Localization?>(JsonSerializer.Deserialize<Localization>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "moto":
-                            moto = new Option<Moto?>(JsonSerializer.Deserialize<Moto>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            moto = new Option<Moto?>(JsonSerializer.Deserialize<Moto>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "nexo":
-                            nexo = new Option<Nexo?>(JsonSerializer.Deserialize<Nexo>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            nexo = new Option<Nexo?>(JsonSerializer.Deserialize<Nexo>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "offlineProcessing":
-                            offlineProcessing = new Option<OfflineProcessing?>(JsonSerializer.Deserialize<OfflineProcessing>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            offlineProcessing = new Option<OfflineProcessing?>(JsonSerializer.Deserialize<OfflineProcessing>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "opi":
-                            opi = new Option<Opi?>(JsonSerializer.Deserialize<Opi>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            opi = new Option<Opi?>(JsonSerializer.Deserialize<Opi>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "passcodes":
-                            passcodes = new Option<Passcodes?>(JsonSerializer.Deserialize<Passcodes>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            passcodes = new Option<Passcodes?>(JsonSerializer.Deserialize<Passcodes>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "payAtTable":
-                            payAtTable = new Option<PayAtTable?>(JsonSerializer.Deserialize<PayAtTable>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            payAtTable = new Option<PayAtTable?>(JsonSerializer.Deserialize<PayAtTable>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "payment":
-                            payment = new Option<Payment?>(JsonSerializer.Deserialize<Payment>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            payment = new Option<Payment?>(JsonSerializer.Deserialize<Payment>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "receiptOptions":
-                            receiptOptions = new Option<ReceiptOptions?>(JsonSerializer.Deserialize<ReceiptOptions>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            receiptOptions = new Option<ReceiptOptions?>(JsonSerializer.Deserialize<ReceiptOptions>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "receiptPrinting":
-                            receiptPrinting = new Option<ReceiptPrinting?>(JsonSerializer.Deserialize<ReceiptPrinting>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            receiptPrinting = new Option<ReceiptPrinting?>(JsonSerializer.Deserialize<ReceiptPrinting>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "refunds":
-                            refunds = new Option<Refunds?>(JsonSerializer.Deserialize<Refunds>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            refunds = new Option<Refunds?>(JsonSerializer.Deserialize<Refunds>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "showCalculatedPercentageTippingAmount":
+                            showCalculatedPercentageTippingAmount = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "signature":
-                            signature = new Option<Signature?>(JsonSerializer.Deserialize<Signature>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            signature = new Option<Signature?>(JsonSerializer.Deserialize<Signature>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "skipTipConfirmationOnTerminal":
+                            skipTipConfirmationOnTerminal = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "standalone":
-                            standalone = new Option<Standalone?>(JsonSerializer.Deserialize<Standalone>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            standalone = new Option<Standalone?>(JsonSerializer.Deserialize<Standalone>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "storeAndForward":
-                            storeAndForward = new Option<StoreAndForward?>(JsonSerializer.Deserialize<StoreAndForward>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            storeAndForward = new Option<StoreAndForward?>(JsonSerializer.Deserialize<StoreAndForward>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "surcharge":
-                            surcharge = new Option<Surcharge?>(JsonSerializer.Deserialize<Surcharge>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            surcharge = new Option<Surcharge?>(JsonSerializer.Deserialize<Surcharge>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "tapToPay":
-                            tapToPay = new Option<TapToPay?>(JsonSerializer.Deserialize<TapToPay>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            tapToPay = new Option<TapToPay?>(JsonSerializer.Deserialize<TapToPay>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "terminalInstructions":
-                            terminalInstructions = new Option<TerminalInstructions?>(JsonSerializer.Deserialize<TerminalInstructions>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            terminalInstructions = new Option<TerminalInstructions?>(JsonSerializer.Deserialize<TerminalInstructions>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "timeouts":
-                            timeouts = new Option<Timeouts?>(JsonSerializer.Deserialize<Timeouts>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            timeouts = new Option<Timeouts?>(JsonSerializer.Deserialize<Timeouts>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "wifiProfiles":
-                            wifiProfiles = new Option<WifiProfiles?>(JsonSerializer.Deserialize<WifiProfiles>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            wifiProfiles = new Option<WifiProfiles?>(JsonSerializer.Deserialize<WifiProfiles>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             break;
@@ -606,8 +669,12 @@ namespace Adyen.Management.Models
                 terminalSettings.ReceiptPrinting = receiptPrinting.Value;
             if (refunds.IsSet)
                 terminalSettings.Refunds = refunds.Value;
+            if (showCalculatedPercentageTippingAmount.IsSet)
+                terminalSettings.ShowCalculatedPercentageTippingAmount = showCalculatedPercentageTippingAmount.Value;
             if (signature.IsSet)
                 terminalSettings.Signature = signature.Value;
+            if (skipTipConfirmationOnTerminal.IsSet)
+                terminalSettings.SkipTipConfirmationOnTerminal = skipTipConfirmationOnTerminal.Value;
             if (standalone.IsSet)
                 terminalSettings.Standalone = standalone.Value;
             if (storeAndForward.IsSet)
@@ -652,20 +719,29 @@ namespace Adyen.Management.Models
         {
             
             if (terminalSettings._CardholderReceiptOption.IsSet)
-            {
-                writer.WritePropertyName("cardholderReceipt");
-                JsonSerializer.Serialize(writer, terminalSettings.CardholderReceipt, jsonSerializerOptions);
-            }
+                if (terminalSettings._CardholderReceiptOption.Value != null)
+                {
+                    writer.WritePropertyName("cardholderReceipt");
+                    JsonSerializer.Serialize(writer, terminalSettings.CardholderReceipt, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("cardholderReceipt");
             if (terminalSettings._ConnectivityOption.IsSet)
-            {
-                writer.WritePropertyName("connectivity");
-                JsonSerializer.Serialize(writer, terminalSettings.Connectivity, jsonSerializerOptions);
-            }
+                if (terminalSettings._ConnectivityOption.Value != null)
+                {
+                    writer.WritePropertyName("connectivity");
+                    JsonSerializer.Serialize(writer, terminalSettings.Connectivity, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("connectivity");
             if (terminalSettings._DccOption.IsSet)
-            {
-                writer.WritePropertyName("dcc");
-                JsonSerializer.Serialize(writer, terminalSettings.Dcc, jsonSerializerOptions);
-            }
+                if (terminalSettings._DccOption.Value != null)
+                {
+                    writer.WritePropertyName("dcc");
+                    JsonSerializer.Serialize(writer, terminalSettings.Dcc, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("dcc");
             if (terminalSettings._GratuitiesOption.IsSet)
                 if (terminalSettings._GratuitiesOption.Value != null)
                 {
@@ -675,115 +751,199 @@ namespace Adyen.Management.Models
                 else
                     writer.WriteNull("gratuities");
             if (terminalSettings._HardwareOption.IsSet)
-            {
-                writer.WritePropertyName("hardware");
-                JsonSerializer.Serialize(writer, terminalSettings.Hardware, jsonSerializerOptions);
-            }
+                if (terminalSettings._HardwareOption.Value != null)
+                {
+                    writer.WritePropertyName("hardware");
+                    JsonSerializer.Serialize(writer, terminalSettings.Hardware, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("hardware");
             if (terminalSettings._HomeScreenOption.IsSet)
-            {
-                writer.WritePropertyName("homeScreen");
-                JsonSerializer.Serialize(writer, terminalSettings.HomeScreen, jsonSerializerOptions);
-            }
+                if (terminalSettings._HomeScreenOption.Value != null)
+                {
+                    writer.WritePropertyName("homeScreen");
+                    JsonSerializer.Serialize(writer, terminalSettings.HomeScreen, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("homeScreen");
             if (terminalSettings._KioskModeOption.IsSet)
-            {
-                writer.WritePropertyName("kioskMode");
-                JsonSerializer.Serialize(writer, terminalSettings.KioskMode, jsonSerializerOptions);
-            }
+                if (terminalSettings._KioskModeOption.Value != null)
+                {
+                    writer.WritePropertyName("kioskMode");
+                    JsonSerializer.Serialize(writer, terminalSettings.KioskMode, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("kioskMode");
             if (terminalSettings._LocalizationOption.IsSet)
-            {
-                writer.WritePropertyName("localization");
-                JsonSerializer.Serialize(writer, terminalSettings.Localization, jsonSerializerOptions);
-            }
+                if (terminalSettings._LocalizationOption.Value != null)
+                {
+                    writer.WritePropertyName("localization");
+                    JsonSerializer.Serialize(writer, terminalSettings.Localization, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("localization");
             if (terminalSettings._MotoOption.IsSet)
-            {
-                writer.WritePropertyName("moto");
-                JsonSerializer.Serialize(writer, terminalSettings.Moto, jsonSerializerOptions);
-            }
+                if (terminalSettings._MotoOption.Value != null)
+                {
+                    writer.WritePropertyName("moto");
+                    JsonSerializer.Serialize(writer, terminalSettings.Moto, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("moto");
             if (terminalSettings._NexoOption.IsSet)
-            {
-                writer.WritePropertyName("nexo");
-                JsonSerializer.Serialize(writer, terminalSettings.Nexo, jsonSerializerOptions);
-            }
+                if (terminalSettings._NexoOption.Value != null)
+                {
+                    writer.WritePropertyName("nexo");
+                    JsonSerializer.Serialize(writer, terminalSettings.Nexo, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("nexo");
             if (terminalSettings._OfflineProcessingOption.IsSet)
-            {
-                writer.WritePropertyName("offlineProcessing");
-                JsonSerializer.Serialize(writer, terminalSettings.OfflineProcessing, jsonSerializerOptions);
-            }
+                if (terminalSettings._OfflineProcessingOption.Value != null)
+                {
+                    writer.WritePropertyName("offlineProcessing");
+                    JsonSerializer.Serialize(writer, terminalSettings.OfflineProcessing, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("offlineProcessing");
             if (terminalSettings._OpiOption.IsSet)
-            {
-                writer.WritePropertyName("opi");
-                JsonSerializer.Serialize(writer, terminalSettings.Opi, jsonSerializerOptions);
-            }
+                if (terminalSettings._OpiOption.Value != null)
+                {
+                    writer.WritePropertyName("opi");
+                    JsonSerializer.Serialize(writer, terminalSettings.Opi, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("opi");
             if (terminalSettings._PasscodesOption.IsSet)
-            {
-                writer.WritePropertyName("passcodes");
-                JsonSerializer.Serialize(writer, terminalSettings.Passcodes, jsonSerializerOptions);
-            }
+                if (terminalSettings._PasscodesOption.Value != null)
+                {
+                    writer.WritePropertyName("passcodes");
+                    JsonSerializer.Serialize(writer, terminalSettings.Passcodes, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("passcodes");
             if (terminalSettings._PayAtTableOption.IsSet)
-            {
-                writer.WritePropertyName("payAtTable");
-                JsonSerializer.Serialize(writer, terminalSettings.PayAtTable, jsonSerializerOptions);
-            }
+                if (terminalSettings._PayAtTableOption.Value != null)
+                {
+                    writer.WritePropertyName("payAtTable");
+                    JsonSerializer.Serialize(writer, terminalSettings.PayAtTable, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("payAtTable");
             if (terminalSettings._PaymentOption.IsSet)
-            {
-                writer.WritePropertyName("payment");
-                JsonSerializer.Serialize(writer, terminalSettings.Payment, jsonSerializerOptions);
-            }
+                if (terminalSettings._PaymentOption.Value != null)
+                {
+                    writer.WritePropertyName("payment");
+                    JsonSerializer.Serialize(writer, terminalSettings.Payment, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("payment");
             if (terminalSettings._ReceiptOptionsOption.IsSet)
-            {
-                writer.WritePropertyName("receiptOptions");
-                JsonSerializer.Serialize(writer, terminalSettings.ReceiptOptions, jsonSerializerOptions);
-            }
+                if (terminalSettings._ReceiptOptionsOption.Value != null)
+                {
+                    writer.WritePropertyName("receiptOptions");
+                    JsonSerializer.Serialize(writer, terminalSettings.ReceiptOptions, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("receiptOptions");
             if (terminalSettings._ReceiptPrintingOption.IsSet)
-            {
-                writer.WritePropertyName("receiptPrinting");
-                JsonSerializer.Serialize(writer, terminalSettings.ReceiptPrinting, jsonSerializerOptions);
-            }
+                if (terminalSettings._ReceiptPrintingOption.Value != null)
+                {
+                    writer.WritePropertyName("receiptPrinting");
+                    JsonSerializer.Serialize(writer, terminalSettings.ReceiptPrinting, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("receiptPrinting");
             if (terminalSettings._RefundsOption.IsSet)
-            {
-                writer.WritePropertyName("refunds");
-                JsonSerializer.Serialize(writer, terminalSettings.Refunds, jsonSerializerOptions);
-            }
+                if (terminalSettings._RefundsOption.Value != null)
+                {
+                    writer.WritePropertyName("refunds");
+                    JsonSerializer.Serialize(writer, terminalSettings.Refunds, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("refunds");
+            if (terminalSettings._ShowCalculatedPercentageTippingAmountOption.IsSet)
+                if (terminalSettings._ShowCalculatedPercentageTippingAmountOption.Value != null)
+                {
+                    if (terminalSettings._ShowCalculatedPercentageTippingAmountOption.Value != null)
+                    writer.WriteBoolean("showCalculatedPercentageTippingAmount", terminalSettings._ShowCalculatedPercentageTippingAmountOption.Value!.Value);
+                }
+                else
+                    writer.WriteNull("showCalculatedPercentageTippingAmount");
+
             if (terminalSettings._SignatureOption.IsSet)
-            {
-                writer.WritePropertyName("signature");
-                JsonSerializer.Serialize(writer, terminalSettings.Signature, jsonSerializerOptions);
-            }
+                if (terminalSettings._SignatureOption.Value != null)
+                {
+                    writer.WritePropertyName("signature");
+                    JsonSerializer.Serialize(writer, terminalSettings.Signature, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("signature");
+            if (terminalSettings._SkipTipConfirmationOnTerminalOption.IsSet)
+                if (terminalSettings._SkipTipConfirmationOnTerminalOption.Value != null)
+                {
+                    if (terminalSettings._SkipTipConfirmationOnTerminalOption.Value != null)
+                    writer.WriteBoolean("skipTipConfirmationOnTerminal", terminalSettings._SkipTipConfirmationOnTerminalOption.Value!.Value);
+                }
+                else
+                    writer.WriteNull("skipTipConfirmationOnTerminal");
+
             if (terminalSettings._StandaloneOption.IsSet)
-            {
-                writer.WritePropertyName("standalone");
-                JsonSerializer.Serialize(writer, terminalSettings.Standalone, jsonSerializerOptions);
-            }
+                if (terminalSettings._StandaloneOption.Value != null)
+                {
+                    writer.WritePropertyName("standalone");
+                    JsonSerializer.Serialize(writer, terminalSettings.Standalone, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("standalone");
             if (terminalSettings._StoreAndForwardOption.IsSet)
-            {
-                writer.WritePropertyName("storeAndForward");
-                JsonSerializer.Serialize(writer, terminalSettings.StoreAndForward, jsonSerializerOptions);
-            }
+                if (terminalSettings._StoreAndForwardOption.Value != null)
+                {
+                    writer.WritePropertyName("storeAndForward");
+                    JsonSerializer.Serialize(writer, terminalSettings.StoreAndForward, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("storeAndForward");
             if (terminalSettings._SurchargeOption.IsSet)
-            {
-                writer.WritePropertyName("surcharge");
-                JsonSerializer.Serialize(writer, terminalSettings.Surcharge, jsonSerializerOptions);
-            }
+                if (terminalSettings._SurchargeOption.Value != null)
+                {
+                    writer.WritePropertyName("surcharge");
+                    JsonSerializer.Serialize(writer, terminalSettings.Surcharge, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("surcharge");
             if (terminalSettings._TapToPayOption.IsSet)
-            {
-                writer.WritePropertyName("tapToPay");
-                JsonSerializer.Serialize(writer, terminalSettings.TapToPay, jsonSerializerOptions);
-            }
+                if (terminalSettings._TapToPayOption.Value != null)
+                {
+                    writer.WritePropertyName("tapToPay");
+                    JsonSerializer.Serialize(writer, terminalSettings.TapToPay, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("tapToPay");
             if (terminalSettings._TerminalInstructionsOption.IsSet)
-            {
-                writer.WritePropertyName("terminalInstructions");
-                JsonSerializer.Serialize(writer, terminalSettings.TerminalInstructions, jsonSerializerOptions);
-            }
+                if (terminalSettings._TerminalInstructionsOption.Value != null)
+                {
+                    writer.WritePropertyName("terminalInstructions");
+                    JsonSerializer.Serialize(writer, terminalSettings.TerminalInstructions, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("terminalInstructions");
             if (terminalSettings._TimeoutsOption.IsSet)
-            {
-                writer.WritePropertyName("timeouts");
-                JsonSerializer.Serialize(writer, terminalSettings.Timeouts, jsonSerializerOptions);
-            }
+                if (terminalSettings._TimeoutsOption.Value != null)
+                {
+                    writer.WritePropertyName("timeouts");
+                    JsonSerializer.Serialize(writer, terminalSettings.Timeouts, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("timeouts");
             if (terminalSettings._WifiProfilesOption.IsSet)
-            {
-                writer.WritePropertyName("wifiProfiles");
-                JsonSerializer.Serialize(writer, terminalSettings.WifiProfiles, jsonSerializerOptions);
-            }
+                if (terminalSettings._WifiProfilesOption.Value != null)
+                {
+                    writer.WritePropertyName("wifiProfiles");
+                    JsonSerializer.Serialize(writer, terminalSettings.WifiProfiles, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("wifiProfiles");
         }
     }
 }

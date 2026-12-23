@@ -43,6 +43,282 @@ namespace Adyen.Management.Models
         partial void OnCreated();
 
         /// <summary>
+        /// The text style of the first header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.
+        /// </summary>
+        /// <value>The text style of the first header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.</value>
+        [JsonConverter(typeof(HeaderLine1FormatEnumJsonConverter))]
+        public class HeaderLine1FormatEnum : IEnum
+        {
+            /// <summary>
+            /// Returns the value of the HeaderLine1FormatEnum.
+            /// </summary>
+            public string? Value { get; set; }
+
+            /// <summary>
+            /// HeaderLine1FormatEnum.Normal - normal
+            /// </summary>
+            public static readonly HeaderLine1FormatEnum Normal = new("normal");
+
+            /// <summary>
+            /// HeaderLine1FormatEnum.Emphasis - emphasis
+            /// </summary>
+            public static readonly HeaderLine1FormatEnum Emphasis = new("emphasis");
+        
+            private HeaderLine1FormatEnum(string? value)
+            {
+                Value = value;
+            }
+
+            /// <summary>
+            /// Converts a string to a <see cref="HeaderLine1FormatEnum"/> implicitly.
+            /// </summary>
+            /// <param name="value">The string value to convert. Defaults to null.</param>
+            /// <returns>A new <see cref="HeaderLine1FormatEnum"/> instance initialized with the string value.</returns>
+            public static implicit operator HeaderLine1FormatEnum?(string? value) => value == null ? null : new HeaderLine1FormatEnum(value);
+    
+            /// <summary>
+            /// Converts a <see cref="HeaderLine1FormatEnum"/> instance to a string implicitly.
+            /// </summary>
+            /// <param name="option">The <see cref="HeaderLine1FormatEnum"/> instance. Default to null.</param>
+            /// <returns>String value of the <see cref="HeaderLine1FormatEnum"/> instance.</returns>
+            public static implicit operator string?(HeaderLine1FormatEnum? option) => option?.Value;
+        
+            /// <summary>
+            /// Compares two <see cref="HeaderLine1FormatEnum"/> instances for equality.
+            /// </summary>
+            public static bool operator ==(HeaderLine1FormatEnum? left, HeaderLine1FormatEnum? right) => string.Equals(left?.Value, right?.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Compares two <see cref="HeaderLine1FormatEnum"/> instances for inequality.
+            /// </summary>
+            public static bool operator !=(HeaderLine1FormatEnum? left, HeaderLine1FormatEnum? right) => !string.Equals(left?.Value, right?.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Returns true if the given object is equal to this <see cref="HeaderLine1FormatEnum"/> instance.
+            /// </summary>
+            public override bool Equals(object? obj) => obj is HeaderLine1FormatEnum other && string.Equals(Value, other.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Returns a hash code for this <see cref="HeaderLine1FormatEnum"/> instance.
+            /// </summary>
+            public override int GetHashCode() => Value?.GetHashCode() ?? 0;
+
+            /// <summary>
+            /// Returns the string value of the <see cref="HeaderLine1FormatEnum"/> instance.
+            /// </summary>
+            public override string ToString() => Value ?? string.Empty;
+        
+            /// <summary>
+            /// Returns a <see cref="HeaderLine1FormatEnum?"/>.
+            /// </summary>
+            /// <param name="value"></param>
+            /// <returns><see cref="HeaderLine1FormatEnum"/> or null.</returns>
+            public static HeaderLine1FormatEnum? FromStringOrDefault(string value)
+            {
+                return value switch {
+                    "normal" => HeaderLine1FormatEnum.Normal,
+                    "emphasis" => HeaderLine1FormatEnum.Emphasis,
+                    _ => null,
+                };
+            }
+    
+            /// <summary>
+            /// Converts the <see cref="HeaderLine1FormatEnum"/> to the json value.
+            /// </summary>
+            /// <param name="value"><see cref="HeaderLine1FormatEnum"/></param>
+            /// <returns>String value of the enum.</returns>
+            public static string? ToJsonValue(HeaderLine1FormatEnum? value)
+            {
+                if (value == null)
+                    return null;
+            
+                if (value == HeaderLine1FormatEnum.Normal)
+                    return "normal";
+                
+                if (value == HeaderLine1FormatEnum.Emphasis)
+                    return "emphasis";
+                
+                return value.Value;
+            }
+            
+            /// <summary>
+            /// JsonConverter for writing HeaderLine1FormatEnum.               
+            /// </summary>
+            public class HeaderLine1FormatEnumJsonConverter : JsonConverter<HeaderLine1FormatEnum>
+            {
+                /// <summary>
+                /// Deserializes a <see cref="HeaderLine1FormatEnum"/> from JSON.
+                /// </summary>
+                public override HeaderLine1FormatEnum? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions jsonOptions)
+                {
+                    string value = reader.GetString();
+                    return value == null ? null : HeaderLine1FormatEnum.FromStringOrDefault(value) ?? new HeaderLine1FormatEnum(value);
+                }
+
+                /// <summary>
+                /// Serializes a <see cref="HeaderLine1FormatEnum"/> to JSON.
+                /// </summary>
+                public override void Write(Utf8JsonWriter writer, HeaderLine1FormatEnum value, JsonSerializerOptions jsonOptions)
+                {
+                    writer.WriteStringValue(HeaderLine1FormatEnum.ToJsonValue(value));
+                }
+            }
+        }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="HeaderLine1Format"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<HeaderLine1FormatEnum?> _HeaderLine1FormatOption { get; private set; }
+
+        /// <summary>
+        /// The text style of the first header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.
+        /// </summary>
+        /// <value>The text style of the first header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.</value>
+        /* <example>emphasis</example> */
+        [JsonPropertyName("headerLine1Format")]
+        public HeaderLine1FormatEnum? HeaderLine1Format { get { return this._HeaderLine1FormatOption; } set { this._HeaderLine1FormatOption = new(value); } }
+
+        /// <summary>
+        /// The text style of the second header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.
+        /// </summary>
+        /// <value>The text style of the second header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.</value>
+        [JsonConverter(typeof(HeaderLine2FormatEnumJsonConverter))]
+        public class HeaderLine2FormatEnum : IEnum
+        {
+            /// <summary>
+            /// Returns the value of the HeaderLine2FormatEnum.
+            /// </summary>
+            public string? Value { get; set; }
+
+            /// <summary>
+            /// HeaderLine2FormatEnum.Normal - normal
+            /// </summary>
+            public static readonly HeaderLine2FormatEnum Normal = new("normal");
+
+            /// <summary>
+            /// HeaderLine2FormatEnum.Emphasis - emphasis
+            /// </summary>
+            public static readonly HeaderLine2FormatEnum Emphasis = new("emphasis");
+        
+            private HeaderLine2FormatEnum(string? value)
+            {
+                Value = value;
+            }
+
+            /// <summary>
+            /// Converts a string to a <see cref="HeaderLine2FormatEnum"/> implicitly.
+            /// </summary>
+            /// <param name="value">The string value to convert. Defaults to null.</param>
+            /// <returns>A new <see cref="HeaderLine2FormatEnum"/> instance initialized with the string value.</returns>
+            public static implicit operator HeaderLine2FormatEnum?(string? value) => value == null ? null : new HeaderLine2FormatEnum(value);
+    
+            /// <summary>
+            /// Converts a <see cref="HeaderLine2FormatEnum"/> instance to a string implicitly.
+            /// </summary>
+            /// <param name="option">The <see cref="HeaderLine2FormatEnum"/> instance. Default to null.</param>
+            /// <returns>String value of the <see cref="HeaderLine2FormatEnum"/> instance.</returns>
+            public static implicit operator string?(HeaderLine2FormatEnum? option) => option?.Value;
+        
+            /// <summary>
+            /// Compares two <see cref="HeaderLine2FormatEnum"/> instances for equality.
+            /// </summary>
+            public static bool operator ==(HeaderLine2FormatEnum? left, HeaderLine2FormatEnum? right) => string.Equals(left?.Value, right?.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Compares two <see cref="HeaderLine2FormatEnum"/> instances for inequality.
+            /// </summary>
+            public static bool operator !=(HeaderLine2FormatEnum? left, HeaderLine2FormatEnum? right) => !string.Equals(left?.Value, right?.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Returns true if the given object is equal to this <see cref="HeaderLine2FormatEnum"/> instance.
+            /// </summary>
+            public override bool Equals(object? obj) => obj is HeaderLine2FormatEnum other && string.Equals(Value, other.Value, StringComparison.OrdinalIgnoreCase);
+
+            /// <summary>
+            /// Returns a hash code for this <see cref="HeaderLine2FormatEnum"/> instance.
+            /// </summary>
+            public override int GetHashCode() => Value?.GetHashCode() ?? 0;
+
+            /// <summary>
+            /// Returns the string value of the <see cref="HeaderLine2FormatEnum"/> instance.
+            /// </summary>
+            public override string ToString() => Value ?? string.Empty;
+        
+            /// <summary>
+            /// Returns a <see cref="HeaderLine2FormatEnum?"/>.
+            /// </summary>
+            /// <param name="value"></param>
+            /// <returns><see cref="HeaderLine2FormatEnum"/> or null.</returns>
+            public static HeaderLine2FormatEnum? FromStringOrDefault(string value)
+            {
+                return value switch {
+                    "normal" => HeaderLine2FormatEnum.Normal,
+                    "emphasis" => HeaderLine2FormatEnum.Emphasis,
+                    _ => null,
+                };
+            }
+    
+            /// <summary>
+            /// Converts the <see cref="HeaderLine2FormatEnum"/> to the json value.
+            /// </summary>
+            /// <param name="value"><see cref="HeaderLine2FormatEnum"/></param>
+            /// <returns>String value of the enum.</returns>
+            public static string? ToJsonValue(HeaderLine2FormatEnum? value)
+            {
+                if (value == null)
+                    return null;
+            
+                if (value == HeaderLine2FormatEnum.Normal)
+                    return "normal";
+                
+                if (value == HeaderLine2FormatEnum.Emphasis)
+                    return "emphasis";
+                
+                return value.Value;
+            }
+            
+            /// <summary>
+            /// JsonConverter for writing HeaderLine2FormatEnum.               
+            /// </summary>
+            public class HeaderLine2FormatEnumJsonConverter : JsonConverter<HeaderLine2FormatEnum>
+            {
+                /// <summary>
+                /// Deserializes a <see cref="HeaderLine2FormatEnum"/> from JSON.
+                /// </summary>
+                public override HeaderLine2FormatEnum? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions jsonOptions)
+                {
+                    string value = reader.GetString();
+                    return value == null ? null : HeaderLine2FormatEnum.FromStringOrDefault(value) ?? new HeaderLine2FormatEnum(value);
+                }
+
+                /// <summary>
+                /// Serializes a <see cref="HeaderLine2FormatEnum"/> to JSON.
+                /// </summary>
+                public override void Write(Utf8JsonWriter writer, HeaderLine2FormatEnum value, JsonSerializerOptions jsonOptions)
+                {
+                    writer.WriteStringValue(HeaderLine2FormatEnum.ToJsonValue(value));
+                }
+            }
+        }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="HeaderLine2Format"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<HeaderLine2FormatEnum?> _HeaderLine2FormatOption { get; private set; }
+
+        /// <summary>
+        /// The text style of the second header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.
+        /// </summary>
+        /// <value>The text style of the second header line on the receipt. Default: **emphasis**.  Possible values: * **normal**: regular text. * **emphasis**: bold text.</value>
+        /* <example>normal</example> */
+        [JsonPropertyName("headerLine2Format")]
+        public HeaderLine2FormatEnum? HeaderLine2Format { get { return this._HeaderLine2FormatOption; } set { this._HeaderLine2FormatOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="HeaderLine1"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -121,7 +397,9 @@ namespace Adyen.Management.Models
             StringBuilder sb = new StringBuilder();
             sb.Append("class ReceiptOptions {\n");
             sb.Append("  HeaderLine1: ").Append(HeaderLine1).Append("\n");
+            sb.Append("  HeaderLine1Format: ").Append(HeaderLine1Format).Append("\n");
             sb.Append("  HeaderLine2: ").Append(HeaderLine2).Append("\n");
+            sb.Append("  HeaderLine2Format: ").Append(HeaderLine2Format).Append("\n");
             sb.Append("  Logo: ").Append(Logo).Append("\n");
             sb.Append("  PromptBeforePrinting: ").Append(PromptBeforePrinting).Append("\n");
             sb.Append("  QrCodeData: ").Append(QrCodeData).Append("\n");
@@ -153,7 +431,9 @@ namespace Adyen.Management.Models
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> headerLine1 = default;
+            Option<ReceiptOptions.HeaderLine1FormatEnum?> headerLine1Format = default;
             Option<string?> headerLine2 = default;
+            Option<ReceiptOptions.HeaderLine2FormatEnum?> headerLine2Format = default;
             Option<string?> logo = default;
             Option<bool?> promptBeforePrinting = default;
             Option<string?> qrCodeData = default;
@@ -176,8 +456,16 @@ namespace Adyen.Management.Models
                         case "headerLine1":
                             headerLine1 = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "headerLine1Format":
+                            string? headerLine1FormatRawValue = utf8JsonReader.GetString();
+                            headerLine1Format = new Option<ReceiptOptions.HeaderLine1FormatEnum?>(ReceiptOptions.HeaderLine1FormatEnum.FromStringOrDefault(headerLine1FormatRawValue) ?? (ReceiptOptions.HeaderLine1FormatEnum)headerLine1FormatRawValue);
+                            break;
                         case "headerLine2":
                             headerLine2 = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "headerLine2Format":
+                            string? headerLine2FormatRawValue = utf8JsonReader.GetString();
+                            headerLine2Format = new Option<ReceiptOptions.HeaderLine2FormatEnum?>(ReceiptOptions.HeaderLine2FormatEnum.FromStringOrDefault(headerLine2FormatRawValue) ?? (ReceiptOptions.HeaderLine2FormatEnum)headerLine2FormatRawValue);
                             break;
                         case "logo":
                             logo = new Option<string?>(utf8JsonReader.GetString()!);
@@ -198,8 +486,12 @@ namespace Adyen.Management.Models
             var receiptOptions = new ReceiptOptions();
             if (headerLine1.IsSet)
                 receiptOptions.HeaderLine1 = headerLine1.Value;
+            if (headerLine1Format.IsSet)
+                receiptOptions.HeaderLine1Format = headerLine1Format.Value;
             if (headerLine2.IsSet)
                 receiptOptions.HeaderLine2 = headerLine2.Value;
+            if (headerLine2Format.IsSet)
+                receiptOptions.HeaderLine2Format = headerLine2Format.Value;
             if (logo.IsSet)
                 receiptOptions.Logo = logo.Value;
             if (promptBeforePrinting.IsSet)
@@ -239,10 +531,24 @@ namespace Adyen.Management.Models
                 if (receiptOptions.HeaderLine1 != null)
                     writer.WriteString("headerLine1", receiptOptions.HeaderLine1);
 
+            if (receiptOptions._HeaderLine1FormatOption.IsSet) {
+                var headerLine1FormatRawValue = ReceiptOptions.HeaderLine1FormatEnum.ToJsonValue(receiptOptions._HeaderLine1FormatOption.Value);
+                if (headerLine1FormatRawValue != null)
+                    writer.WriteString("headerLine1Format", headerLine1FormatRawValue);
+                else
+                    writer.WriteNull("headerLine1Format");
+            }
             if (receiptOptions._HeaderLine2Option.IsSet)
                 if (receiptOptions.HeaderLine2 != null)
                     writer.WriteString("headerLine2", receiptOptions.HeaderLine2);
 
+            if (receiptOptions._HeaderLine2FormatOption.IsSet) {
+                var headerLine2FormatRawValue = ReceiptOptions.HeaderLine2FormatEnum.ToJsonValue(receiptOptions._HeaderLine2FormatOption.Value);
+                if (headerLine2FormatRawValue != null)
+                    writer.WriteString("headerLine2Format", headerLine2FormatRawValue);
+                else
+                    writer.WriteNull("headerLine2Format");
+            }
             if (receiptOptions._LogoOption.IsSet)
                 if (receiptOptions.Logo != null)
                     writer.WriteString("logo", receiptOptions.Logo);
