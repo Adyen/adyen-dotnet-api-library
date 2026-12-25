@@ -100,6 +100,33 @@ namespace Adyen.Test.Webhooks
         }
         
         [TestMethod]
+        public void TestDataToSignNegativeAmountIsCultureInvariant()
+        {
+            var notificationRequestItem = new NotificationRequestItem
+            {
+                PspReference = "pspReference",
+                OriginalReference = "originalReference",
+                MerchantAccountCode = "merchantAccount",
+                MerchantReference = "reference",
+                Amount = new Amount("EUR", -1000),
+                EventCode = "EVENT",
+                Success = true
+            };
+            var originalCulture = System.Globalization.CultureInfo.CurrentCulture;
+            try
+            {
+                // sv-SE formats the negative sign as U+2212 instead of '-'
+                System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("sv-SE");
+                string data = new HmacValidator().GetDataToSign(notificationRequestItem);
+                Assert.AreEqual("pspReference:originalReference:merchantAccount:reference:-1000:EUR:EVENT:true", data);
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentCulture = originalCulture;
+            }
+        }
+
+        [TestMethod]
         public void TestHmacCalculationNotificationRequestWithSpecialChars()
         {
             string hmacKey = "66B61474A0AA3736BA8789EDC6D6CD9EBA0C4F414A554E32A407F849C045C69D";
