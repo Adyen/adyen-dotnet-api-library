@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using Adyen.Core.Utilities;
@@ -104,7 +105,7 @@ namespace Adyen.Util
                 notificationRequestItem.OriginalReference,
                 notificationRequestItem.MerchantAccountCode,
                 notificationRequestItem.MerchantReference,
-                Convert.ToString(amount.Value),
+                Convert.ToString(amount.Value, CultureInfo.InvariantCulture),
                 amount.Currency,
                 notificationRequestItem.EventCode,
                 notificationRequestItem.Success.ToString().ToLower()
