@@ -108,7 +108,7 @@ namespace Adyen.Util
                 Convert.ToString(amount.Value, CultureInfo.InvariantCulture),
                 amount.Currency,
                 notificationRequestItem.EventCode,
-                notificationRequestItem.Success.ToString().ToLower()
+                notificationRequestItem.Success.ToString().ToLowerInvariant()
             };
             return String.Join(":", signedDataList);
         }

@@ -119,6 +119,10 @@ namespace Adyen.Test.Webhooks
                 System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("sv-SE");
                 string data = new HmacValidator().GetDataToSign(notificationRequestItem);
                 Assert.AreEqual("pspReference:originalReference:merchantAccount:reference:-1000:EUR:EVENT:true", data);
+
+                // Signature computed over the string above, with an ASCII minus sign
+                notificationRequestItem.AdditionalData = new Dictionary<string, string> { { "hmacSignature", "2V50rwkfChFEJh8SiDP4LP2PTvH0H7BZDbB8NjWZ6+k=" } };
+                Assert.IsTrue(new HmacValidator().IsValidHmac(notificationRequestItem, "DFB1EB5485895CFA84146406857104ABB4CBCABDC8AAF103A624C8F6A3EAAB00"));
             }
             finally
             {
