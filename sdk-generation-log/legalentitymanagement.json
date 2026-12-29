@@ -1,8 +1,8 @@
 {
   "service": "legalentitymanagement",
   "project": "dotnet",
-  "generatedAt": "2026-12-17T12:23:05Z",
-  "openapiCommitSha": "b67c8184f98d9379a2ba7d9aec180cc56e946249",
-  "automationCommitSha": "9872e44709a9bc04da59f3d6e48b97f33a3fbf97",
-  "libraryCommitSha": "99dae0ab7aef549514790e55e31f358fcc09bae8"
+  "generatedAt": "2026-12-29T09:30:31Z",
+  "openapiCommitSha": "7a5920feaf20fb8a6771689df526a4a610b24979",
+  "automationCommitSha": "fc786dd67f32c2fda04b97ab5f9cbfc154deb135",
+  "libraryCommitSha": "5ca92cb156e9e30e99ffc287407573b1c1f812e5"
 }
