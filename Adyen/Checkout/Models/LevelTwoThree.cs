@@ -133,9 +133,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ShipFromPostalCodeOption { get; private set; }
 
         /// <summary>
-        /// The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
+        /// The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.shipFromPostalCode&#x60;
         /// </summary>
-        /// <value>The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * **additionalData key:** `enhancedSchemeData.shipFromPostalCode`</value>
+        /// <value>The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.shipFromPostalCode`</value>
         [JsonPropertyName("shipFromPostalCode")]
         public string? ShipFromPostalCode { get { return this._ShipFromPostalCodeOption; } set { this._ShipFromPostalCodeOption = new(value); } }
 

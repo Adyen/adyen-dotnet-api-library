@@ -1,8 +1,8 @@
 {
   "service": "checkout",
   "project": "dotnet",
-  "generatedAt": "2026-10-22T14:18:44Z",
-  "openapiCommitSha": "2c1f3ab1e0385815899db9364a95e5aa5cf5568a",
-  "automationCommitSha": "b78db5c1f857f1d7d8d45116ce61f6266043fa60",
-  "libraryCommitSha": "e915b1686f160b915022fb4f9ed9e17fbf944b7a"
+  "generatedAt": "2026-12-29T09:29:55Z",
+  "openapiCommitSha": "7a5920feaf20fb8a6771689df526a4a610b24979",
+  "automationCommitSha": "fc786dd67f32c2fda04b97ab5f9cbfc154deb135",
+  "libraryCommitSha": "5ca92cb156e9e30e99ffc287407573b1c1f812e5"
 }

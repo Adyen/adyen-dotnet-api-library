@@ -183,6 +183,20 @@ namespace Adyen.Checkout.Models
         public string? HolderName { get { return this._HolderNameOption; } set { this._HolderNameOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="NetworkTxReference"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _NetworkTxReferenceOption { get; private set; }
+
+        /// <summary>
+        /// The network transaction reference associated with the stored payment method.
+        /// </summary>
+        /// <value>The network transaction reference associated with the stored payment method.</value>
+        [JsonPropertyName("networkTxReference")]
+        public string? NetworkTxReference { get { return this._NetworkTxReferenceOption; } set { this._NetworkTxReferenceOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Number"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -195,6 +209,20 @@ namespace Adyen.Checkout.Models
         /// <value>The card number. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide).</value>
         [JsonPropertyName("number")]
         public string? Number { get { return this._NumberOption; } set { this._NumberOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="TransactionLinkId"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _TransactionLinkIdOption { get; private set; }
+
+        /// <summary>
+        /// The Mastercard transaction link ID from the original transaction. Send the value exactly as you received it. Must be 22 printable ASCII characters.  This parameter is ignored if:   * The payment method is not Mastercard.   * The value has an invalid format.   * &#x60;networkTxReference&#x60; is missing or invalid.
+        /// </summary>
+        /// <value>The Mastercard transaction link ID from the original transaction. Send the value exactly as you received it. Must be 22 printable ASCII characters.  This parameter is ignored if:   * The payment method is not Mastercard.   * The value has an invalid format.   * `networkTxReference` is missing or invalid.</value>
+        [JsonPropertyName("transactionLinkId")]
+        public string? TransactionLinkId { get { return this._TransactionLinkIdOption; } set { this._TransactionLinkIdOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Type"/> will be populated.
@@ -228,7 +256,9 @@ namespace Adyen.Checkout.Models
             sb.Append("  ExpiryMonth: ").Append(ExpiryMonth).Append("\n");
             sb.Append("  ExpiryYear: ").Append(ExpiryYear).Append("\n");
             sb.Append("  HolderName: ").Append(HolderName).Append("\n");
+            sb.Append("  NetworkTxReference: ").Append(NetworkTxReference).Append("\n");
             sb.Append("  Number: ").Append(Number).Append("\n");
+            sb.Append("  TransactionLinkId: ").Append(TransactionLinkId).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -267,7 +297,9 @@ namespace Adyen.Checkout.Models
             Option<string?> expiryMonth = default;
             Option<string?> expiryYear = default;
             Option<string?> holderName = default;
+            Option<string?> networkTxReference = default;
             Option<string?> number = default;
+            Option<string?> transactionLinkId = default;
             Option<string?> type = default;
 
             while (utf8JsonReader.Read())
@@ -315,8 +347,14 @@ namespace Adyen.Checkout.Models
                         case "holderName":
                             holderName = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "networkTxReference":
+                            networkTxReference = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "number":
                             number = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "transactionLinkId":
+                            transactionLinkId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "type":
                             type = new Option<string?>(utf8JsonReader.GetString()!);
@@ -349,8 +387,12 @@ namespace Adyen.Checkout.Models
                 paymentMethodToStore.ExpiryYear = expiryYear.Value;
             if (holderName.IsSet)
                 paymentMethodToStore.HolderName = holderName.Value;
+            if (networkTxReference.IsSet)
+                paymentMethodToStore.NetworkTxReference = networkTxReference.Value;
             if (number.IsSet)
                 paymentMethodToStore.Number = number.Value;
+            if (transactionLinkId.IsSet)
+                paymentMethodToStore.TransactionLinkId = transactionLinkId.Value;
             if (type.IsSet)
                 paymentMethodToStore.Type = type.Value;
             return paymentMethodToStore;
@@ -422,9 +464,17 @@ namespace Adyen.Checkout.Models
                 if (paymentMethodToStore.HolderName != null)
                     writer.WriteString("holderName", paymentMethodToStore.HolderName);
 
+            if (paymentMethodToStore._NetworkTxReferenceOption.IsSet)
+                if (paymentMethodToStore.NetworkTxReference != null)
+                    writer.WriteString("networkTxReference", paymentMethodToStore.NetworkTxReference);
+
             if (paymentMethodToStore._NumberOption.IsSet)
                 if (paymentMethodToStore.Number != null)
                     writer.WriteString("number", paymentMethodToStore.Number);
+
+            if (paymentMethodToStore._TransactionLinkIdOption.IsSet)
+                if (paymentMethodToStore.TransactionLinkId != null)
+                    writer.WriteString("transactionLinkId", paymentMethodToStore.TransactionLinkId);
 
             if (paymentMethodToStore._TypeOption.IsSet)
                 if (paymentMethodToStore.Type != null)

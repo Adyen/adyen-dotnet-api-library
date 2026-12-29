@@ -47,13 +47,13 @@ namespace Adyen.Checkout.Models
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<Result?> _ResultOption { get; private set; }
+        public Option<TaxVerificationResult?> _ResultOption { get; private set; }
 
         /// <summary>
         /// <see cref="Result"/>.
         /// </summary>
         [JsonPropertyName("result")]
-        public Result? Result { get { return this._ResultOption; } set { this._ResultOption = new(value); } }
+        public TaxVerificationResult? Result { get { return this._ResultOption; } set { this._ResultOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Reason"/> will be populated.
@@ -63,9 +63,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ReasonOption { get; private set; }
 
         /// <summary>
-        /// The human-readable reason for the unsuccessful result.
+        /// The human-readable reason for an **invalid** verification result.
         /// </summary>
-        /// <value>The human-readable reason for the unsuccessful result.</value>
+        /// <value>The human-readable reason for an **invalid** verification result.</value>
         [JsonPropertyName("reason")]
         public string? Reason { get { return this._ReasonOption; } set { this._ReasonOption = new(value); } }
 
@@ -77,9 +77,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ReasonCodeOption { get; private set; }
 
         /// <summary>
-        /// The reason code for the unsuccessful result, when available.
+        /// The code for an **invalid** verification result. Current codes include:  * **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid. * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted for this merchant account. * **invalidTaxIdentificationNumber**: the tax identification number could not be verified as valid. * **verificationUnavailable**: the verification service did not return a response. * **missingVerifiedDetails**: verification did not return the required verified name or date of birth.  Additional codes can be introduced. Handle unrecognized codes using the &#x60;result&#x60; and &#x60;reason&#x60; fields. 
         /// </summary>
-        /// <value>The reason code for the unsuccessful result, when available.</value>
+        /// <value>The code for an **invalid** verification result. Current codes include:  * **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid. * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted for this merchant account. * **invalidTaxIdentificationNumber**: the tax identification number could not be verified as valid. * **verificationUnavailable**: the verification service did not return a response. * **missingVerifiedDetails**: verification did not return the required verified name or date of birth.  Additional codes can be introduced. Handle unrecognized codes using the `result` and `reason` fields. </value>
         [JsonPropertyName("reasonCode")]
         public string? ReasonCode { get { return this._ReasonCodeOption; } set { this._ReasonCodeOption = new(value); } }
 
@@ -91,9 +91,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _TaxVerificationReferenceOption { get; private set; }
 
         /// <summary>
-        /// The unique reference for the verification attempt.
+        /// The unique reference for the verification. Returned only when &#x60;result&#x60; is **valid**.
         /// </summary>
-        /// <value>The unique reference for the verification attempt.</value>
+        /// <value>The unique reference for the verification. Returned only when `result` is **valid**.</value>
         [JsonPropertyName("taxVerificationReference")]
         public string? TaxVerificationReference { get { return this._TaxVerificationReferenceOption; } set { this._TaxVerificationReferenceOption = new(value); } }
 
@@ -118,9 +118,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _VerifiedShopperTaxIdentificationTokenOption { get; private set; }
 
         /// <summary>
-        /// The opaque, encrypted, and signed token representing the successful verification. Required in /payments.
+        /// The encrypted and signed token representing a successful verification. Returned only when &#x60;result&#x60; is **valid**. Submit this value as &#x60;shopperTaxIdentification.verifiedShopperTaxIdentificationToken&#x60; in &#x60;/payments&#x60; with the same &#x60;shopperReference&#x60; used for verification. The token expires 21600 seconds (six hours) after issuance by default. &#x60;/payments&#x60; rejects expired tokens. Call &#x60;/verifyShopperTaxIdentification&#x60; again to obtain a new token.
         /// </summary>
-        /// <value>The opaque, encrypted, and signed token representing the successful verification. Required in /payments.</value>
+        /// <value>The encrypted and signed token representing a successful verification. Returned only when `result` is **valid**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/verifyShopperTaxIdentification` again to obtain a new token.</value>
         [JsonPropertyName("verifiedShopperTaxIdentificationToken")]
         public string? VerifiedShopperTaxIdentificationToken { get { return this._VerifiedShopperTaxIdentificationTokenOption; } set { this._VerifiedShopperTaxIdentificationTokenOption = new(value); } }
 
@@ -167,7 +167,7 @@ namespace Adyen.Checkout.Models
 
             Option<string?> reason = default;
             Option<string?> reasonCode = default;
-            Option<Result?> result = default;
+            Option<TaxVerificationResult?> result = default;
             Option<string?> taxVerificationReference = default;
             Option<VerifiedShopperTaxIdentification?> verifiedShopperTaxIdentification = default;
             Option<string?> verifiedShopperTaxIdentificationToken = default;
@@ -195,7 +195,7 @@ namespace Adyen.Checkout.Models
                             break;
                         case "result":
                             string? resultRawValue = utf8JsonReader.GetString();
-                            result = new Option<Result?>(Result.FromStringOrDefault(resultRawValue) ?? (Result)resultRawValue);
+                            result = new Option<TaxVerificationResult?>(TaxVerificationResult.FromStringOrDefault(resultRawValue) ?? (TaxVerificationResult)resultRawValue);
                             break;
                         case "taxVerificationReference":
                             taxVerificationReference = new Option<string?>(utf8JsonReader.GetString()!);
@@ -265,7 +265,7 @@ namespace Adyen.Checkout.Models
 
             if (verifyShopperTaxIdentificationResponse._ResultOption.IsSet)
             {
-                var resultRawValue = Result.ToJsonValue(verifyShopperTaxIdentificationResponse.Result);
+                var resultRawValue = TaxVerificationResult.ToJsonValue(verifyShopperTaxIdentificationResponse.Result);
                 writer.WriteString("result", resultRawValue);
             }
             if (verifyShopperTaxIdentificationResponse._TaxVerificationReferenceOption.IsSet)

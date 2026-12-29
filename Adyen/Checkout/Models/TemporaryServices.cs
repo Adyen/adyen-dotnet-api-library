@@ -50,9 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _EmployeeNameOption { get; private set; }
 
         /// <summary>
-        /// The name or ID of the person working in a temporary capacity. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
+        /// The name or ID of the person working in a temporary capacity. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.employeeName&#x60;
         /// </summary>
-        /// <value>The name or ID of the person working in a temporary capacity. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.employeeName`</value>
+        /// <value>The name or ID of the person working in a temporary capacity. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.employeeName`</value>
         [JsonPropertyName("employeeName")]
         public string? EmployeeName { get { return this._EmployeeNameOption; } set { this._EmployeeNameOption = new(value); } }
 
@@ -78,9 +78,9 @@ namespace Adyen.Checkout.Models
         public Option<int?> _HourRateOption { get; private set; }
 
         /// <summary>
-        /// The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;enhancedSchemeData.regularHoursRate&#x60;
+        /// The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData key:** &#x60;enhancedSchemeData.regularHoursRate&#x60;
         /// </summary>
-        /// <value>The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `enhancedSchemeData.regularHoursRate`</value>
+        /// <value>The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData key:** `enhancedSchemeData.regularHoursRate`</value>
         [JsonPropertyName("hourRate")]
         public int? HourRate { get { return this._HourRateOption; } set { this._HourRateOption = new(value); } }
 
@@ -92,9 +92,9 @@ namespace Adyen.Checkout.Models
         public Option<int?> _HoursWorkedOption { get; private set; }
 
         /// <summary>
-        /// The number of hours worked during the billing period. * Format: Numeric * **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
+        /// The number of hours worked during the billing period. * Format: Numeric * Min value: 1 * Max value: 99999 * **additionalData key:** &#x60;enhancedSchemeData.regularHoursWorked&#x60;
         /// </summary>
-        /// <value>The number of hours worked during the billing period. * Format: Numeric * **additionalData key:** `enhancedSchemeData.regularHoursWorked`</value>
+        /// <value>The number of hours worked during the billing period. * Format: Numeric * Min value: 1 * Max value: 99999 * **additionalData key:** `enhancedSchemeData.regularHoursWorked`</value>
         [JsonPropertyName("hoursWorked")]
         public int? HoursWorked { get { return this._HoursWorkedOption; } set { this._HoursWorkedOption = new(value); } }
 
@@ -106,9 +106,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _JobDescriptionOption { get; private set; }
 
         /// <summary>
-        /// The job description of the person working in a temporary capacity. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
+        /// The job description of the person working in a temporary capacity. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.jobDescription&#x60;
         /// </summary>
-        /// <value>The job description of the person working in a temporary capacity. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.jobDescription`</value>
+        /// <value>The job description of the person working in a temporary capacity. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.jobDescription`</value>
         [JsonPropertyName("jobDescription")]
         public string? JobDescription { get { return this._JobDescriptionOption; } set { this._JobDescriptionOption = new(value); } }
 
@@ -120,9 +120,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _ServiceRequestorOption { get; private set; }
 
         /// <summary>
-        /// The name of the person requesting the temporary services. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
+        /// The name of the person requesting the temporary services. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;enhancedSchemeData.requestName&#x60;
         /// </summary>
-        /// <value>The name of the person requesting the temporary services. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.requestName`</value>
+        /// <value>The name of the person requesting the temporary services. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.requestName`</value>
         [JsonPropertyName("serviceRequestor")]
         public string? ServiceRequestor { get { return this._ServiceRequestorOption; } set { this._ServiceRequestorOption = new(value); } }
 

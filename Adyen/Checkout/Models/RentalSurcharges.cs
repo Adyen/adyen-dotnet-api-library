@@ -50,9 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _FuelOption { get; private set; }
 
         /// <summary>
-        /// The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;carRental.fuelCharges&#x60;
+        /// The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;carRental.fuelCharges&#x60;
         /// </summary>
-        /// <value>The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `carRental.fuelCharges`</value>
+        /// <value>The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `carRental.fuelCharges`</value>
         [JsonPropertyName("fuel")]
         public long? Fuel { get { return this._FuelOption; } set { this._FuelOption = new(value); } }
 
@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _InsuranceOption { get; private set; }
 
         /// <summary>
-        /// Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
+        /// Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;carRental.insuranceCharges&#x60;
         /// </summary>
-        /// <value>Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `carRental.insuranceCharges`</value>
+        /// <value>Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `carRental.insuranceCharges`</value>
         [JsonPropertyName("insurance")]
         public long? Insurance { get { return this._InsuranceOption; } set { this._InsuranceOption = new(value); } }
 
@@ -78,9 +78,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _OneWayDropOffOption { get; private set; }
 
         /// <summary>
-        /// The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
+        /// The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** &#x60;carRental.oneWayDropOffCharges&#x60;
         /// </summary>
-        /// <value>The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `carRental.oneWayDropOffCharges`</value>
+        /// <value>The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `carRental.oneWayDropOffCharges`</value>
         [JsonPropertyName("oneWayDropOff")]
         public long? OneWayDropOff { get { return this._OneWayDropOffOption; } set { this._OneWayDropOffOption = new(value); } }
 

@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CountryCodeOption { get; private set; }
 
         /// <summary>
-        /// The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters * **additionalData key:** &#x60;carRental.returnCountry&#x60;
+        /// The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:** &#x60;carRental.returnCountry&#x60;
         /// </summary>
-        /// <value>The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters * **additionalData key:** `carRental.returnCountry`</value>
+        /// <value>The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:** `carRental.returnCountry`</value>
         [JsonPropertyName("countryCode")]
         public string? CountryCode { get { return this._CountryCodeOption; } set { this._CountryCodeOption = new(value); } }
 
@@ -106,9 +106,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _StateOrProvinceOption { get; private set; }
 
         /// <summary>
-        /// The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
+        /// The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.returnStateProvince&#x60;
         /// </summary>
-        /// <value>The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.returnStateProvince`</value>
+        /// <value>The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.returnStateProvince`</value>
         [JsonPropertyName("stateOrProvince")]
         public string? StateOrProvince { get { return this._StateOrProvinceOption; } set { this._StateOrProvinceOption = new(value); } }
 

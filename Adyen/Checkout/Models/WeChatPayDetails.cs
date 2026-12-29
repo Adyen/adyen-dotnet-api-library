@@ -195,6 +195,22 @@ namespace Adyen.Checkout.Models
         public string? CheckoutAttemptId { get { return this._CheckoutAttemptIdOption; } set { this._CheckoutAttemptIdOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="RecurringDetailReference"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _RecurringDetailReferenceOption { get; private set; }
+
+        /// <summary>
+        /// This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the token.
+        /// </summary>
+        /// <value>This is the `recurringDetailReference` returned in the response when you created the token.</value>
+        [JsonPropertyName("recurringDetailReference")]
+        /* Deprecated since Adyen Checkout API v49: Use `storedPaymentMethodId` instead. */
+        [Obsolete("Deprecated since Adyen Checkout API v49.")]
+        public string? RecurringDetailReference { get { return this._RecurringDetailReferenceOption; } set { this._RecurringDetailReferenceOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="SdkData"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -209,6 +225,20 @@ namespace Adyen.Checkout.Models
         public string? SdkData { get { return this._SdkDataOption; } set { this._SdkDataOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="StoredPaymentMethodId"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _StoredPaymentMethodIdOption { get; private set; }
+
+        /// <summary>
+        /// This is the &#x60;recurringDetailReference&#x60; returned in the response when you created the token.
+        /// </summary>
+        /// <value>This is the `recurringDetailReference` returned in the response when you created the token.</value>
+        [JsonPropertyName("storedPaymentMethodId")]
+        public string? StoredPaymentMethodId { get { return this._StoredPaymentMethodIdOption; } set { this._StoredPaymentMethodIdOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -217,7 +247,9 @@ namespace Adyen.Checkout.Models
             StringBuilder sb = new StringBuilder();
             sb.Append("class WeChatPayDetails {\n");
             sb.Append("  CheckoutAttemptId: ").Append(CheckoutAttemptId).Append("\n");
+            sb.Append("  RecurringDetailReference: ").Append(RecurringDetailReference).Append("\n");
             sb.Append("  SdkData: ").Append(SdkData).Append("\n");
+            sb.Append("  StoredPaymentMethodId: ").Append(StoredPaymentMethodId).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -247,7 +279,9 @@ namespace Adyen.Checkout.Models
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> checkoutAttemptId = default;
+            Option<string?> recurringDetailReference = default;
             Option<string?> sdkData = default;
+            Option<string?> storedPaymentMethodId = default;
             Option<WeChatPayDetails.TypeEnum?> type = default;
 
             while (utf8JsonReader.Read())
@@ -268,8 +302,14 @@ namespace Adyen.Checkout.Models
                         case "checkoutAttemptId":
                             checkoutAttemptId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "recurringDetailReference":
+                            recurringDetailReference = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "sdkData":
                             sdkData = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "storedPaymentMethodId":
+                            storedPaymentMethodId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "type":
                             string? typeRawValue = utf8JsonReader.GetString();
@@ -285,8 +325,12 @@ namespace Adyen.Checkout.Models
             var weChatPayDetails = new WeChatPayDetails();
             if (checkoutAttemptId.IsSet)
                 weChatPayDetails.CheckoutAttemptId = checkoutAttemptId.Value;
+            if (recurringDetailReference.IsSet)
+                weChatPayDetails.RecurringDetailReference = recurringDetailReference.Value;
             if (sdkData.IsSet)
                 weChatPayDetails.SdkData = sdkData.Value;
+            if (storedPaymentMethodId.IsSet)
+                weChatPayDetails.StoredPaymentMethodId = storedPaymentMethodId.Value;
             if (type.IsSet)
                 weChatPayDetails.Type = type.Value;
             return weChatPayDetails;
@@ -322,9 +366,17 @@ namespace Adyen.Checkout.Models
                 if (weChatPayDetails.CheckoutAttemptId != null)
                     writer.WriteString("checkoutAttemptId", weChatPayDetails.CheckoutAttemptId);
 
+            if (weChatPayDetails._RecurringDetailReferenceOption.IsSet)
+                if (weChatPayDetails.RecurringDetailReference != null)
+                    writer.WriteString("recurringDetailReference", weChatPayDetails.RecurringDetailReference);
+
             if (weChatPayDetails._SdkDataOption.IsSet)
                 if (weChatPayDetails.SdkData != null)
                     writer.WriteString("sdkData", weChatPayDetails.SdkData);
+
+            if (weChatPayDetails._StoredPaymentMethodIdOption.IsSet)
+                if (weChatPayDetails.StoredPaymentMethodId != null)
+                    writer.WriteString("storedPaymentMethodId", weChatPayDetails.StoredPaymentMethodId);
 
             if (weChatPayDetails._TypeOption.IsSet && weChatPayDetails.Type != null) 
             {
