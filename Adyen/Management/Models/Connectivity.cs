@@ -180,6 +180,21 @@ namespace Adyen.Management.Models
         public SimcardStatusEnum? SimcardStatus { get { return this._SimcardStatusOption; } set { this._SimcardStatusOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="Sim2Apn"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _Sim2ApnOption { get; private set; }
+
+        /// <summary>
+        /// The Access Point Name (APN) that the terminal uses to connect to the mobile network through the SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For more information, see [activating a third-party SIM card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).
+        /// </summary>
+        /// <value>The Access Point Name (APN) that the terminal uses to connect to the mobile network through the SIM card in its second SIM slot. Use this setting when configuring a third-party SIM card. For more information, see [activating a third-party SIM card](https://docs.adyen.com/point-of-sale/design-your-integration/network-and-connectivity/cellular-failover#activating-a-third-party-sim-card).</value>
+        /* <example>example.apn</example> */
+        [JsonPropertyName("sim2Apn")]
+        public string? Sim2Apn { get { return this._Sim2ApnOption; } set { this._Sim2ApnOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="TerminalIPAddressURL"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -200,6 +215,7 @@ namespace Adyen.Management.Models
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Connectivity {\n");
+            sb.Append("  Sim2Apn: ").Append(Sim2Apn).Append("\n");
             sb.Append("  SimcardStatus: ").Append(SimcardStatus).Append("\n");
             sb.Append("  TerminalIPAddressURL: ").Append(TerminalIPAddressURL).Append("\n");
             sb.Append("}\n");
@@ -229,6 +245,7 @@ namespace Adyen.Management.Models
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<string?> sim2Apn = default;
             Option<Connectivity.SimcardStatusEnum?> simcardStatus = default;
             Option<EventUrl?> terminalIPAddressURL = default;
 
@@ -247,6 +264,9 @@ namespace Adyen.Management.Models
 
                     switch (jsonPropertyName)
                     {
+                        case "sim2Apn":
+                            sim2Apn = new Option<string?>(utf8JsonReader.GetString());
+                            break;
                         case "simcardStatus":
                             string? simcardStatusRawValue = utf8JsonReader.GetString();
                             simcardStatus = new Option<Connectivity.SimcardStatusEnum?>(Connectivity.SimcardStatusEnum.FromStringOrDefault(simcardStatusRawValue) ?? (Connectivity.SimcardStatusEnum)simcardStatusRawValue);
@@ -262,6 +282,8 @@ namespace Adyen.Management.Models
             
 
             var connectivity = new Connectivity();
+            if (sim2Apn.IsSet)
+                connectivity.Sim2Apn = sim2Apn.Value;
             if (simcardStatus.IsSet)
                 connectivity.SimcardStatus = simcardStatus.Value;
             if (terminalIPAddressURL.IsSet)
@@ -295,6 +317,15 @@ namespace Adyen.Management.Models
         public void WriteProperties(Utf8JsonWriter writer, Connectivity connectivity, JsonSerializerOptions jsonSerializerOptions)
         {
             
+            if (connectivity._Sim2ApnOption.IsSet)
+                if (connectivity._Sim2ApnOption.Value != null)
+                {
+                    if (connectivity.Sim2Apn != null)
+                    writer.WriteString("sim2Apn", connectivity.Sim2Apn);
+                }
+                else
+                    writer.WriteNull("sim2Apn");
+
             if (connectivity._SimcardStatusOption.IsSet && connectivity.SimcardStatus != null) 
             {
                 string? simcardStatusRawValue = Connectivity.SimcardStatusEnum.ToJsonValue(connectivity._SimcardStatusOption.Value!.Value);

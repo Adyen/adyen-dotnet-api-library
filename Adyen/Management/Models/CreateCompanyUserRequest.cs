@@ -63,6 +63,19 @@ namespace Adyen.Management.Models
         public string? Username { get; set; }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="AccountAccess"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<AccountAccess?> _AccountAccessOption { get; private set; }
+
+        /// <summary>
+        /// <see cref="AccountAccess"/>.
+        /// </summary>
+        [JsonPropertyName("accountAccess")]
+        public AccountAccess? AccountAccess { get { return this._AccountAccessOption; } set { this._AccountAccessOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="AccountGroups"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -143,6 +156,7 @@ namespace Adyen.Management.Models
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Username: ").Append(Username).Append("\n");
+            sb.Append("  AccountAccess: ").Append(AccountAccess).Append("\n");
             sb.Append("  AccountGroups: ").Append(AccountGroups).Append("\n");
             sb.Append("  AssociatedMerchantAccounts: ").Append(AssociatedMerchantAccounts).Append("\n");
             sb.Append("  LoginMethod: ").Append(LoginMethod).Append("\n");
@@ -178,6 +192,7 @@ namespace Adyen.Management.Models
             Option<string?> email = default;
             Option<Name?> name = default;
             Option<string?> username = default;
+            Option<AccountAccess?> accountAccess = default;
             Option<List<string>?> accountGroups = default;
             Option<List<string>?> associatedMerchantAccounts = default;
             Option<string?> loginMethod = default;
@@ -208,6 +223,9 @@ namespace Adyen.Management.Models
                         case "username":
                             username = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "accountAccess":
+                            accountAccess = new Option<AccountAccess?>(JsonSerializer.Deserialize<AccountAccess>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "accountGroups":
                             accountGroups = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -237,6 +255,8 @@ namespace Adyen.Management.Models
                 createCompanyUserRequest.Name = name.Value!;
             if (username.IsSet)
                 createCompanyUserRequest.Username = username.Value!;
+            if (accountAccess.IsSet)
+                createCompanyUserRequest.AccountAccess = accountAccess.Value;
             if (accountGroups.IsSet)
                 createCompanyUserRequest.AccountGroups = accountGroups.Value;
             if (associatedMerchantAccounts.IsSet)
@@ -284,6 +304,11 @@ namespace Adyen.Management.Models
             if (createCompanyUserRequest.Username != null)
                 writer.WriteString("username", createCompanyUserRequest.Username);
 
+            if (createCompanyUserRequest._AccountAccessOption.IsSet)
+            {
+                writer.WritePropertyName("accountAccess");
+                JsonSerializer.Serialize(writer, createCompanyUserRequest.AccountAccess, jsonSerializerOptions);
+            }
             if (createCompanyUserRequest._AccountGroupsOption.IsSet)
             {
                 writer.WritePropertyName("accountGroups");

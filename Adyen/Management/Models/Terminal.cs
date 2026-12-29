@@ -43,6 +43,20 @@ namespace Adyen.Management.Models
         partial void OnCreated();
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ApplicationFirmwareVersion"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _ApplicationFirmwareVersionOption { get; private set; }
+
+        /// <summary>
+        /// The application firmware version currently in use on the card reader. Only returned for NYC1 card readers.
+        /// </summary>
+        /// <value>The application firmware version currently in use on the card reader. Only returned for NYC1 card readers.</value>
+        [JsonPropertyName("applicationFirmwareVersion")]
+        public string? ApplicationFirmwareVersion { get { return this._ApplicationFirmwareVersionOption; } set { this._ApplicationFirmwareVersionOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Assignment"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -54,6 +68,20 @@ namespace Adyen.Management.Models
         /// </summary>
         [JsonPropertyName("assignment")]
         public TerminalAssignment? Assignment { get { return this._AssignmentOption; } set { this._AssignmentOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="BluetoothFirmwareVersion"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _BluetoothFirmwareVersionOption { get; private set; }
+
+        /// <summary>
+        /// The Bluetooth firmware version currently in use on the card reader. Only returned for NYC1 card readers.
+        /// </summary>
+        /// <value>The Bluetooth firmware version currently in use on the card reader. Only returned for NYC1 card readers.</value>
+        [JsonPropertyName("bluetoothFirmwareVersion")]
+        public string? BluetoothFirmwareVersion { get { return this._BluetoothFirmwareVersionOption; } set { this._BluetoothFirmwareVersionOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="CloudDeviceApiEndpoint"/> will be populated.
@@ -104,9 +132,9 @@ namespace Adyen.Management.Models
         public Option<string?> _FirmwareVersionOption { get; private set; }
 
         /// <summary>
-        /// The software release currently in use on the terminal.
+        /// The software release currently in use on the terminal. For NYC1 card readers, this is the vendor-reported card reader firmware version instead of an Adyen software release.
         /// </summary>
-        /// <value>The software release currently in use on the terminal.</value>
+        /// <value>The software release currently in use on the terminal. For NYC1 card readers, this is the vendor-reported card reader firmware version instead of an Adyen software release.</value>
         [JsonPropertyName("firmwareVersion")]
         public string? FirmwareVersion { get { return this._FirmwareVersionOption; } set { this._FirmwareVersionOption = new(value); } }
 
@@ -216,7 +244,9 @@ namespace Adyen.Management.Models
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Terminal {\n");
+            sb.Append("  ApplicationFirmwareVersion: ").Append(ApplicationFirmwareVersion).Append("\n");
             sb.Append("  Assignment: ").Append(Assignment).Append("\n");
+            sb.Append("  BluetoothFirmwareVersion: ").Append(BluetoothFirmwareVersion).Append("\n");
             sb.Append("  CloudDeviceApiEndpoint: ").Append(CloudDeviceApiEndpoint).Append("\n");
             sb.Append("  Connectivity: ").Append(Connectivity).Append("\n");
             sb.Append("  CountryCode: ").Append(CountryCode).Append("\n");
@@ -265,7 +295,9 @@ namespace Adyen.Management.Models
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<string?> applicationFirmwareVersion = default;
             Option<TerminalAssignment?> assignment = default;
+            Option<string?> bluetoothFirmwareVersion = default;
             Option<string?> cloudDeviceApiEndpoint = default;
             Option<TerminalConnectivity?> connectivity = default;
             Option<string?> countryCode = default;
@@ -293,8 +325,14 @@ namespace Adyen.Management.Models
 
                     switch (jsonPropertyName)
                     {
+                        case "applicationFirmwareVersion":
+                            applicationFirmwareVersion = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "assignment":
                             assignment = new Option<TerminalAssignment?>(JsonSerializer.Deserialize<TerminalAssignment>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "bluetoothFirmwareVersion":
+                            bluetoothFirmwareVersion = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "cloudDeviceApiEndpoint":
                             cloudDeviceApiEndpoint = new Option<string?>(utf8JsonReader.GetString()!);
@@ -337,8 +375,12 @@ namespace Adyen.Management.Models
             
 
             var terminal = new Terminal();
+            if (applicationFirmwareVersion.IsSet)
+                terminal.ApplicationFirmwareVersion = applicationFirmwareVersion.Value;
             if (assignment.IsSet)
                 terminal.Assignment = assignment.Value;
+            if (bluetoothFirmwareVersion.IsSet)
+                terminal.BluetoothFirmwareVersion = bluetoothFirmwareVersion.Value;
             if (cloudDeviceApiEndpoint.IsSet)
                 terminal.CloudDeviceApiEndpoint = cloudDeviceApiEndpoint.Value;
             if (connectivity.IsSet)
@@ -390,11 +432,19 @@ namespace Adyen.Management.Models
         public void WriteProperties(Utf8JsonWriter writer, Terminal terminal, JsonSerializerOptions jsonSerializerOptions)
         {
             
+            if (terminal._ApplicationFirmwareVersionOption.IsSet)
+                if (terminal.ApplicationFirmwareVersion != null)
+                    writer.WriteString("applicationFirmwareVersion", terminal.ApplicationFirmwareVersion);
+
             if (terminal._AssignmentOption.IsSet)
             {
                 writer.WritePropertyName("assignment");
                 JsonSerializer.Serialize(writer, terminal.Assignment, jsonSerializerOptions);
             }
+            if (terminal._BluetoothFirmwareVersionOption.IsSet)
+                if (terminal.BluetoothFirmwareVersion != null)
+                    writer.WriteString("bluetoothFirmwareVersion", terminal.BluetoothFirmwareVersion);
+
             if (terminal._CloudDeviceApiEndpointOption.IsSet)
                 if (terminal.CloudDeviceApiEndpoint != null)
                     writer.WriteString("cloudDeviceApiEndpoint", terminal.CloudDeviceApiEndpoint);

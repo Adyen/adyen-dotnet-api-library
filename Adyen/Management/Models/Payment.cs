@@ -71,6 +71,62 @@ namespace Adyen.Management.Models
         public List<string>? HideMinorUnitsInCurrencies { get { return this._HideMinorUnitsInCurrenciesOption; } set { this._HideMinorUnitsInCurrenciesOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="ManualKeyEntry"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ManualKeyEntry?> _ManualKeyEntryOption { get; private set; }
+
+        /// <summary>
+        /// Settings for Manual Key Entry (MKE).
+        /// </summary>
+        /// <value>Settings for Manual Key Entry (MKE).</value>
+        [JsonPropertyName("manualKeyEntry")]
+        public ManualKeyEntry? ManualKeyEntry { get { return this._ManualKeyEntryOption; } set { this._ManualKeyEntryOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="PreAuthorization"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<PreAuthorization?> _PreAuthorizationOption { get; private set; }
+
+        /// <summary>
+        /// Settings for smart pre-authorization.
+        /// </summary>
+        /// <value>Settings for smart pre-authorization.</value>
+        [JsonPropertyName("preAuthorization")]
+        public PreAuthorization? PreAuthorization { get { return this._PreAuthorizationOption; } set { this._PreAuthorizationOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="PreferredAlternativePaymentMethod"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _PreferredAlternativePaymentMethodOption { get; private set; }
+
+        /// <summary>
+        /// The alternative payment method (such as a QR code wallet) to show as a button on the terminal&#39;s payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method.
+        /// </summary>
+        /// <value>The alternative payment method (such as a QR code wallet) to show as a button on the terminal's payment screen. This lets customers choose that payment method directly, while they can still select a different one from a list. Specify the [payment method variant](https://docs.adyen.com/development-resources/paymentmethodvariant#management-api) as the value. For example, for TWINT specify **twint_pos**. If no value is set, the payment screen shows a button that lets customers view a list from which they can choose an alternative payment method.</value>
+        [JsonPropertyName("preferredAlternativePaymentMethod")]
+        public string? PreferredAlternativePaymentMethod { get { return this._PreferredAlternativePaymentMethodOption; } set { this._PreferredAlternativePaymentMethodOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="TransactionLimits"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<TransactionLimits?> _TransactionLimitsOption { get; private set; }
+
+        /// <summary>
+        /// Settings for transaction amount limits.
+        /// </summary>
+        /// <value>Settings for transaction amount limits.</value>
+        [JsonPropertyName("transactionLimits")]
+        public TransactionLimits? TransactionLimits { get { return this._TransactionLimitsOption; } set { this._TransactionLimitsOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -80,6 +136,10 @@ namespace Adyen.Management.Models
             sb.Append("class Payment {\n");
             sb.Append("  ContactlessCurrency: ").Append(ContactlessCurrency).Append("\n");
             sb.Append("  HideMinorUnitsInCurrencies: ").Append(HideMinorUnitsInCurrencies).Append("\n");
+            sb.Append("  ManualKeyEntry: ").Append(ManualKeyEntry).Append("\n");
+            sb.Append("  PreAuthorization: ").Append(PreAuthorization).Append("\n");
+            sb.Append("  PreferredAlternativePaymentMethod: ").Append(PreferredAlternativePaymentMethod).Append("\n");
+            sb.Append("  TransactionLimits: ").Append(TransactionLimits).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -109,6 +169,10 @@ namespace Adyen.Management.Models
 
             Option<string?> contactlessCurrency = default;
             Option<List<string>?> hideMinorUnitsInCurrencies = default;
+            Option<ManualKeyEntry?> manualKeyEntry = default;
+            Option<PreAuthorization?> preAuthorization = default;
+            Option<string?> preferredAlternativePaymentMethod = default;
+            Option<TransactionLimits?> transactionLimits = default;
 
             while (utf8JsonReader.Read())
             {
@@ -131,6 +195,18 @@ namespace Adyen.Management.Models
                         case "hideMinorUnitsInCurrencies":
                             hideMinorUnitsInCurrencies = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "manualKeyEntry":
+                            manualKeyEntry = new Option<ManualKeyEntry?>(JsonSerializer.Deserialize<ManualKeyEntry>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "preAuthorization":
+                            preAuthorization = new Option<PreAuthorization?>(JsonSerializer.Deserialize<PreAuthorization>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "preferredAlternativePaymentMethod":
+                            preferredAlternativePaymentMethod = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "transactionLimits":
+                            transactionLimits = new Option<TransactionLimits?>(JsonSerializer.Deserialize<TransactionLimits>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         default:
                             break;
                     }
@@ -143,6 +219,14 @@ namespace Adyen.Management.Models
                 payment.ContactlessCurrency = contactlessCurrency.Value;
             if (hideMinorUnitsInCurrencies.IsSet)
                 payment.HideMinorUnitsInCurrencies = hideMinorUnitsInCurrencies.Value;
+            if (manualKeyEntry.IsSet)
+                payment.ManualKeyEntry = manualKeyEntry.Value;
+            if (preAuthorization.IsSet)
+                payment.PreAuthorization = preAuthorization.Value;
+            if (preferredAlternativePaymentMethod.IsSet)
+                payment.PreferredAlternativePaymentMethod = preferredAlternativePaymentMethod.Value;
+            if (transactionLimits.IsSet)
+                payment.TransactionLimits = transactionLimits.Value;
             return payment;
         }
 
@@ -181,6 +265,34 @@ namespace Adyen.Management.Models
                 writer.WritePropertyName("hideMinorUnitsInCurrencies");
                 JsonSerializer.Serialize(writer, payment.HideMinorUnitsInCurrencies, jsonSerializerOptions);
             }
+            if (payment._ManualKeyEntryOption.IsSet)
+                if (payment._ManualKeyEntryOption.Value != null)
+                {
+                    writer.WritePropertyName("manualKeyEntry");
+                    JsonSerializer.Serialize(writer, payment.ManualKeyEntry, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("manualKeyEntry");
+            if (payment._PreAuthorizationOption.IsSet)
+                if (payment._PreAuthorizationOption.Value != null)
+                {
+                    writer.WritePropertyName("preAuthorization");
+                    JsonSerializer.Serialize(writer, payment.PreAuthorization, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("preAuthorization");
+            if (payment._PreferredAlternativePaymentMethodOption.IsSet)
+                if (payment.PreferredAlternativePaymentMethod != null)
+                    writer.WriteString("preferredAlternativePaymentMethod", payment.PreferredAlternativePaymentMethod);
+
+            if (payment._TransactionLimitsOption.IsSet)
+                if (payment._TransactionLimitsOption.Value != null)
+                {
+                    writer.WritePropertyName("transactionLimits");
+                    JsonSerializer.Serialize(writer, payment.TransactionLimits, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("transactionLimits");
         }
     }
 }

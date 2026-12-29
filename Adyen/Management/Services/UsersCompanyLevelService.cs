@@ -43,7 +43,7 @@ namespace Adyen.Management.Services
         /// Create a new user
         /// </summary>
         /// <remarks>
-        /// Creates the user for the &#x60;companyId&#x60; identified in the path.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
+        /// Creates the user for the &#x60;companyId&#x60; identified in the path.  To set the user&#39;s access, include &#x60;accountAccess&#x60; with all three fields. An empty list assigns nothing of that type. The user needs at least one of these: company access, a merchant account, or an account group. Otherwise, the request returns HTTP **422** and the user is not created. If you already use &#x60;associatedMerchantAccounts&#x60; and &#x60;accountGroups&#x60;, you can keep using them, but do not combine them with &#x60;accountAccess&#x60;.  If you use &#x60;associatedMerchantAccounts&#x60; and &#x60;accountGroups&#x60;, and both are empty or not included, the user gets company access. Otherwise, the user gets access only to the merchant accounts and account groups in the request.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="companyId">The unique identifier of the company account.</param>
@@ -87,7 +87,7 @@ namespace Adyen.Management.Services
         /// Update user details
         /// </summary>
         /// <remarks>
-        /// Updates user details for the &#x60;userId&#x60; and the &#x60;companyId&#x60; identified in the path.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
+        /// Updates user details for the &#x60;userId&#x60; and the &#x60;companyId&#x60; identified in the path.  To change the user&#39;s access, include &#x60;accountAccess&#x60; with all three fields. This replaces all of the user&#39;s company, merchant account, and account group access. An empty list removes all assignments of that type. If the request leaves the user with no access, it returns HTTP **422** and makes no changes. Requests with assignments that are invalid, or that your API credential cannot assign, also fail without changes.  To remove company access: 1. Get the user&#39;s current &#x60;accountAccess&#x60;. 2. Set &#x60;company&#x60; to **false**. 3. Send the complete object, including the merchant accounts and account groups that the user still needs.  If two requests update the same user at the same time, the last one applies. &#x60;accountAccess&#x60; does not change the user&#39;s roles.  If you already use &#x60;associatedMerchantAccounts&#x60; and &#x60;accountGroups&#x60;, you can keep using them, but do not combine them with &#x60;accountAccess&#x60;. If you leave out either list, those assignments do not change. An empty &#x60;associatedMerchantAccounts&#x60; list removes the merchant accounts assigned directly, but an empty &#x60;accountGroups&#x60; list keeps the user&#39;s account groups.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="companyId">The unique identifier of the company account.</param>
@@ -229,7 +229,7 @@ namespace Adyen.Management.Services
     /// <summary>
     /// The <see cref="IUpdateUserDetailsApiResponse"/>, wraps <see cref="Adyen.Management.Models.CompanyUser"/>.
     /// </summary>
-    public interface IUpdateUserDetailsApiResponse : Adyen.Core.Client.IApiResponse, IOk<Adyen.Management.Models.CompanyUser?>, IBadRequest<Adyen.Management.Models.RestServiceError?>, IUnauthorized<Adyen.Management.Models.RestServiceError?>, IForbidden<Adyen.Management.Models.RestServiceError?>, IUnprocessableContent<Adyen.Management.Models.RestServiceError?>, IInternalServerError<Adyen.Management.Models.RestServiceError?>
+    public interface IUpdateUserDetailsApiResponse : Adyen.Core.Client.IApiResponse, IOk<Adyen.Management.Models.CompanyUser?>, IBadRequest<Adyen.Management.Models.RestServiceError?>, IUnauthorized<Adyen.Management.Models.RestServiceError?>, IForbidden<Adyen.Management.Models.RestServiceError?>, IConflict<Adyen.Management.Models.RestServiceError?>, IUnprocessableContent<Adyen.Management.Models.RestServiceError?>, IInternalServerError<Adyen.Management.Models.RestServiceError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok.
@@ -254,6 +254,12 @@ namespace Adyen.Management.Services
         /// </summary>
         /// <returns></returns>
         bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict.
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
 
         /// <summary>
         /// Returns true if the response is 422 UnprocessableContent.
@@ -415,7 +421,7 @@ namespace Adyen.Management.Services
         }
         
         /// <summary>
-        /// Create a new user Creates the user for the &#x60;companyId&#x60; identified in the path.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
+        /// Create a new user Creates the user for the &#x60;companyId&#x60; identified in the path.  To set the user&#39;s access, include &#x60;accountAccess&#x60; with all three fields. An empty list assigns nothing of that type. The user needs at least one of these: company access, a merchant account, or an account group. Otherwise, the request returns HTTP **422** and the user is not created. If you already use &#x60;associatedMerchantAccounts&#x60; and &#x60;accountGroups&#x60;, you can keep using them, but do not combine them with &#x60;accountAccess&#x60;.  If you use &#x60;associatedMerchantAccounts&#x60; and &#x60;accountGroups&#x60;, and both are empty or not included, the user gets company access. Otherwise, the user gets access only to the merchant accounts and account groups in the request.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="companyId">The unique identifier of the company account.</param>
@@ -1536,7 +1542,7 @@ namespace Adyen.Management.Services
         }
         
         /// <summary>
-        /// Update user details Updates user details for the &#x60;userId&#x60; and the &#x60;companyId&#x60; identified in the path.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
+        /// Update user details Updates user details for the &#x60;userId&#x60; and the &#x60;companyId&#x60; identified in the path.  To change the user&#39;s access, include &#x60;accountAccess&#x60; with all three fields. This replaces all of the user&#39;s company, merchant account, and account group access. An empty list removes all assignments of that type. If the request leaves the user with no access, it returns HTTP **422** and makes no changes. Requests with assignments that are invalid, or that your API credential cannot assign, also fail without changes.  To remove company access: 1. Get the user&#39;s current &#x60;accountAccess&#x60;. 2. Set &#x60;company&#x60; to **false**. 3. Send the complete object, including the merchant accounts and account groups that the user still needs.  If two requests update the same user at the same time, the last one applies. &#x60;accountAccess&#x60; does not change the user&#39;s roles.  If you already use &#x60;associatedMerchantAccounts&#x60; and &#x60;accountGroups&#x60;, you can keep using them, but do not combine them with &#x60;accountAccess&#x60;. If you leave out either list, those assignments do not change. An empty &#x60;associatedMerchantAccounts&#x60; list removes the merchant accounts assigned directly, but an empty &#x60;accountGroups&#x60; list keeps the user&#39;s account groups.  To make this request, your API credential must have the following [role](https://docs.adyen.com/development-resources/api-credentials#api-permissions): * Management API—Users read and write 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call.</exception>
         /// <param name="companyId">The unique identifier of the company account.</param>
@@ -1824,6 +1830,44 @@ namespace Adyen.Management.Services
                 catch (Exception exception)
                 {
                     OnDeserializationError(exception, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict.
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict.
+            /// </summary>
+            /// <returns></returns>
+            public Adyen.Management.Models.RestServiceError? Conflict()
+            {
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<Adyen.Management.Models.RestServiceError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null.
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryDeserializeConflictResponse([NotNullWhen(true)]out Adyen.Management.Models.RestServiceError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } 
+                catch (Exception exception)
+                {
+                    OnDeserializationError(exception, (HttpStatusCode)409);
                 }
 
                 return result != null;
