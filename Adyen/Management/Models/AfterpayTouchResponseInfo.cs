@@ -50,9 +50,9 @@ namespace Adyen.Management.Models
         public Option<string?> _SupportEmailOption { get; private set; }
 
         /// <summary>
-        /// Support Email
+        /// Your customer support email address, used by Afterpay as your support contact. Use a real support email address that you monitor. Do not use a placeholder, no-reply, internal, or personal email address.
         /// </summary>
-        /// <value>Support Email</value>
+        /// <value>Your customer support email address, used by Afterpay as your support contact. Use a real support email address that you monitor. Do not use a placeholder, no-reply, internal, or personal email address.</value>
         [JsonPropertyName("supportEmail")]
         public string? SupportEmail { get { return this._SupportEmailOption; } set { this._SupportEmailOption = new(value); } }
 

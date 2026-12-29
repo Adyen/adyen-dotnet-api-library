@@ -43,9 +43,9 @@ namespace Adyen.Management.Models
         partial void OnCreated();
 
         /// <summary>
-        /// The region of operation. For example, **NA**, **EU**, **CH**, **AU**.
+        /// The region of operation.  Possible values: *  **NA**: North America. *  **EU**: Europe. *  **CH**: Switzerland. *  **AU**: Australia. *  **US**: United States. *  **CA**: Canada.  
         /// </summary>
-        /// <value>The region of operation. For example, **NA**, **EU**, **CH**, **AU**.</value>
+        /// <value>The region of operation.  Possible values: *  **NA**: North America. *  **EU**: Europe. *  **CH**: Switzerland. *  **AU**: Australia. *  **US**: United States. *  **CA**: Canada.  </value>
         [JsonConverter(typeof(RegionEnumJsonConverter))]
         public class RegionEnum : IEnum
         {
@@ -73,6 +73,16 @@ namespace Adyen.Management.Models
             /// RegionEnum.AU - AU
             /// </summary>
             public static readonly RegionEnum AU = new("AU");
+
+            /// <summary>
+            /// RegionEnum.US - US
+            /// </summary>
+            public static readonly RegionEnum US = new("US");
+
+            /// <summary>
+            /// RegionEnum.CA - CA
+            /// </summary>
+            public static readonly RegionEnum CA = new("CA");
         
             private RegionEnum(string? value)
             {
@@ -130,6 +140,8 @@ namespace Adyen.Management.Models
                     "EU" => RegionEnum.EU,
                     "CH" => RegionEnum.CH,
                     "AU" => RegionEnum.AU,
+                    "US" => RegionEnum.US,
+                    "CA" => RegionEnum.CA,
                     _ => null,
                 };
             }
@@ -155,6 +167,12 @@ namespace Adyen.Management.Models
                 
                 if (value == RegionEnum.AU)
                     return "AU";
+                
+                if (value == RegionEnum.US)
+                    return "US";
+                
+                if (value == RegionEnum.CA)
+                    return "CA";
                 
                 return value.Value;
             }
@@ -184,9 +202,9 @@ namespace Adyen.Management.Models
         }
 
         /// <summary>
-        /// The region of operation. For example, **NA**, **EU**, **CH**, **AU**.
+        /// The region of operation.  Possible values: *  **NA**: North America. *  **EU**: Europe. *  **CH**: Switzerland. *  **AU**: Australia. *  **US**: United States. *  **CA**: Canada.  
         /// </summary>
-        /// <value>The region of operation. For example, **NA**, **EU**, **CH**, **AU**.</value>
+        /// <value>The region of operation.  Possible values: *  **NA**: North America. *  **EU**: Europe. *  **CH**: Switzerland. *  **AU**: Australia. *  **US**: United States. *  **CA**: Canada.  </value>
         [JsonPropertyName("region")]
         public RegionEnum Region { get; set; }
 

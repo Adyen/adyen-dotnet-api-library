@@ -43,6 +43,20 @@ namespace Adyen.Management.Models
         partial void OnCreated();
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="Accessibility"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Accessibility?> _AccessibilityOption { get; private set; }
+
+        /// <summary>
+        /// Accessibility settings for the terminal.
+        /// </summary>
+        /// <value>Accessibility settings for the terminal.</value>
+        [JsonPropertyName("accessibility")]
+        public Accessibility? Accessibility { get { return this._AccessibilityOption; } set { this._AccessibilityOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="DisplayMaximumBackLight"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -55,6 +69,20 @@ namespace Adyen.Management.Models
         /// <value>The brightness of the display when the terminal is being used, expressed as a percentage.</value>
         [JsonPropertyName("displayMaximumBackLight")]
         public int? DisplayMaximumBackLight { get { return this._DisplayMaximumBackLightOption; } set { this._DisplayMaximumBackLightOption = new(value); } }
+
+        /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="MaintenanceInterval"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> _MaintenanceIntervalOption { get; private set; }
+
+        /// <summary>
+        /// The time, in minutes, between maintenance calls, when the terminal checks the Adyen platform for pending configuration changes or releases. By default, the maintenance interval is 180 minutes. Minimum value: 15, maximum value: 720.
+        /// </summary>
+        /// <value>The time, in minutes, between maintenance calls, when the terminal checks the Adyen platform for pending configuration changes or releases. By default, the maintenance interval is 180 minutes. Minimum value: 15, maximum value: 720.</value>
+        [JsonPropertyName("maintenanceInterval")]
+        public int? MaintenanceInterval { get { return this._MaintenanceIntervalOption; } set { this._MaintenanceIntervalOption = new(value); } }
 
         /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="ResetTotalsHour"/> will be populated.
@@ -85,6 +113,20 @@ namespace Adyen.Management.Models
         public int? RestartHour { get { return this._RestartHourOption; } set { this._RestartHourOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="Volume"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Volume?> _VolumeOption { get; private set; }
+
+        /// <summary>
+        /// Settings for the volume of terminal sounds.
+        /// </summary>
+        /// <value>Settings for the volume of terminal sounds.</value>
+        [JsonPropertyName("volume")]
+        public Volume? Volume { get { return this._VolumeOption; } set { this._VolumeOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,9 +134,12 @@ namespace Adyen.Management.Models
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Hardware {\n");
+            sb.Append("  Accessibility: ").Append(Accessibility).Append("\n");
             sb.Append("  DisplayMaximumBackLight: ").Append(DisplayMaximumBackLight).Append("\n");
+            sb.Append("  MaintenanceInterval: ").Append(MaintenanceInterval).Append("\n");
             sb.Append("  ResetTotalsHour: ").Append(ResetTotalsHour).Append("\n");
             sb.Append("  RestartHour: ").Append(RestartHour).Append("\n");
+            sb.Append("  Volume: ").Append(Volume).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -122,9 +167,12 @@ namespace Adyen.Management.Models
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<Accessibility?> accessibility = default;
             Option<int?> displayMaximumBackLight = default;
+            Option<int?> maintenanceInterval = default;
             Option<int?> resetTotalsHour = default;
             Option<int?> restartHour = default;
+            Option<Volume?> volume = default;
 
             while (utf8JsonReader.Read())
             {
@@ -141,14 +189,23 @@ namespace Adyen.Management.Models
 
                     switch (jsonPropertyName)
                     {
+                        case "accessibility":
+                            accessibility = new Option<Accessibility?>(JsonSerializer.Deserialize<Accessibility>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         case "displayMaximumBackLight":
                             displayMaximumBackLight = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "maintenanceInterval":
+                            maintenanceInterval = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "resetTotalsHour":
                             resetTotalsHour = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "restartHour":
                             restartHour = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "volume":
+                            volume = new Option<Volume?>(JsonSerializer.Deserialize<Volume>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             break;
@@ -158,12 +215,18 @@ namespace Adyen.Management.Models
             
 
             var hardware = new Hardware();
+            if (accessibility.IsSet)
+                hardware.Accessibility = accessibility.Value;
             if (displayMaximumBackLight.IsSet)
                 hardware.DisplayMaximumBackLight = displayMaximumBackLight.Value;
+            if (maintenanceInterval.IsSet)
+                hardware.MaintenanceInterval = maintenanceInterval.Value;
             if (resetTotalsHour.IsSet)
                 hardware.ResetTotalsHour = resetTotalsHour.Value;
             if (restartHour.IsSet)
                 hardware.RestartHour = restartHour.Value;
+            if (volume.IsSet)
+                hardware.Volume = volume.Value;
             return hardware;
         }
 
@@ -193,9 +256,21 @@ namespace Adyen.Management.Models
         public void WriteProperties(Utf8JsonWriter writer, Hardware hardware, JsonSerializerOptions jsonSerializerOptions)
         {
             
+            if (hardware._AccessibilityOption.IsSet)
+                if (hardware._AccessibilityOption.Value != null)
+                {
+                    writer.WritePropertyName("accessibility");
+                    JsonSerializer.Serialize(writer, hardware.Accessibility, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("accessibility");
             if (hardware._DisplayMaximumBackLightOption.IsSet)
                 if (hardware._DisplayMaximumBackLightOption.Value != null)
                     writer.WriteNumber("displayMaximumBackLight", hardware._DisplayMaximumBackLightOption.Value!.Value);
+
+            if (hardware._MaintenanceIntervalOption.IsSet)
+                if (hardware._MaintenanceIntervalOption.Value != null)
+                    writer.WriteNumber("maintenanceInterval", hardware._MaintenanceIntervalOption.Value!.Value);
 
             if (hardware._ResetTotalsHourOption.IsSet)
                 if (hardware._ResetTotalsHourOption.Value != null)
@@ -204,6 +279,15 @@ namespace Adyen.Management.Models
             if (hardware._RestartHourOption.IsSet)
                 if (hardware._RestartHourOption.Value != null)
                     writer.WriteNumber("restartHour", hardware._RestartHourOption.Value!.Value);
+
+            if (hardware._VolumeOption.IsSet)
+                if (hardware._VolumeOption.Value != null)
+                {
+                    writer.WritePropertyName("volume");
+                    JsonSerializer.Serialize(writer, hardware.Volume, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("volume");
         }
     }
 }
