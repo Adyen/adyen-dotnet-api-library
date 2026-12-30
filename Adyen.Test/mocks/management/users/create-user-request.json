@@ -1,0 +1,15 @@
+{
+  "email": "user@example.com",
+  "name": {
+    "firstName": "Test",
+    "lastName": "User"
+  },
+  "username": "testUser",
+  "accountAccess": {
+    "accountGroups": [],
+    "company": false,
+    "merchantAccounts": [
+      "merchant-1"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "itemsTotal": 1,
+  "pagesTotal": 1,
+  "data": [
+    {
+      "id": "V400m-123456789",
+      "applicationFirmwareVersion": "1.2.3",
+      "bluetoothFirmwareVersion": "4.5.6"
+    }
+  ]
+}

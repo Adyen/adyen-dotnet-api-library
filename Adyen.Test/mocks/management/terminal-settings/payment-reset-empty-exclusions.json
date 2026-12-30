@@ -1,0 +1,8 @@
+{
+  "payment": {
+    "preAuthorization": {
+      "enabled": true,
+      "excludedFundingSources": []
+    }
+  }
+}

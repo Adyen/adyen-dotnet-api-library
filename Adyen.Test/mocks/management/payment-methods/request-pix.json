@@ -1,0 +1,7 @@
+{
+  "type": "pix",
+  "pix": {
+    "allowPayByBank": false,
+    "allowRecurring": true
+  }
+}

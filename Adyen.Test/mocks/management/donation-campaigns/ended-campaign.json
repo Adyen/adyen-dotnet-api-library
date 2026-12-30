@@ -1,0 +1,10 @@
+{
+  "id": "campaign/1",
+  "name": "Test campaign",
+  "status": "ended",
+  "activatedAt": "2026-06-18T10:28:59.820Z",
+  "endedAt": "2026-06-19T11:30:00.000Z",
+  "nonprofitCause": {
+    "causeId": "cause/1"
+  }
+}

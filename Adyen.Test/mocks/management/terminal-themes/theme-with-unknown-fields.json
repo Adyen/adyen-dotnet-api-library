@@ -1,0 +1,14 @@
+{
+  "id": "theme/1",
+  "mode": "dark",
+  "name": "Night theme",
+  "notAnApiField": true,
+  "assets": [
+    {
+      "model": "AMS1",
+      "type": "homeScreen",
+      "url": "https://example.com/theme.png",
+      "notAnApiField": 1
+    }
+  ]
+}

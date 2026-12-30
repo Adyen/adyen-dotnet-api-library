@@ -1,0 +1,7 @@
+{
+  "payment": {
+    "manualKeyEntry": {},
+    "preAuthorization": {},
+    "transactionLimits": {}
+  }
+}

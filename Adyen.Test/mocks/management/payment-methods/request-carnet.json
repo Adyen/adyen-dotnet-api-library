@@ -1,0 +1,10 @@
+{
+  "type": "carnet",
+  "carnet": {
+    "addMccAcronym": false,
+    "transactionDescription": {
+      "doingBusinessAsName": "Test store",
+      "type": "dynamic"
+    }
+  }
+}

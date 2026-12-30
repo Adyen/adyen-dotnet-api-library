@@ -1,0 +1,42 @@
+{
+  "address": {
+    "country": "JP"
+  },
+  "description": "Tokyo store",
+  "phoneNumber": "+81312345678",
+  "shopperStatement": "TOKYO STORE",
+  "localizedInformation": {
+    "localStoreName": [
+      {
+        "script": "ja-Kana",
+        "value": "ﾄｳｷｮｳ"
+      },
+      {
+        "script": "ja-Hani",
+        "value": "東京"
+      }
+    ],
+    "localizedAddress": [
+      {
+        "script": "ja-Kana",
+        "fields": {
+          "building": "",
+          "city": "ﾄｳｷｮｳ",
+          "district": "ﾁﾖﾀﾞ",
+          "line1": "1-1",
+          "postalCode": "1000001",
+          "prefecture": "ﾄｳｷｮｳ"
+        }
+      },
+      {
+        "script": "ja-Hani",
+        "fields": {
+          "city": "東京",
+          "line1": "1-1",
+          "prefecture": "東京"
+        }
+      }
+    ],
+    "localShopperStatement": []
+  }
+}

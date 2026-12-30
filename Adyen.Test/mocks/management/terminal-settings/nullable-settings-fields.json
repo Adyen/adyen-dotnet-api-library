@@ -1,0 +1,19 @@
+{
+  "hardware": {
+    "accessibility": null,
+    "volume": null
+  },
+  "connectivity": {
+    "sim2Apn": null
+  },
+  "passcodes": {
+    "screenLockEnabled": null
+  },
+  "receiptOptions": {
+    "headerLine1Format": null,
+    "headerLine2Format": null
+  },
+  "standalone": {
+    "showMerchantReference": null
+  }
+}
