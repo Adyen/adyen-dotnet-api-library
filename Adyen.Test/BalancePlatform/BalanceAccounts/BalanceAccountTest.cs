@@ -92,6 +92,54 @@ namespace Adyen.Test.BalancePlatform.BalanceAccounts
         }
         
         [TestMethod]
+        public void Given_UpdateSweepConfigurationV2_When_TypeIsNotSet_Then_TypeIsNotSerialized()
+        {
+            // Arrange
+            var update = new UpdateSweepConfigurationV2
+            {
+                Status = UpdateSweepConfigurationV2.StatusEnum.Inactive
+            };
+
+            // Act
+            string json = JsonSerializer.Serialize(update, _jsonSerializerOptionsProvider.Options);
+
+            // Assert
+            Assert.AreEqual("{\"status\":\"inactive\"}", json);
+        }
+
+        [TestMethod]
+        [DataRow("push")]
+        [DataRow("pull")]
+        public void Given_UpdateSweepConfigurationV2_When_TypeIsSet_Then_TypeIsSerialized(string type)
+        {
+            // Arrange
+            var update = new UpdateSweepConfigurationV2
+            {
+                Type = UpdateSweepConfigurationV2.TypeEnum.FromStringOrDefault(type)
+            };
+
+            // Act
+            string json = JsonSerializer.Serialize(update, _jsonSerializerOptionsProvider.Options);
+
+            // Assert
+            Assert.AreEqual($"{{\"type\":\"{type}\"}}", json);
+        }
+
+        [TestMethod]
+        public void Given_CreateSweepConfigurationV2_When_TypeIsNotSet_Then_DefaultTypeIsSerialized()
+        {
+            // Arrange
+            var create = new CreateSweepConfigurationV2();
+
+            // Act
+            string json = JsonSerializer.Serialize(create, _jsonSerializerOptionsProvider.Options);
+
+            // Assert
+            using JsonDocument document = JsonDocument.Parse(json);
+            Assert.AreEqual("push", document.RootElement.GetProperty("type").GetString());
+        }
+
+        [TestMethod]
         public async Task Given_Deserialize_When_PaginatedPaymentInstrumentsResponse_Returns_Correct_Object()
         {
             // Arrange
