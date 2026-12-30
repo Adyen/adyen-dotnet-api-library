@@ -1,0 +1,8 @@
+{
+  "type": "klarna",
+  "klarna": {
+    "disputeEmail": "disputes@example.test",
+    "region": "{{region}}",
+    "supportEmail": "support@example.test"
+  }
+}

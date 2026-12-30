@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "payment/1",
+      "type": "ancv"
+    }
+  ],
+  "itemsTotal": 11,
+  "pagesTotal": 2,
+  "typesWithErrors": [
+    "ancv",
+    "boncard",
+    "cashapp",
+    "directdebit_AU",
+    "ebt",
+    "paybybank_plaid_ca",
+    "pix",
+    "wero"
+  ]
+}

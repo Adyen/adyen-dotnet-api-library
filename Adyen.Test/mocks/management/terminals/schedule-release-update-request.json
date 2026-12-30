@@ -1,0 +1,9 @@
+{
+  "actionDetails": {
+    "type": "ReleaseUpdate",
+    "updateAtFirstMaintenanceCall": false
+  },
+  "terminalIds": [
+    "terminalId"
+  ]
+}

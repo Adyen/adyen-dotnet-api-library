@@ -1,0 +1,20 @@
+{
+  "email": "user@example.com",
+  "id": "user-1",
+  "name": {
+    "firstName": "Test",
+    "lastName": "User"
+  },
+  "roles": [
+    "Management API - Users read and write"
+  ],
+  "timeZoneCode": "Europe/Amsterdam",
+  "username": "testUser",
+  "accountAccess": {
+    "accountGroups": [],
+    "company": false,
+    "merchantAccounts": [
+      "merchant-1"
+    ]
+  }
+}

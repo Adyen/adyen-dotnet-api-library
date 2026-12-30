@@ -1,0 +1,35 @@
+{
+  "itemsTotal": 1,
+  "pagesTotal": 1,
+  "nonprofits": [
+    {
+      "id": "nonprofit/1",
+      "name": "Test nonprofit",
+      "description": "Test nonprofit description",
+      "causes": [
+        {
+          "id": "cause/1",
+          "name": "Clean water",
+          "description": "Test cause",
+          "bannerUrl": "https://example.test/banner.png",
+          "locales": [
+            "en-US",
+            "nl-NL"
+          ]
+        }
+      ],
+      "goals": [
+        "unsdg_6"
+      ],
+      "locales": [
+        "en-US"
+      ],
+      "regions": [
+        "NL"
+      ],
+      "logoUrl": "https://example.test/logo.png",
+      "termsAndConditionsUrl": "https://example.test/terms",
+      "website": "https://example.test"
+    }
+  ]
+}

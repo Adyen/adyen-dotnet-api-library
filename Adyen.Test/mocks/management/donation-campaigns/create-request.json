@@ -1,0 +1,41 @@
+{
+  "accountHolderIds": [
+    "holder/1"
+  ],
+  "name": "Test campaign",
+  "nonprofitCauseId": "cause/1",
+  "inPerson": {
+    "defaultAmount": {
+      "amounts": [
+        100,
+        200
+      ],
+      "currencyCode": "EUR"
+    },
+    "displayTextField": "causeName",
+    "donationFlow": "twoStep",
+    "donationType": "fixedAmounts",
+    "merchantAccounts": [
+      "merchant-1"
+    ],
+    "presentCardTimeoutMs": 5000,
+    "promptTimeoutMs": 15000,
+    "storeIds": [
+      "store/1"
+    ]
+  },
+  "online": {
+    "defaultAmount": {
+      "amounts": [
+        50,
+        100
+      ],
+      "currencyCode": "EUR"
+    },
+    "donationType": "fixedAmountsRoundup",
+    "merchantAccounts": [
+      "merchant-1"
+    ],
+    "storeIds": []
+  }
+}

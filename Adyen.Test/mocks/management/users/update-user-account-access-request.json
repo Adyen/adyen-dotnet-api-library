@@ -1,0 +1,9 @@
+{
+  "accountAccess": {
+    "accountGroups": [],
+    "company": false,
+    "merchantAccounts": [
+      "merchant-1"
+    ]
+  }
+}

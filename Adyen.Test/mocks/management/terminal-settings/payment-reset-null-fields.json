@@ -1,0 +1,15 @@
+{
+  "payment": {
+    "manualKeyEntry": {
+      "maxAmount": null
+    },
+    "preAuthorization": {
+      "enabled": null,
+      "excludedFundingSources": null
+    },
+    "transactionLimits": {
+      "minAmount": null,
+      "maxAmount": null
+    }
+  }
+}

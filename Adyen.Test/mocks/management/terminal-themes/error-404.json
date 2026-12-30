@@ -1,0 +1,6 @@
+{
+  "status": 404,
+  "title": "Not found",
+  "detail": "Theme not found.",
+  "errorCode": "TEST_ERROR"
+}
