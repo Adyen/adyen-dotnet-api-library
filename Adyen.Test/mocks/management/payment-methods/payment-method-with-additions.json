@@ -1,0 +1,32 @@
+{
+  "id": "payment/1",
+  "type": "ancv",
+  "ancv": {
+    "shopId": "shop-1"
+  },
+  "boncard": {
+    "terminalId": "terminal-1"
+  },
+  "ebt": {
+    "fnaNumber": "1234567"
+  },
+  "pix": {
+    "allowPayByBank": false,
+    "allowRecurring": true
+  },
+  "paybybank_plaid_ca": {
+    "transactionDescription": {
+      "doingBusinessAsName": "Test store",
+      "type": "dynamic"
+    }
+  },
+  "associatedPaymentMethods": [
+    {
+      "enabled": false,
+      "id": "associated-1",
+      "type": "wero"
+    }
+  ],
+  "merchantCategoryCode": "5942",
+  "mid": ""
+}

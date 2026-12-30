@@ -1,0 +1,8 @@
+{
+  "id": "payment-1",
+  "valuelink": {
+    "alternateMerchantNumber": "alternate-1",
+    "authorisationMid": "value-mid",
+    "pinSupport": "{{pin}}"
+  }
+}

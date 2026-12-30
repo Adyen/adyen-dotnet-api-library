@@ -1,0 +1,23 @@
+{
+  "description": "Commercial cards",
+  "splitConfigurationId": "split/1",
+  "rules": [
+    {
+      "cardUsageType": "commercial",
+      "currency": "EUR",
+      "fundingSource": "credit",
+      "paymentMethod": "visa",
+      "shopperInteraction": "POS",
+      "ruleId": "rule/1",
+      "splitLogic": {
+        "splitLogicId": "logic/1",
+        "commission": {
+          "fixedAmount": 0
+        },
+        "dcc": {
+          "accountHolderPercentage": 0
+        }
+      }
+    }
+  ]
+}

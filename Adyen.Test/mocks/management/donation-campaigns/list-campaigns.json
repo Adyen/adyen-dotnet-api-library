@@ -1,0 +1,25 @@
+{
+  "itemsTotal": 11,
+  "pagesTotal": 2,
+  "_links": {
+    "first": {
+      "href": "https://management-test.adyen.com/v3/campaigns?pageNumber=1"
+    },
+    "last": {
+      "href": "https://management-test.adyen.com/v3/campaigns?pageNumber=2"
+    },
+    "self": {
+      "href": "https://management-test.adyen.com/v3/campaigns?pageNumber={{page}}"
+    }
+  },
+  "campaigns": [
+    {
+      "id": "campaign/1",
+      "name": "Test campaign",
+      "status": "{{status}}",
+      "nonprofitCause": {
+        "causeId": "cause/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "paybybank_plaid_ca": {
+    "transactionDescription": {
+      "doingBusinessAsName": "Updated store",
+      "type": "dynamic"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "accountHolderIds": [
+    "holder/1"
+  ],
+  "id": "campaign/1",
+  "name": "Test campaign",
+  "status": "active",
+  "activatedAt": "2026-06-18T10:28:59.8200000+00:00",
+  "nonprofitCause": {
+    "bannerUrl": "https://example.test/banner.png",
+    "causeId": "cause/1",
+    "description": "Test cause",
+    "globalWebsiteUrl": "https://example.test",
+    "goals": [
+      "unsdg_6"
+    ],
+    "logoUrl": "https://example.test/logo.png",
+    "nonprofitName": "Test nonprofit",
+    "termsAndConditionsUrl": "https://example.test/terms"
+  },
+  "inPerson": {
+    "amounts": [
+      {
+        "amounts": [
+          100,
+          200
+        ],
+        "currencyCode": "EUR"
+      }
+    ],
+    "defaultCurrency": "EUR",
+    "displayTextField": "causeName",
+    "donationFlow": "twoStep",
+    "donationType": "fixedAmounts",
+    "merchantAccounts": [
+      "merchant-1"
+    ],
+    "presentCardTimeoutMs": 5000,
+    "promptTimeoutMs": 15000,
+    "storeIds": [
+      "store/1"
+    ]
+  },
+  "online": {
+    "amounts": [
+      {
+        "amounts": [
+          50,
+          100
+        ],
+        "currencyCode": "EUR"
+      }
+    ],
+    "defaultCurrency": "EUR",
+    "donationType": "fixedAmountsRoundup",
+    "merchantAccounts": [
+      "merchant-1"
+    ],
+    "storeIds": []
+  }
+}

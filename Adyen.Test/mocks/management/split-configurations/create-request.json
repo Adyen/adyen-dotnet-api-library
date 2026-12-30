@@ -1,0 +1,20 @@
+{
+  "description": "Commercial cards",
+  "rules": [
+    {
+      "cardUsageType": "commercial",
+      "currency": "EUR",
+      "fundingSource": "credit",
+      "paymentMethod": "visa",
+      "shopperInteraction": "POS",
+      "splitLogic": {
+        "commission": {
+          "fixedAmount": 0
+        },
+        "dcc": {
+          "accountHolderPercentage": 0
+        }
+      }
+    }
+  ]
+}

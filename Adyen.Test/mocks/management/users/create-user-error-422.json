@@ -1,0 +1,7 @@
+{
+  "type": "https://docs.adyen.com/errors/validation",
+  "errorCode": "31_007",
+  "title": "Invalid user",
+  "detail": "Account access is invalid.",
+  "status": 422
+}

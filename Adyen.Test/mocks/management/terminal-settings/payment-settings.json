@@ -1,0 +1,23 @@
+{
+  "payment": {
+    "contactlessCurrency": "EUR",
+    "hideMinorUnitsInCurrencies": [
+      "JPY"
+    ],
+    "preferredAlternativePaymentMethod": "twint_pos",
+    "manualKeyEntry": {
+      "maxAmount": 999999999
+    },
+    "preAuthorization": {
+      "enabled": false,
+      "excludedFundingSources": [
+        "debit",
+        "prepaid"
+      ]
+    },
+    "transactionLimits": {
+      "minAmount": 0,
+      "maxAmount": 999999999
+    }
+  }
+}

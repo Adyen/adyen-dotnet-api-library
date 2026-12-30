@@ -1,0 +1,17 @@
+{
+  "accountHolderIds": null,
+  "inPerson": {
+    "defaultAmount": null,
+    "donationType": null,
+    "merchantAccounts": null,
+    "presentCardTimeoutMs": null,
+    "promptTimeoutMs": null,
+    "storeIds": null
+  },
+  "online": {
+    "defaultAmount": null,
+    "donationType": null,
+    "merchantAccounts": null,
+    "storeIds": null
+  }
+}

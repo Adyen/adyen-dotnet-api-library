@@ -1,0 +1,5 @@
+{
+  "status": 422,
+  "errorCode": "TEST_ERROR",
+  "detail": "Invalid donation campaign request."
+}
