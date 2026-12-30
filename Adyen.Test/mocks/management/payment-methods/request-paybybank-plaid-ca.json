@@ -1,0 +1,9 @@
+{
+  "type": "paybybank_plaid_ca",
+  "paybybank_plaid_ca": {
+    "transactionDescription": {
+      "doingBusinessAsName": "Test store",
+      "type": "dynamic"
+    }
+  }
+}

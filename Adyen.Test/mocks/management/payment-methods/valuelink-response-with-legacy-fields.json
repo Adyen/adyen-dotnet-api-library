@@ -1,0 +1,10 @@
+{
+  "id": "payment-1",
+  "valuelink": {
+    "alternateMerchantNumber": "alternate-1",
+    "authorisationMid": "value-mid",
+    "pinSupport": "{{pin}}",
+    "submitterId": "legacy-submitter",
+    "terminalId": "legacy-terminal"
+  }
+}

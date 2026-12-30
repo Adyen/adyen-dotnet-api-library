@@ -1,0 +1,9 @@
+{
+  "type": "alipay_plus_truemoney",
+  "alipayPlus": {
+    "branchName": "Test branch",
+    "merchantMobileAppName": "",
+    "productServiceDescription": "Books",
+    "settlementCurrencyCode": "THB"
+  }
+}

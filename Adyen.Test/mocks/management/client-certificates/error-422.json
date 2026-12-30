@@ -1,0 +1,16 @@
+{
+  "detail": "The supplied field is invalid.",
+  "errorCode": "30_100",
+  "instance": "/test-request",
+  "invalidFields": [
+    {
+      "name": "name",
+      "message": "Invalid value",
+      "value": ""
+    }
+  ],
+  "requestId": "test-request",
+  "status": 422,
+  "title": "Invalid request",
+  "type": "https://docs.adyen.com/errors/validation"
+}

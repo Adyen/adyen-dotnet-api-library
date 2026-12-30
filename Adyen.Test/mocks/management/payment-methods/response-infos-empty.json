@@ -1,0 +1,20 @@
+{
+  "id": "payment-1",
+  "accel": {},
+  "applePay": {},
+  "nyce": {},
+  "payme": {},
+  "paypal": {},
+  "payto": {},
+  "pulse": {},
+  "sodexo": {},
+  "sofort": {},
+  "star": {},
+  "svs": {},
+  "swish": {},
+  "twint": {},
+  "valuelink": {},
+  "vipps": {},
+  "wechatpay_pos": {},
+  "wechatpay": {}
+}

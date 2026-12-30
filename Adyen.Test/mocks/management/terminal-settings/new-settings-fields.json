@@ -1,0 +1,37 @@
+{
+  "hardware": {
+    "accessibility": {
+      "showAccessibilityButton": false,
+      "supportAccessibility": true
+    },
+    "maintenanceInterval": 180,
+    "volume": {
+      "contactless": 25,
+      "error": null,
+      "normal": 80
+    }
+  },
+  "connectivity": {
+    "sim2Apn": ""
+  },
+  "passcodes": {
+    "screenLockEnabled": false
+  },
+  "payment": {
+    "preferredAlternativePaymentMethod": "twint_pos"
+  },
+  "receiptOptions": {
+    "headerLine1Format": "normal",
+    "headerLine2Format": "emphasis"
+  },
+  "standalone": {
+    "merchantReference": "",
+    "showMerchantReference": false,
+    "showStandalonePaymentButton": true
+  },
+  "showCalculatedPercentageTippingAmount": false,
+  "skipTipConfirmationOnTerminal": true,
+  "surcharge": {
+    "disclosureOnPresentCard": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "accountHolderIds": [],
+  "name": "Updated campaign",
+  "inPerson": {
+    "defaultAmount": {
+      "amounts": [],
+      "currencyCode": "USD"
+    },
+    "displayTextField": "nonprofitName",
+    "donationFlow": "oneStep",
+    "donationType": "roundup",
+    "merchantAccounts": [],
+    "presentCardTimeoutMs": 15000,
+    "promptTimeoutMs": 5000,
+    "storeIds": []
+  },
+  "online": {
+    "defaultAmount": {},
+    "donationType": "roundup",
+    "merchantAccounts": [],
+    "storeIds": []
+  }
+}

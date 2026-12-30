@@ -1,0 +1,9 @@
+{
+  "payment": {
+    "preAuthorization": {
+      "excludedFundingSources": [
+        "prepaid"
+      ]
+    }
+  }
+}

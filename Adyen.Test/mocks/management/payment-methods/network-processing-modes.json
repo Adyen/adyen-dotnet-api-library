@@ -1,0 +1,15 @@
+{
+  "id": "payment-1",
+  "accel": {
+    "networkProcessingMode": "{{mode}}"
+  },
+  "nyce": {
+    "networkProcessingMode": "{{mode}}"
+  },
+  "pulse": {
+    "networkProcessingMode": "{{mode}}"
+  },
+  "star": {
+    "networkProcessingMode": "{{mode}}"
+  }
+}

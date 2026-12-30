@@ -1,0 +1,10 @@
+{
+  "caChain": [
+    "TEST-ONLY-INTERMEDIATE",
+    "TEST-ONLY-ROOT"
+  ],
+  "id": "certificate-1",
+  "leaf": "TEST-ONLY-LEAF",
+  "serialNumber": "123",
+  "subjectDN": "CN=test.example"
+}
