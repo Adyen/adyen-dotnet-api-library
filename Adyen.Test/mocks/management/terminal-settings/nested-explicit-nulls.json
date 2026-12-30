@@ -1,0 +1,12 @@
+{
+  "hardware": {
+    "accessibility": {
+      "showAccessibilityButton": null,
+      "supportAccessibility": null
+    },
+    "volume": {
+      "contactless": null,
+      "normal": null
+    }
+  }
+}

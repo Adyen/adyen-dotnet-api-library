@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using Adyen.Core;
 using Adyen.Core.Client;
 using Adyen.Management.Models;
@@ -175,6 +176,41 @@ namespace Adyen.Test.Management
             Assert.IsTrue(response.TryDeserializeOkResponse(out var result));
             Assert.AreEqual(0, result.ItemsTotal);
             ManagementAssert.Json(listJson, mock.Serialize(result));
+        }
+
+        [TestMethod]
+        [DataRow("campaigns", "itemsTotal")]
+        [DataRow("campaigns", "pagesTotal")]
+        [DataRow("nonprofits", "itemsTotal")]
+        [DataRow("nonprofits", "pagesTotal")]
+        public async Task Given_NullPaginationTotal_When_List_Then_DeserializationFails(string operation, string field)
+        {
+            // Arrange
+            string body = """{"itemsTotal":1,"pagesTotal":1}""".Replace($"\"{field}\":1", $"\"{field}\":null");
+            using var mock = new ManagementHttpMock(HttpStatusCode.OK, body);
+            var service = mock.Service<IDonationCampaignsService>();
+
+            // Act & Assert
+            string model;
+            if (operation == "campaigns")
+            {
+                model = nameof(ListDonationCampaignsResponse);
+                var response = await service.ListDonationCampaignsForAccountHolderAsync(CompanyId, "holder/1");
+                Assert.IsFalse(response.TryDeserializeOkResponse(out var result));
+                Assert.IsNull(result);
+                var exception = Assert.ThrowsExactly<JsonException>(() => response.Ok());
+                StringAssert.Contains(exception.Message, $"Property '{field}' on '{model}' cannot be null.");
+            }
+            else
+            {
+                model = nameof(ListNonprofitsResponse);
+                var response = await service.ListNonprofitsAsync(CompanyId, new ListNonprofitsRequest { AccountHolderIds = new List<string> { "holder/1" } });
+                Assert.IsFalse(response.TryDeserializeOkResponse(out var result));
+                Assert.IsNull(result);
+                var exception = Assert.ThrowsExactly<JsonException>(() => response.Ok());
+                StringAssert.Contains(exception.Message, $"Property '{field}' on '{model}' cannot be null.");
+            }
+            Assert.AreEqual(1, mock.Requests.Count);
         }
 
         [TestMethod]

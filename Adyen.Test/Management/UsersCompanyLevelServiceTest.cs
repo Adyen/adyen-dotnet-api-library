@@ -52,6 +52,31 @@ namespace Adyen.Test.Management
         }
 
         [TestMethod]
+        public async Task Given_Conflict_When_UpdateUserDetails_Then_TypedErrorIsDeserialized()
+        {
+            // Arrange
+            string errorJson = Mock("update-user-error-409.json");
+            using var mock = new ManagementHttpMock(HttpStatusCode.Conflict, errorJson);
+            var service = mock.Service<IUsersCompanyLevelService>();
+            var request = new UpdateCompanyUserRequest { AccountAccess = MerchantOnlyAccess() };
+
+            // Act
+            var response = await service.UpdateUserDetailsAsync("company 1", "user-1", request);
+
+            // Assert
+            ManagementAssert.Request(mock.SingleRequest(), HttpMethod.Patch, UsersPath + "/user-1", Mock("update-user-account-access-request.json"));
+            Assert.IsTrue(response.IsConflict);
+            Assert.IsFalse(response.IsSuccessStatusCode);
+            Assert.AreEqual(errorJson, response.RawContent);
+            Assert.IsFalse(response.TryDeserializeOkResponse(out _));
+            Assert.IsTrue(response.TryDeserializeConflictResponse(out var error));
+            Assert.AreEqual("TEST_CONFLICT", error.ErrorCode);
+            Assert.AreEqual(409, error.Status);
+            Assert.AreEqual("The user was modified by another request.", error.Detail);
+            Assert.AreEqual("test-request", error.RequestId);
+        }
+
+        [TestMethod]
         public async Task Given_AccountAccess_When_UpdateUserDetails_Then_SendsOnlyAccountAccess()
         {
             // Arrange
