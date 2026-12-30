@@ -37,7 +37,6 @@ namespace Adyen.BalancePlatform.Models
         /// </summary>
         public UpdateSweepConfigurationV2()
         {
-            _TypeOption = TypeEnum.Push;
             OnCreated();
         }
 

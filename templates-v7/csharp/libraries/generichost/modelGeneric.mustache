@@ -72,9 +72,11 @@
             {{^isDiscriminator}}
             {{^required}}
             {{#isEnum}}
+            {{^model.vendorExtensions.x-patch-request-body}}
             {{#defaultValue}}
             _{{name}}Option = {{.}};
             {{/defaultValue}}
+            {{/model.vendorExtensions.x-patch-request-body}}
             {{/isEnum}}
             {{/required}}
             {{/isDiscriminator}}
