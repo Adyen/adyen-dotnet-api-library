@@ -180,9 +180,9 @@ namespace Adyen.Checkout.Models
         public RateTypeEnum? RateType { get { return this._RateTypeOption; } set { this._RateTypeOption = new(value); } }
 
         /// <summary>
-        /// The name of the person renting the car. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
+        /// The name of the person renting the car. * Format: ASCII * minLength: 1 character * maxLength: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.renterName&#x60;
         /// </summary>
-        /// <value>The name of the person renting the car. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.renterName`</value>
+        /// <value>The name of the person renting the car. * Format: ASCII * minLength: 1 character * maxLength: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.renterName`</value>
         [JsonPropertyName("renterName")]
         public string? RenterName { get; set; }
 
@@ -194,9 +194,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CustomerServicePhoneNumberOption { get; private set; }
 
         /// <summary>
-        /// The customer service phone number of the car rental company. * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any special characters such as + or - * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
+        /// The customer service phone number of the car rental company. * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any special characters such as + or - * Must not end with a space. * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.customerServiceTollFreeNumber&#x60;
         /// </summary>
-        /// <value>The customer service phone number of the car rental company. * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any special characters such as + or - * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.customerServiceTollFreeNumber`</value>
+        /// <value>The customer service phone number of the car rental company. * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any special characters such as + or - * Must not end with a space. * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.customerServiceTollFreeNumber`</value>
         [JsonPropertyName("customerServicePhoneNumber")]
         public string? CustomerServicePhoneNumber { get { return this._CustomerServicePhoneNumberOption; } set { this._CustomerServicePhoneNumberOption = new(value); } }
 
@@ -235,9 +235,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _RentalAgreementNumberOption { get; private set; }
 
         /// <summary>
-        /// The rental agreement number for the car rental. * Format: ASCII * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
+        /// The rental agreement number for the car rental. * Format: ASCII * minLength: 1 character * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.rentalAgreementNumber&#x60;
         /// </summary>
-        /// <value>The rental agreement number for the car rental. * Format: ASCII * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalAgreementNumber`</value>
+        /// <value>The rental agreement number for the car rental. * Format: ASCII * minLength: 1 character * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalAgreementNumber`</value>
         [JsonPropertyName("rentalAgreementNumber")]
         public string? RentalAgreementNumber { get { return this._RentalAgreementNumberOption; } set { this._RentalAgreementNumberOption = new(value); } }
 
@@ -249,9 +249,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _RentalClassIdOption { get; private set; }
 
         /// <summary>
-        /// The classification of the rental car. * Format: Alphanumeric * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
+        /// The classification of the rental car. * Format: Alphanumeric * minLength: 4 characters * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;carRental.rentalClassId&#x60;
         /// </summary>
-        /// <value>The classification of the rental car. * Format: Alphanumeric * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalClassId`</value>
+        /// <value>The classification of the rental car. * Format: Alphanumeric * minLength: 4 characters * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalClassId`</value>
         [JsonPropertyName("rentalClassId")]
         public string? RentalClassId { get { return this._RentalClassIdOption; } set { this._RentalClassIdOption = new(value); } }
 
@@ -263,9 +263,9 @@ namespace Adyen.Checkout.Models
         public Option<int?> _RentalDaysOption { get; private set; }
 
         /// <summary>
-        /// The number of days the car is rented for. * Format: Numeric * Max value: 9999 * **additionalData key:** &#x60;carRental.daysRented&#x60;
+        /// The number of days the car is rented for. * Format: Numeric * Min value: 1 * Max value: 9999 * **additionalData key:** &#x60;carRental.daysRented&#x60;
         /// </summary>
-        /// <value>The number of days the car is rented for. * Format: Numeric * Max value: 9999 * **additionalData key:** `carRental.daysRented`</value>
+        /// <value>The number of days the car is rented for. * Format: Numeric * Min value: 1 * Max value: 9999 * **additionalData key:** `carRental.daysRented`</value>
         [JsonPropertyName("rentalDays")]
         public int? RentalDays { get { return this._RentalDaysOption; } set { this._RentalDaysOption = new(value); } }
 
@@ -277,9 +277,9 @@ namespace Adyen.Checkout.Models
         public Option<long?> _RentalRateOption { get; private set; }
 
         /// <summary>
-        /// Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of the rental rate is specified in the rateType field. * **additionalData key:** &#x60;carRental.rate&#x60;
+        /// Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Frequency of the rental rate is specified in the rateType field. * **additionalData key:** &#x60;carRental.rate&#x60;
         /// </summary>
-        /// <value>Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of the rental rate is specified in the rateType field. * **additionalData key:** `carRental.rate`</value>
+        /// <value>Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Frequency of the rental rate is specified in the rateType field. * **additionalData key:** `carRental.rate`</value>
         [JsonPropertyName("rentalRate")]
         public long? RentalRate { get { return this._RentalRateOption; } set { this._RentalRateOption = new(value); } }
 

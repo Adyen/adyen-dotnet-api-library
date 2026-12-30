@@ -295,6 +295,20 @@ namespace Adyen.Checkout.Models
         public List<string>? SupportedShopperInteractions { get { return this._SupportedShopperInteractionsOption; } set { this._SupportedShopperInteractionsOption = new(value); } }
 
         /// <summary>
+        /// This is used to track if an optional field is set. If set, <see cref="TransactionLinkId"/> will be populated.
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> _TransactionLinkIdOption { get; private set; }
+
+        /// <summary>
+        /// The Mastercard transaction link ID associated with the stored payment method. Treat this value as an opaque identifier.
+        /// </summary>
+        /// <value>The Mastercard transaction link ID associated with the stored payment method. Treat this value as an opaque identifier.</value>
+        [JsonPropertyName("transactionLinkId")]
+        public string? TransactionLinkId { get { return this._TransactionLinkIdOption; } set { this._TransactionLinkIdOption = new(value); } }
+
+        /// <summary>
         /// This is used to track if an optional field is set. If set, <see cref="Type"/> will be populated.
         /// </summary>
         [JsonIgnore]
@@ -334,6 +348,7 @@ namespace Adyen.Checkout.Models
             sb.Append("  ShopperEmail: ").Append(ShopperEmail).Append("\n");
             sb.Append("  SupportedRecurringProcessingModels: ").Append(SupportedRecurringProcessingModels).Append("\n");
             sb.Append("  SupportedShopperInteractions: ").Append(SupportedShopperInteractions).Append("\n");
+            sb.Append("  TransactionLinkId: ").Append(TransactionLinkId).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -380,6 +395,7 @@ namespace Adyen.Checkout.Models
             Option<string?> shopperEmail = default;
             Option<List<string>?> supportedRecurringProcessingModels = default;
             Option<List<string>?> supportedShopperInteractions = default;
+            Option<string?> transactionLinkId = default;
             Option<string?> type = default;
 
             while (utf8JsonReader.Read())
@@ -451,6 +467,9 @@ namespace Adyen.Checkout.Models
                         case "supportedShopperInteractions":
                             supportedShopperInteractions = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "transactionLinkId":
+                            transactionLinkId = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "type":
                             type = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -498,6 +517,8 @@ namespace Adyen.Checkout.Models
                 storedPaymentMethod.SupportedRecurringProcessingModels = supportedRecurringProcessingModels.Value;
             if (supportedShopperInteractions.IsSet)
                 storedPaymentMethod.SupportedShopperInteractions = supportedShopperInteractions.Value;
+            if (transactionLinkId.IsSet)
+                storedPaymentMethod.TransactionLinkId = transactionLinkId.Value;
             if (type.IsSet)
                 storedPaymentMethod.Type = type.Value;
             return storedPaymentMethod;
@@ -603,6 +624,10 @@ namespace Adyen.Checkout.Models
                 writer.WritePropertyName("supportedShopperInteractions");
                 JsonSerializer.Serialize(writer, storedPaymentMethod.SupportedShopperInteractions, jsonSerializerOptions);
             }
+            if (storedPaymentMethod._TransactionLinkIdOption.IsSet)
+                if (storedPaymentMethod.TransactionLinkId != null)
+                    writer.WriteString("transactionLinkId", storedPaymentMethod.TransactionLinkId);
+
             if (storedPaymentMethod._TypeOption.IsSet)
                 if (storedPaymentMethod.Type != null)
                     writer.WriteString("type", storedPaymentMethod.Type);

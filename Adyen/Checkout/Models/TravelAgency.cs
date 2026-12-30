@@ -50,9 +50,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _CodeOption { get; private set; }
 
         /// <summary>
-        /// The unique identifier from IATA or ARC for the travel agency that issues the ticket. * Encoding: ASCII * minLength: 1 character * maxLength: 8 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.travel_agency_code&#x60;
+        /// The unique identifier from IATA or ARC for the travel agency that issues the ticket. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 8 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.travel_agency_code&#x60;
         /// </summary>
-        /// <value>The unique identifier from IATA or ARC for the travel agency that issues the ticket. * Encoding: ASCII * minLength: 1 character * maxLength: 8 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_code`</value>
+        /// <value>The unique identifier from IATA or ARC for the travel agency that issues the ticket. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 8 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_code`</value>
         [JsonPropertyName("code")]
         public string? Code { get { return this._CodeOption; } set { this._CodeOption = new(value); } }
 
@@ -64,9 +64,9 @@ namespace Adyen.Checkout.Models
         public Option<string?> _NameOption { get; private set; }
 
         /// <summary>
-        /// The name of the travel agency.  * Encoding: ASCII * minLength: 1 character * maxLength: 25 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.travel_agency_name&#x60;
+        /// The name of the travel agency.  * Encoding: UTF-8 * minLength: 1 character * maxLength: 25 characters * Allowed characters: letters, digits, spaces, and &#x60;&#39; ’ . _ * / \\ , : &amp; -&#x60; * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** &#x60;airline.travel_agency_name&#x60;
         /// </summary>
-        /// <value>The name of the travel agency.  * Encoding: ASCII * minLength: 1 character * maxLength: 25 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_name`</value>
+        /// <value>The name of the travel agency.  * Encoding: UTF-8 * minLength: 1 character * maxLength: 25 characters * Allowed characters: letters, digits, spaces, and `' ’ . _ * / \\ , : & -` * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_name`</value>
         [JsonPropertyName("name")]
         public string? Name { get { return this._NameOption; } set { this._NameOption = new(value); } }
 
