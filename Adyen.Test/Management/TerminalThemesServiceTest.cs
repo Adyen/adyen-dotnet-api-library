@@ -330,6 +330,43 @@ namespace Adyen.Test.Management
             Assert.AreEqual(ErrorJson, response.RawContent);
         }
 
+        [TestMethod]
+        [DataRow("apply")]
+        [DataRow("unapply")]
+        public async Task Given_UnprocessableContent_When_ApplyOrUnapplyAtTerminal_Then_StatusAndBodyArePreserved(string operation)
+        {
+            // Arrange
+            string errorJson = Mock("error-422.json");
+            using var mock = new ManagementHttpMock(HttpStatusCode.UnprocessableEntity, errorJson);
+            var service = mock.Service<ITerminalThemesTerminalLevelService>();
+
+            // Act
+            bool isUnprocessableContent;
+            IApiResponse response;
+            if (operation == "apply")
+            {
+                var applied = await service.ApplyTerminalThemeForTerminalAsync(OwnerId, ThemeId);
+                isUnprocessableContent = applied.IsUnprocessableContent;
+                response = applied;
+            }
+            else
+            {
+                var unapplied = await service.UnapplyTerminalThemeForTerminalAsync(OwnerId);
+                isUnprocessableContent = unapplied.IsUnprocessableContent;
+                response = unapplied;
+            }
+
+            // Assert
+            string expectedPath = operation == "apply" ? TerminalPath + ThemeSuffix + "/apply" : TerminalPath + "/unapply";
+            var request = mock.SingleRequest();
+            ManagementAssert.Request(request, HttpMethod.Post, expectedPath);
+            ManagementAssert.NoBody(request);
+            Assert.IsTrue(isUnprocessableContent);
+            Assert.AreEqual(HttpStatusCode.UnprocessableEntity, response.StatusCode);
+            Assert.IsFalse(response.IsSuccessStatusCode);
+            Assert.AreEqual(errorJson, response.RawContent);
+        }
+
         private static async Task<IApiResponse> ApplyTheme(ManagementHttpMock mock, string path) => path switch
         {
             CompanyPath => await mock.Service<ITerminalThemesCompanyLevelService>().ApplyTerminalThemeForCompanyAsync(OwnerId, ThemeId),

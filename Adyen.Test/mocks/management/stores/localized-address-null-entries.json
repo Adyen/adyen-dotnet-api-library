@@ -1,0 +1,15 @@
+{
+  "localShopperStatement": [],
+  "localizedAddress": [
+    null,
+    {
+      "script": "ja-Hani",
+      "fields": {
+        "city": "東京",
+        "line1": "1-1",
+        "prefecture": "東京"
+      }
+    },
+    null
+  ]
+}

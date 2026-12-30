@@ -55,6 +55,55 @@ namespace Adyen.Test.Management
         }
 
         [TestMethod]
+        [DataRow("unknown-type")]
+        [DataRow("missing-type")]
+        public void Given_UnknownOrMissingTerminalActionType_When_Deserialize_Then_ReturnsNull(string fixture)
+        {
+            // Arrange
+            string json = ManagementMocks.Read($"terminals/action-details-{fixture}.json");
+
+            // Act
+            var details = JsonSerializer.Deserialize<ScheduleTerminalActionsRequestActionDetails>(json, _options);
+
+            // Assert
+            Assert.IsNull(details);
+        }
+
+        [TestMethod]
+        public void Given_UnknownLocalizedAddressScript_When_Deserialize_Then_EntryIsNullAndKnownEntryIsKept()
+        {
+            // Arrange
+            string json = ManagementMocks.Read("stores/localized-address-unknown-script.json");
+
+            // Act
+            var information = JsonSerializer.Deserialize<LocalizedInformation>(json, _options);
+
+            // Assert
+            Assert.AreEqual(2, information.LocalizedAddress.Count);
+            Assert.IsNull(information.LocalizedAddress[0]);
+            var hani = information.LocalizedAddress[1].JapaneseLocalizedAddress;
+            Assert.AreEqual(JapaneseLocalizedAddress.ScriptEnum.JaHani, hani.Script);
+            Assert.AreEqual("東京", hani.Fields.City);
+        }
+
+        [TestMethod]
+        public void Given_NullLocalizedAddressEntries_When_RoundTrip_Then_NullEntriesArePreserved()
+        {
+            // Arrange
+            string json = ManagementMocks.Read("stores/localized-address-null-entries.json");
+
+            // Act
+            var information = JsonSerializer.Deserialize<LocalizedInformation>(json, _options);
+
+            // Assert
+            Assert.AreEqual(3, information.LocalizedAddress.Count);
+            Assert.IsNull(information.LocalizedAddress[0]);
+            Assert.AreEqual("東京", information.LocalizedAddress[1].JapaneseLocalizedAddress.Fields.City);
+            Assert.IsNull(information.LocalizedAddress[2]);
+            ManagementAssert.Json(json, JsonSerializer.Serialize(information, _options));
+        }
+
+        [TestMethod]
         public void Given_EnumValuesNotUsedByServiceTests_When_Serialize_Then_UseApiLiterals()
         {
             AssertLiterals(

@@ -62,5 +62,32 @@ namespace Adyen.Test.Management
             Assert.IsFalse(result.ActionDetails.ReleaseUpdateDetails.UpdateAtFirstMaintenanceCall);
             ManagementAssert.Json(responseJson, mock.Serialize(result));
         }
+
+        [TestMethod]
+        [DataRow("unknown-type")]
+        [DataRow("missing-type")]
+        public async Task Given_UnknownOrMissingActionType_When_CreateTerminalAction_Then_ActionDetailsIsNullAndTotalsAreKept(string fixture)
+        {
+            // Arrange
+            string responseJson = ManagementMocks.Read("terminals/schedule-response-action-details.json",
+                ("actionDetails", Mock($"action-details-{fixture}.json")));
+            using var mock = new ManagementHttpMock(HttpStatusCode.OK, responseJson);
+            var service = mock.Service<ITerminalActionsTerminalLevelService>();
+            var request = new ScheduleTerminalActionsRequest
+            {
+                ActionDetails = new ScheduleTerminalActionsRequestActionDetails(new ForceRebootDetails { Type = ForceRebootDetails.TypeEnum.ForceReboot }),
+                TerminalIds = new List<string> { "terminalId" }
+            };
+
+            // Act
+            var response = await service.CreateTerminalActionAsync(request);
+
+            // Assert
+            Assert.IsTrue(response.TryDeserializeOkResponse(out var result));
+            Assert.IsNull(result.ActionDetails);
+            Assert.AreEqual(1, result.TotalScheduled);
+            Assert.AreEqual(0, result.TotalErrors);
+            Assert.AreEqual("action-1", result.Items.Single().Id);
+        }
     }
 }

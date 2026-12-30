@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using Adyen.Management.Models;
 using Adyen.Management.Services;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -280,6 +281,27 @@ namespace Adyen.Test.Management
             Assert.AreEqual(1, list.ItemsTotal);
             Assert.AreEqual(1, list.PagesTotal);
             ManagementAssert.Json(wire, mock.Serialize(list.Data.Single()));
+        }
+
+        [TestMethod]
+        [DataRow("itemsTotal")]
+        [DataRow("pagesTotal")]
+        public async Task Given_NullPaginationTotal_When_List_Then_DeserializationFails(string field)
+        {
+            // Arrange
+            string body = """{"data":[],"itemsTotal":1,"pagesTotal":1}""".Replace($"\"{field}\":1", $"\"{field}\":null");
+            using var mock = new ManagementHttpMock(HttpStatusCode.OK, body);
+            var service = mock.Service<IPaymentMethodsMerchantLevelService>();
+
+            // Act
+            var response = await service.GetAllPaymentMethodsAsync(MerchantId);
+
+            // Assert
+            ManagementAssert.NoQuery(mock.SingleRequest());
+            Assert.IsFalse(response.TryDeserializeOkResponse(out var result));
+            Assert.IsNull(result);
+            var exception = Assert.ThrowsExactly<JsonException>(() => response.Ok());
+            StringAssert.Contains(exception.Message, $"Property '{field}' on 'PaymentMethodResponse' cannot be null.");
         }
 
         [TestMethod]

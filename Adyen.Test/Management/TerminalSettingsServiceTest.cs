@@ -70,6 +70,37 @@ namespace Adyen.Test.Management
         }
 
         [TestMethod]
+        public async Task Given_NestedExplicitNulls_When_Update_Then_NullsAreSentAndReturned()
+        {
+            // Arrange
+            string json = Mock("nested-explicit-nulls.json");
+            using var mock = new ManagementHttpMock(HttpStatusCode.OK, json);
+            var service = mock.Service<ITerminalSettingsMerchantLevelService>();
+            var request = new TerminalSettings
+            {
+                Hardware = new Hardware
+                {
+                    Accessibility = new Accessibility { ShowAccessibilityButton = null, SupportAccessibility = null },
+                    Volume = new Volume { Contactless = null, Normal = null }
+                }
+            };
+
+            // Act
+            var response = await service.UpdateTerminalSettingsAsync("merchant/1", request);
+
+            // Assert
+            ManagementAssert.Request(mock.SingleRequest(), HttpMethod.Patch, MerchantPath, json);
+            Assert.IsTrue(response.TryDeserializeOkResponse(out var settings));
+            Assert.IsNotNull(settings.Hardware.Accessibility);
+            Assert.IsNull(settings.Hardware.Accessibility.ShowAccessibilityButton);
+            Assert.IsNull(settings.Hardware.Accessibility.SupportAccessibility);
+            Assert.IsNotNull(settings.Hardware.Volume);
+            Assert.IsNull(settings.Hardware.Volume.Contactless);
+            Assert.IsNull(settings.Hardware.Volume.Normal);
+            ManagementAssert.Json(json, mock.Serialize(settings));
+        }
+
+        [TestMethod]
         [DataRow(CompanyPath)]
         [DataRow(MerchantPath)]
         [DataRow(StorePath)]

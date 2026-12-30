@@ -1,0 +1,8 @@
+{
+  "type": "https://docs.adyen.com/errors/conflict",
+  "errorCode": "TEST_CONFLICT",
+  "title": "Conflict",
+  "detail": "The user was modified by another request.",
+  "status": 409,
+  "requestId": "test-request"
+}

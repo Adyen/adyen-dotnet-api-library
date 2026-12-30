@@ -1,0 +1,6 @@
+{
+  "status": 422,
+  "title": "Invalid request",
+  "detail": "The terminal is not deployed or boarded.",
+  "errorCode": "TEST_ERROR"
+}

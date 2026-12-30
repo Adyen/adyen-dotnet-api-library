@@ -1,0 +1,11 @@
+{
+  "actionDetails": {{actionDetails}},
+  "items": [
+    {
+      "id": "action-1",
+      "terminalId": "terminalId"
+    }
+  ],
+  "totalScheduled": 1,
+  "totalErrors": 0
+}
